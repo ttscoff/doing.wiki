@@ -1,3 +1,4 @@
+- [[Home]]
 - [[What and Why]]
 - [[Installation]]
 - [[Configuration]]
