@@ -257,6 +257,8 @@ Doing::Plugins.register 'say', :export, self
 
 Place the plugin in the plugins directory (defined in ~/.doingrc under 'plugin_path', default `~/.config/doing/plugins`). Now you can test it. If it's an export plugin, you should be able to use the name/trigger you registerd as an argument to `doing show -o NAME`.
 
+If properly registered, you should see your plugin listed in the output of `doing help show` under the `--output` flag description, or `doing help import` under the `--type` flag description if it's an import plugin.
+
 ### Debugging
 
 To enable verbose output and traces for debugging, run `GLI_DEBUG=true doing show -o NAME`.
