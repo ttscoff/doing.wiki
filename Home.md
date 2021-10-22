@@ -1,11 +1,11 @@
 Welcome to the doing wiki!
 
 - [[What-and-Why]]
-- [Installation](Installation.md)
-- [Configuration](Configuration.md)
-- [Doing-File](Doing-File.md)
-- [Usage](Usage.md)
-- [Troubleshooting](Troubleshooting.md)
-- [Extras](Extras.md)
-- [Creating-Plugins](Creating-Plugins.md)
-- [Changelog](Changelog.md)
+- [[Installation]]
+- [[Configuration]]
+- [[Doing-File]]
+- [[Usage]]
+- [[Extras]]
+- [[Troubleshooting]]
+- [[Creating-Plugins]]
+- [[Changelog]]
