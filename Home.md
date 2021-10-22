@@ -1,6 +1,6 @@
 Welcome to the doing wiki!
 
-- [What-and-Why]
+- [[What-and-Why]]
 - [Installation](Installation.md)
 - [Configuration](Configuration.md)
 - [Doing-File](Doing-File.md)
