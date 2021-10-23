@@ -252,7 +252,7 @@ Now you're ready to register the plugin.
 #
 # Class is the plugin class (e.g. Doing::SayExport), or
 # self if called within the class
-Doing::Plugins.register 'say', :export, self
+Doing::Plugins.register 'say', :export, SayExport
 ```
 
 Place the plugin in the plugins directory (defined in ~/.doingrc under 'plugin_path', default `~/.config/doing/plugins`). Now you can test it. If it's an export plugin, you should be able to use the name/trigger you registerd as an argument to `doing show -o NAME`.

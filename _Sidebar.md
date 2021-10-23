@@ -1,5 +1,7 @@
+
+Documentation:
+
 - [[Home]]
-- [[What and Why]]
 - [[Installation]]
 - [[Configuration]]
 - [[Doing-File]]
@@ -8,3 +10,5 @@
 - [[Troubleshooting]]
 - [[Creating Plugins]]
 - [[Changelog]]
+
+[BrettTerpstra.com](https://brettterpstra.com)
