@@ -1,10 +1,10 @@
 
 Documentation:
 
-- [Home][]
-- [Installation][]
-- [Configuration][]
-- [Doing File](Doing File)
+- [Home](Home.md)
+- [Installation](Installation.md)
+- [Configuration](Configuration.md)
+- [Doing File](Doing-File.md)
 - [[Usage]]
 - [[Extras]]
 - [[Troubleshooting]]
