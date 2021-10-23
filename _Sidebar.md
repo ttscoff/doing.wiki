@@ -2,9 +2,9 @@
 Documentation:
 
 - [Home](Home.md)
-- [Installation](Installation.md)
-- [Configuration](Configuration.md)
-- [Doing File](Doing-File.md)
+- [Installation](Installation)
+- [Configuration](Configuration)
+- [Doing File](Doing-File)
 - [[Usage]]
 - [[Extras]]
 - [[Troubleshooting]]
