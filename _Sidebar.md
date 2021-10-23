@@ -11,4 +11,4 @@ Documentation:
 - [[Creating Plugins]]
 - [[Changelog]]
 
-[BrettTerpstra.com](https://brettterpstra.com)
+&rarr; [BrettTerpstra.com](https://brettterpstra.com)
