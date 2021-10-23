@@ -4,7 +4,7 @@ Documentation:
 - [[Home]]
 - [[Installation]]
 - [[Configuration]]
-- [The Doing File](Doing File)
+- [The Doing File](Doing-File)
 - [[Usage]]
 - [Extras (Launchbar, Alfred)](Extras)
 - [[Troubleshooting]]
