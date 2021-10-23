@@ -1,20 +1,3 @@
----
-layout: page
-title: "Doing - All Commands"
-comments: false
-footer: true
-body_id: doingcommands
----
-**doing: A CLI for a What Was I Doing system**
-
-*v2.0.0*
-
-## Table of Contents
-{:.no_toc}
-
-* Table of Contents
-{:toc}
-
 ## Global Options
 
 `--config_file arg`
