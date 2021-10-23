@@ -1,5 +1,3 @@
-## Troubleshooting
-
 ### Errors after "Successfully installed..."
 
 If you get errors in the terminal immediately after a message like:

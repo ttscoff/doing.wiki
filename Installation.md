@@ -1,5 +1,3 @@
-## Installation
-
 The current version of `doing` is <!--VER-->1.0.93<!--END VER-->.
 
     $ [sudo] gem install doing

@@ -1,5 +1,3 @@
-## Configuration
-
 Doing's main config file is stored in `~/.doingrc`, and a skeleton file is created on the first run. Just run `doing` on its own to create the file.
 
 A basic configuration looks like this:

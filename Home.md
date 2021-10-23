@@ -1,4 +1,4 @@
-# The Doing Wiki
+## The Doing Wiki
 
 `doing` is a CLI for adding and listing "what was I doing" reminders in a [TaskPaper-formatted](https://www.taskpaper.com) text file. It allows for multiple sections/categories and flexible output formatting.
 
