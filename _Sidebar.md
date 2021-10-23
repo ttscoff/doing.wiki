@@ -1,10 +1,10 @@
 
 Documentation:
 
-- [[Home]]
-- [[Installation]]
-- [[Configuration]]
-- [[Doing File|The Doing File]]
+- [Home]
+- [Installation]
+- [Configuration]
+- [Doing File](Doing File)
 - [[Usage]]
 - [[Extras]]
 - [[Troubleshooting]]
