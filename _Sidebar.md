@@ -1,12 +1,12 @@
 
 Documentation:
 
-- [Home](Home.md)
-- [Installation](Installation)
-- [Configuration](Configuration)
-- [Doing File](Doing-File)
+- [[Home]]
+- [[Installation]]
+- [[Configuration]]
+- [The Doing File](Doing File)
 - [[Usage]]
-- [[Extras]]
+- [Extras (Launchbar, Alfred)](Extras)
 - [[Troubleshooting]]
 - [[Creating Plugins]]
 - [[Changelog]]
