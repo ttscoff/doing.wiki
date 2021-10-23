@@ -1,5 +1,7 @@
 ## Configuration
 
+Doing's main config file is stored in `~/.doingrc`, and a skeleton file is created on the first run. Just run `doing` on its own to create the file.
+
 A basic configuration looks like this:
 
     ---
@@ -53,8 +55,6 @@ A basic configuration looks like this:
       css: 
       markdown:
 
-
-The config file is stored in `~/.doingrc`, and a skeleton file is created on the first run. Just run `doing` on its own to create the file.
 
 ### Per-folder configuration
 
@@ -174,16 +174,13 @@ Here's how a formatted note can look. This line in a template:
 
 Renders the view as:
 
-<!--GITHUB-->![](img/doing-show-note-formatting-800.jpg)<!--END GITHUB-->
-<!--JEKYLL {% img aligncenter /uploads/2021/10/doing-show-note-formatting-800.jpg 800 149 "Note formatting" %} -->
-
+![](img/doing-show-note-formatting-800.jpg)
 
 Here's an example with wrapping and indent applied to title as well.
 
     template: %blue%shortdate %boldgreen│ %boldwhite%80_4title %cyan(%section) %yellow%interval%default%white%_14┃_note%default
 
-<!--GITHUB-->![](img/doing-printf-wrap-800.jpg)<!--END GITHUB-->
-<!--JEKYLL {% img aligncenter /uploads/2021/10/doing-printf-wrap.jpg 1682 576 "doing-printf-wrap.jpg" %} -->
+![](img/doing-printf-wrap-800.jpg)
 
 
 ### Examples
@@ -321,8 +318,7 @@ Regarding colors, you can use them to create very nice displays if you're output
 
 Outputs: 
 
-<!--GITHUB-->![](img/doing-colors.jpg)<!--END GITHUB-->
-<!--JEKYLL {% img aligncenter /uploads/2021/10/doing-colors.jpg 928 127 "Doing color output" %} -->
+![](img/doing-colors.jpg)
 
 You can also specify a default output format for a view. Most of the optional output formats override the template specification (`html`, `csv`, `json`, `markdown`). If the `view` command is used with the `-o` flag, it will override what's specified for the view in the config.
 
