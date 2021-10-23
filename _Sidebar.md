@@ -1,9 +1,9 @@
 
 Documentation:
 
-- [Home]
-- [Installation]
-- [Configuration]
+- [Home][]
+- [Installation][]
+- [Configuration][]
 - [Doing File](Doing File)
 - [[Usage]]
 - [[Extras]]
