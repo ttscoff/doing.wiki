@@ -17,6 +17,6 @@ Run `doing config` to open your `~/.doingrc` file in the editor defined in the `
 >       export EDITOR="vim"
 
 
-See the [support](#support) section below for troubleshooting details.
+See the [[Troubleshooting]] section below for troubleshooting details.
 
 
