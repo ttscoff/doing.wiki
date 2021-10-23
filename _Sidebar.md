@@ -4,7 +4,7 @@ Documentation:
 - [[Home]]
 - [[Installation]]
 - [[Configuration]]
-- [[Doing-File]]
+- [[Doing File|The Doing File]]
 - [[Usage]]
 - [[Extras]]
 - [[Troubleshooting]]
