@@ -1,480 +1,420 @@
 ## Global Options
 
-`--config_file arg`
-: Use a specific configuration file
-: *Default Value:* `/Users/ttscoff/.doingrc`
+- `--config_file arg` -- Use a specific configuration file. Deprecated, set $DOING_CONFIG instead. (default: `~/.doingrc`)
 
-`-f|--doing_file arg`
-: Specify a different doing_file
-: *Default Value:* `None`
+- `-f|--doing_file arg` -- Specify a different doing_file (default: `None`)
 
-`-d|--debug`
-: Output debug messages
+- `--[no-]color` -- Colored output
 
-`--help`
-: Show this message
+- `--[no-]default` -- Answer yes/no menus with default option
 
-`--[no-]notes`
-: Output notes if included in the template
+- `--help` -- Show this message
 
-`--stdout`
-: Send results report to STDOUT instead of STDERR
+- `--[no-]notes` -- Output notes if included in the template
 
-`--version`
-: Display the program version
+- `-q|--quiet` -- Silence info messages
 
-`-x|--[no-]noauto`
-: Exclude auto tags and default tags
+- `--stdout` -- Send results report to STDOUT instead of STDERR
+
+- `--verbose|--debug` -- Verbose output
+
+- `--version` -- Display the program version
+
+- `-x|--noauto` -- Exclude auto tags and default tags
 
 ## Commands
 
-### add_section  SECTION_NAME {#add_section}
+## add_section
 
-**Add a new section to the "doing" file**{:.description}
+_Add a new section to the "doing" file_
 
-### again (*or* resume) {#again}
+> doing add_section SECTION_NAME 
 
-**Repeat last entry as new entry**{:.description}
 
-##### Options
+## again/resume
 
-`--bool BOOLEAN`
-: Boolean used to combine multiple tags
-: *Default Value:* `AND`
-: *Must Match:* `(?i-mx:^(?:and|all|any|or|not|none)$)`
+_Repeat last entry as new entry_
 
-`--in SECTION_NAME`
-: Add new entry to section (default: same section as repeated entry)
-: *Default Value:* `None`
+> doing again 
+>
+> doing resume 
 
-`-n|--note TEXT`
-: Note
-: *Default Value:* `None`
 
-`-s|--section NAME`
-: Section
-: *Default Value:* `All`
+**Options:**
 
-`--search QUERY`
-: Repeat last entry matching search. Surround with slashes for regex (e.g. "/query/").
-: *Default Value:* `None`
+- `--bool BOOLEAN` -- Boolean used to combine multiple tags (default: `AND`)
 
-`--tag TAG`
-: Repeat last entry matching tags. Combine multiple tags with a comma.
-: *Default Value:* `None`
+- `--in SECTION_NAME` -- Add new entry to section (default: same section as repeated entry) (default: `None`)
 
-### archive  SECTION_NAME {#archive}
+- `-n|--note TEXT` -- Note (default: `None`)
 
-**Move entries between sections**{:.description}
+- `-s|--section NAME` -- Get last entry from a specific section (default: `All`)
 
-##### Options
+- `--search QUERY` -- Repeat last entry matching search. Surround with slashes for regex (e.g. "/query/"), start with a single quote for exact match ("'query"). (default: `None`)
 
-`--before DATE_STRING`
-: Archive entries older than date
+- `--tag TAG` -- Repeat last entry matching tags. Combine multiple tags with a comma. (default: `None`)
+
+- `-e|--editor` -- Edit duplicated entry with $EDITOR before adding
+
+## archive
+
+_Move entries between sections_
+
+> doing archive SECTION_NAME 
+
+
+**Options:**
+
+- `--before DATE_STRING` -- Archive entries older than date
+
     (Flexible date format, e.g. 1/27/2021, 2020-07-19, or Monday 3pm)
+ (default: `None`)
 
-: *Default Value:* `None`
+- `--bool BOOLEAN` -- Tag boolean (AND\|OR\|NOT) (default: `AND`)
 
-`--bool BOOLEAN`
-: Tag boolean (AND\|OR\|NOT)
-: *Default Value:* `AND`
-: *Must Match:* `(?i-mx:^(?:and|all|any|or|not|none)$)`
+- `-k|--keep X` -- How many items to keep (ignored if archiving by tag or search) (default: `None`)
 
-`-k|--keep X`
-: How many items to keep (ignored if archiving by tag or search)
-: *Default Value:* `None`
-: *Must Match:* `(?-mix:^\d+$)`
+- `--search QUERY` -- Search filter (default: `None`)
 
-`--search QUERY`
-: Search filter
-: *Default Value:* `None`
+- `-t|--to SECTION_NAME` -- Move entries to (default: `Archive`)
 
-`-t|--to SECTION_NAME`
-: Move entries to
-: *Default Value:* `Archive`
+- `--tag TAG` -- Tag filter, combine multiple tags with a comma. Added for compatibility with other commands. (default: `None`)
 
-`--tag TAG`
-: Tag filter, combine multiple tags with a comma. Added for compatibility with other commands.
-: *Default Value:* `None`
+- `--[no-]label` -- Label moved items with @from(SECTION_NAME)
 
-`--[no-]label`
-: Label moved items with @from(SECTION_NAME)
+## cancel
 
-### cancel  COUNT {#cancel}
-
-**End last X entries with no time tracked**{:.description}
+_End last X entries with no time tracked_
 
 Adds @done tag without datestamp so no elapsed time is recorded. Alias for `doing finish --no-date`.
 
-##### Options
+> doing cancel COUNT 
 
-`--bool BOOLEAN`
-: Boolean (AND\|OR\|NOT) with which to combine multiple tag filters
-: *Default Value:* `AND`
-: *Must Match:* `(?i-mx:^(?:and|all|any|or|not|none)$)`
 
-`-s|--section NAME`
-: Section
-: *Default Value:* `None`
+**Options:**
 
-`--tag TAG`
-: Cancel the last X entries containing TAG. Separate multiple tags with comma (--tag=tag1,tag2)
-: *Default Value:* `None`
+- `--bool BOOLEAN` -- Boolean (AND\|OR\|NOT) with which to combine multiple tag filters (default: `AND`)
 
-`-a|--archive`
-: Archive entries
+- `-s|--section NAME` -- Section (default: `None`)
 
-`-u|--unfinished`
-: Cancel last entry (or entries) not already marked @done
+- `--tag TAG` -- Cancel the last X entries containing TAG. Separate multiple tags with comma (--tag=tag1,tag2) (default: `None`)
 
-### choose {#choose}
+- `-a|--archive` -- Archive entries
 
-**Select a section to display from a menu**{:.description}
+- `-u|--unfinished` -- Cancel last entry (or entries) not already marked @done
 
-### colors {#colors}
+## choose
 
-**List available color variables for configuration templates and views**{:.description}
+_Select a section to display from a menu_
 
-### config {#config}
+> doing choose 
 
-**Edit the configuration file**{:.description}
 
-##### Options
+## colors
 
-`-a APP_NAME`
-: Application to use
-: *Default Value:* `None`
+_List available color variables for configuration templates and views_
 
-`-b BUNDLE_ID`
-: Application bundle id to use
-: *Default Value:* `None`
+> doing colors 
 
-`-e|--editor EDITOR`
-: Editor to use
-: *Default Value:* `None`
 
-`-u|--update`
-: Update config file with missing configuration options
+## config
 
-`-x`
-: Use the config_editor_app defined in ~/.doingrc (Sublime Text)
+_Edit the configuration file_
 
-### done (*or* did)  ENTRY {#done}
+> doing config 
 
-**Add a completed item with @done(date). No argument finishes last entry.**{:.description}
 
-##### Options
+**Options:**
 
-`--at DATE_STRING`
-: Set finish date to specific date/time (natural langauge parsed, e.g. --at=1:30pm). If used, ignores --back. Used with --took, backdates start date
-: *Default Value:* `None`
+- `-a APP_NAME` -- Application to use (default: `None`)
 
-`-b|--back DATE_STRING`
-: Backdate start date by interval [4pm\|20m\|2h\|yesterday noon]
-: *Default Value:* `None`
+- `-b BUNDLE_ID` -- Application bundle id to use (default: `None`)
 
-`-s|--section NAME`
-: Section
-: *Default Value:* `None`
+- `-d|--dump KEY` -- Show a config key value. Separate key paths with colons or dots, e.g. "export_templates.html". Use . to output the entire config. (default: `None`)
 
-`-t|--took INTERVAL`
-: Set completion date to start date plus interval (XX[mhd] or HH:MM). If used without the --back option, the start date will be moved back to allow the completion date to be the current time.
-: *Default Value:* `None`
+- `-e|--editor EDITOR` -- Editor to use (default: `None`)
 
-`-a|--archive`
-: Immediately archive the entry
+- `-o|--output FORMAT` -- Format for --dump (json\|yaml\|raw) (default: `yaml`)
 
-`--[no-]date`
-: Include date
+- `-u|--update` -- Update config file with missing configuration options
 
-`-e|--editor`
-: Edit entry with /Users/ttscoff/scripts/editor.sh
+- `-x` -- Use the config_editor_app defined in ~/.doingrc (Sublime Text)
 
-`-r|--remove`
-: Remove @done tag
+## done/did
 
-### finish  COUNT {#finish}
+_Add a completed item with @done(date). No argument finishes last entry._
 
-**Mark last X entries as @done**{:.description}
+> doing done ENTRY 
+>
+> doing did ENTRY 
+
+
+**Options:**
+
+- `--at DATE_STRING` -- Set finish date to specific date/time (natural langauge parsed, e.g. --at=1:30pm). If used, ignores --back. Used with --took, backdates start date (default: `None`)
+
+- `-b|--back DATE_STRING` -- Backdate start date by interval [4pm\|20m\|2h\|yesterday noon] (default: `None`)
+
+- `-s|--section NAME` -- Section (default: `None`)
+
+- `-t|--took INTERVAL` -- Set completion date to start date plus interval (XX[mhd] or HH:MM). If used without the --back option, the start date will be moved back to allow the completion date to be the current time. (default: `None`)
+
+- `-a|--archive` -- Immediately archive the entry
+
+- `--[no-]date` -- Include date
+
+- `-e|--editor` -- Edit entry with $EDITOR
+
+- `-r|--remove` -- Remove @done tag
+
+## finish
+
+_Mark last X entries as @done_
 
 Marks the last X entries with a @done tag and current date. Does not alter already completed entries.
 
-##### Options
+> doing finish COUNT 
 
-`--at DATE_STRING`
-: Set finish date to specific date/time (natural langauge parsed, e.g. --at=1:30pm). If used, ignores --back.
-: *Default Value:* `None`
 
-`-b|--back DATE_STRING`
-: Backdate completed date to date string [4pm\|20m\|2h\|yesterday noon]
-: *Default Value:* `None`
+**Options:**
 
-`--bool BOOLEAN`
-: Boolean (AND\|OR\|NOT) with which to combine multiple tag filters
-: *Default Value:* `AND`
-: *Must Match:* `(?i-mx:^(?:and|all|any|or|not|none)$)`
+- `--at DATE_STRING` -- Set finish date to specific date/time (natural langauge parsed, e.g. --at=1:30pm). If used, ignores --back. (default: `None`)
 
-`-s|--section NAME`
-: Section
-: *Default Value:* `None`
+- `-b|--back DATE_STRING` -- Backdate completed date to date string [4pm\|20m\|2h\|yesterday noon] (default: `None`)
 
-`--search QUERY`
-: Finish the last X entries matching search filter, surround with slashes for regex (e.g. "/query.*/")
-: *Default Value:* `None`
+- `--bool BOOLEAN` -- Boolean (AND\|OR\|NOT) with which to combine multiple tag filters (default: `AND`)
 
-`-t|--took INTERVAL`
-: Set the completed date to the start date plus XX[hmd]
-: *Default Value:* `None`
+- `-s|--section NAME` -- Section (default: `None`)
 
-`--tag TAG`
-: Finish the last X entries containing TAG. Separate multiple tags with comma (--tag=tag1,tag2), combine with --bool
-: *Default Value:* `None`
+- `--search QUERY` -- Finish the last X entries matching search filter, surround with slashes for regex (e.g. "/query.*/"), start with single quote for exact match ("'query") (default: `None`)
 
-`-a|--archive`
-: Archive entries
+- `-t|--took INTERVAL` -- Set the completed date to the start date plus XX[hmd] (default: `None`)
 
-`--auto`
-: Auto-generate finish dates from next entry's start time. Automatically generate completion dates 1 minute before next item (in any section) began. --auto overrides the --date and --back parameters.
+- `--tag TAG` -- Finish the last X entries containing TAG. Separate multiple tags with comma (--tag=tag1,tag2), combine with --bool (default: `None`)
 
-`--[no-]date`
-: Include date
+- `-a|--archive` -- Archive entries
 
-`-u|--unfinished`
-: Finish last entry (or entries) not already marked @done
+- `--auto` -- Auto-generate finish dates from next entry's start time. Automatically generate completion dates 1 minute before next item (in any section) began. --auto overrides the --date and --back parameters.
 
-### grep (*or* search)  SEARCH_PATTERN {#grep}
+- `--[no-]date` -- Include date
 
-**Search for entries**{:.description}
+- `-u|--unfinished` -- Finish last entry (or entries) not already marked @done
+
+## grep/search
+
+_Search for entries_
 
 Search all sections (or limit to a single section) for entries matching text or regular expression. Normal strings are fuzzy matched.
 
 To search with regular expressions, single quote the string and surround with slashes: `doing search '/\bm.*?x\b/'`
 
-##### Options
+> doing grep SEARCH_PATTERN 
+>
+> doing search SEARCH_PATTERN 
 
-`--after DATE_STRING`
-: Constrain search to entries newer than date
-: *Default Value:* `None`
 
-`--before DATE_STRING`
-: Constrain search to entries older than date
-: *Default Value:* `None`
+**Options:**
 
-`-o|--output FORMAT`
-: Output to export format (csv\|doing\|html\|markdown\|say\|taskpaper\|template\|timeline)
-: *Default Value:* `None`
-: *Must Match:* `(?i-mx:^(?:csv|html?|web(?:page)?|json|time(?:line)?|markdown|mk?d|gfm|task(?:paper)?|tp|template|doing|template|doing|say(?:it)?)$)`
+- `--after DATE_STRING` -- Constrain search to entries newer than date (default: `None`)
 
-`-s|--section NAME`
-: Section
-: *Default Value:* `All`
+- `--before DATE_STRING` -- Constrain search to entries older than date (default: `None`)
 
-`--tag_sort KEY`
-: Sort tags by (name\|time)
-: *Default Value:* `name`
-: *Must Match:* `(?i-mx:^(?:name|time)$)`
+- `-o|--output FORMAT` -- Output to export format (csv\|doing\|html\|markdown\|say\|taskpaper\|template\|timeline) (default: `None`)
 
-`-i|--interactive`
-: Display an interactive menu of results to perform further operations
+- `-s|--section NAME` -- Section (default: `All`)
 
-`--only_timed`
-: Only show items with recorded time intervals
+- `--tag_sort KEY` -- Sort tags by (name\|time) (default: `name`)
 
-`-t|--[no-]times`
-: Show time intervals on @done tasks
+- `-i|--interactive` -- Display an interactive menu of results to perform further operations
 
-`--totals`
-: Show intervals with totals at the end of output
+- `--only_timed` -- Only show items with recorded time intervals
 
-### help  command {#help}
+- `-t|--[no-]times` -- Show time intervals on @done tasks
 
-**Shows a list of commands or help for one command**{:.description}
+- `--totals` -- Show intervals with totals at the end of output
+
+## help
+
+_Shows a list of commands or help for one command_
 
 Gets help for the application or its commands. Can also list the commands in a way helpful to creating a bash-style completion function
 
-##### Options
+> doing help command 
 
-`-c`
-: List commands one per line, to assist with shell completion
 
-### import  PATH {#import}
+**Options:**
 
-**Import entries from an external source**{:.description}
+- `-c` -- List commands one per line, to assist with shell completion
 
-Imports entries from other sources. Currently only handles JSON reports exported from Timing.app.
+## import
 
-##### Options
+_Import entries from an external source_
 
-`--end DAYS`
-: Import entries before X days ago, ignoring newer entries. Only valid if import plugin has implemented date range filtering.
-: *Default Value:* `0`
-: *Must Match:* `(?-mix:^\d+$)`
+Imports entries from other sources. Available plugins: calendar, doing, timing
 
-`-f|--from DATE_OR_RANGE`
-: Date range to import. Date range argument should be quoted. Date specifications can be natural language.
+> doing import PATH 
+
+
+**Options:**
+
+- `--after DATE_STRING` -- Import entries newer than date (default: `None`)
+
+- `--before DATE_STRING` -- Import entries older than date (default: `None`)
+
+- `-f|--from DATE_OR_RANGE` -- Date range to import. Date range argument should be quoted. Date specifications can be natural language.
+
     To specify a range, use "to" or "through": `--from "monday to friday"` or `--from 10/1 to 10/31`.
 
     Has no effect unless the import plugin has implemented date range filtering.
+ (default: `None`)
 
-: *Default Value:* `None`
+- `--prefix PREFIX` -- Prefix entries with (default: `None`)
 
-`--prefix PREFIX`
-: Prefix entries with
-: *Default Value:* `None`
+- `-s|--section NAME` -- Target section (default: `None`)
 
-`-s|--section NAME`
-: Target section
-: *Default Value:* `None`
+- `--search QUERY` -- Only import items matching search. Surround with slashes for regex (/query/), start with single quote for exact match ("'query") (default: `None`)
 
-`--start DAYS`
-: Import entries after X days ago, ignoring older entries. Only valid if import plugin has implemented date range filtering.
-: *Default Value:* `30`
-: *Must Match:* `(?-mix:^\d+$)`
+- `--tag TAGS` -- Tag all imported entries (default: `None`)
 
-`--tag TAGS`
-: Tag all imported entries
-: *Default Value:* `None`
+- `--type TYPE` -- Import type (calendar\|doing\|timing) (default: `doing`)
 
-`--type TYPE`
-: Import type
-: *Default Value:* `timing`
+- `--[no-]autotag` -- Autotag entries
 
-`--[no-]autotag`
-: Autotag entries
+- `--only_timed` -- Only import items with recorded time intervals
 
-`--[no-]overlap`
-: Allow entries that overlap existing times
+- `--[no-]overlap` -- Allow entries that overlap existing times
 
-### last {#last}
+## last
 
-**Show the last entry, optionally edit**{:.description}
+_Show the last entry, optionally edit_
 
-##### Options
+> doing last 
 
-`--bool BOOLEAN`
-: Tag boolean
-: *Default Value:* `AND`
-: *Must Match:* `(?i-mx:^(?:and|all|any|or|not|none)$)`
 
-`-s|--section NAME`
-: Specify a section
-: *Default Value:* `All`
+**Options:**
 
-`--search QUERY`
-: Search filter, surround with slashes for regex (/query/)
-: *Default Value:* `None`
+- `--bool BOOLEAN` -- Tag boolean (default: `AND`)
 
-`--tag TAG`
-: Tag filter, combine multiple tags with a comma.
-: *Default Value:* `None`
+- `-s|--section NAME` -- Specify a section (default: `All`)
 
-`-e|--editor`
-: Edit entry with /Users/ttscoff/scripts/editor.sh
+- `--search QUERY` -- Search filter, surround with slashes for regex (/query/), start with single quote for exact match ("'query") (default: `None`)
 
-### later  ENTRY {#later}
+- `--tag TAG` -- Tag filter, combine multiple tags with a comma. (default: `None`)
 
-**Add an item to the Later section**{:.description}
+- `-e|--editor` -- Edit entry with $EDITOR
 
-##### Options
+## later
 
-`-b|--back DATE_STRING`
-: Backdate start time to date string [4pm\|20m\|2h\|yesterday noon]
-: *Default Value:* `None`
+_Add an item to the Later section_
 
-`-n|--note TEXT`
-: Note
-: *Default Value:* `None`
+> doing later ENTRY 
 
-`-e|--editor`
-: Edit entry with /Users/ttscoff/scripts/editor.sh
 
-### mark (*or* flag) {#mark}
+**Options:**
 
-**Mark last entry as highlighted**{:.description}
+- `-b|--back DATE_STRING` -- Backdate start time to date string [4pm\|20m\|2h\|yesterday noon] (default: `None`)
 
-##### Options
+- `-n|--note TEXT` -- Note (default: `None`)
 
-`-s|--section NAME`
-: Section
-: *Default Value:* `None`
+- `-e|--editor` -- Edit entry with $EDITOR
 
-`-r|--remove`
-: Remove mark
+## mark/flag
 
-`-u|--unfinished`
-: Mark last entry not marked @done
+_Mark last entry as flagged_
 
-### meanwhile  ENTRY {#meanwhile}
+> doing mark 
+>
+> doing flag 
 
-**Finish any running @meanwhile tasks and optionally create a new one**{:.description}
 
-##### Options
+**Options:**
 
-`-b|--back DATE_STRING`
-: Backdate start date for new entry to date string [4pm\|20m\|2h\|yesterday noon]
-: *Default Value:* `None`
+- `--bool BOOLEAN` -- Boolean (AND\|OR\|NOT) with which to combine multiple tag filters (default: `AND`)
 
-`-n|--note TEXT`
-: Note
-: *Default Value:* `None`
+- `-c|--count COUNT` -- How many recent entries to tag (0 for all) (default: `1`)
 
-`-s|--section NAME`
-: Section
-: *Default Value:* `None`
+- `-s|--section SECTION_NAME` -- Section (default: `All`)
 
-`-a|--[no-]archive`
-: Archive previous @meanwhile entry
+- `--search QUERY` -- Flag the last entry matching search filter, surround with slashes for regex (e.g. "/query.*/"), start with single quote for exact match ("'query") (default: `None`)
 
-`-e|--editor`
-: Edit entry with /Users/ttscoff/scripts/editor.sh
+- `--tag TAG` -- Flag the last entry containing TAG. Separate multiple tags with comma (--tag=tag1,tag2), combine with --bool (default: `None`)
 
-### note  NOTE_TEXT {#note}
+- `-d|--date` -- Include current date/time with tag
 
-**Add a note to the last entry**{:.description}
+- `--force` -- Don't ask permission to flag all entries when count is 0
+
+- `-r|--remove` -- Remove flag
+
+- `-u|--unfinished` -- Flag last entry (or entries) not marked @done
+
+## meanwhile
+
+_Finish any running @meanwhile tasks and optionally create a new one_
+
+> doing meanwhile ENTRY 
+
+
+**Options:**
+
+- `-b|--back DATE_STRING` -- Backdate start date for new entry to date string [4pm\|20m\|2h\|yesterday noon] (default: `None`)
+
+- `-n|--note TEXT` -- Note (default: `None`)
+
+- `-s|--section NAME` -- Section (default: `None`)
+
+- `-a|--[no-]archive` -- Archive previous @meanwhile entry
+
+- `-e|--editor` -- Edit entry with $EDITOR
+
+## note
+
+_Add a note to the last entry_
 
 If -r is provided with no other arguments, the last note is removed. If new content is specified through arguments or STDIN, any previous note will be replaced with the new one.
 
  Use -e to load the last entry in a text editor where you can append a note.
 
-##### Options
+> doing note NOTE_TEXT 
 
-`-s|--section NAME`
-: Section
-: *Default Value:* `All`
 
-`-e|--editor`
-: Edit entry with /Users/ttscoff/scripts/editor.sh
+**Options:**
 
-`-r|--remove`
-: Replace/Remove last entry's note (default append)
+- `--bool BOOLEAN` -- Boolean (AND\|OR\|NOT) with which to combine multiple tag filters (default: `AND`)
 
-### now (*or* next)  ENTRY {#now}
+- `-s|--section NAME` -- Section (default: `All`)
 
-**Add an entry**{:.description}
+- `--search QUERY` -- Add/remove note from last entry matching search filter, surround with slashes for regex (e.g. "/query.*/"), start with single quote for exact match ("'query") (default: `None`)
 
-##### Options
+- `--tag TAG` -- Add/remove note from last entry matching tag (default: `None`)
 
-`-b|--back DATE_STRING`
-: Backdate start time [4pm\|20m\|2h\|yesterday noon]
-: *Default Value:* `None`
+- `-e|--editor` -- Edit entry with $EDITOR
 
-`-n|--note TEXT`
-: Note
-: *Default Value:* `None`
+- `-r|--remove` -- Replace/Remove last entry's note (default append)
 
-`-s|--section NAME`
-: Section
-: *Default Value:* `None`
+## now/next
 
-`-e|--editor`
-: Edit entry with /Users/ttscoff/scripts/editor.sh
+_Add an entry_
 
-`-f|--finish_last`
-: Timed entry, marks last entry in section as @done
+> doing now ENTRY 
+>
+> doing next ENTRY 
 
-### on  DATE_STRING {#on}
 
-**List entries for a date**{:.description}
+**Options:**
+
+- `-b|--back DATE_STRING` -- Backdate start time [4pm\|20m\|2h\|yesterday noon] (default: `None`)
+
+- `-n|--note TEXT` -- Note (default: `None`)
+
+- `-s|--section NAME` -- Section (default: `None`)
+
+- `-e|--editor` -- Edit entry with $EDITOR
+
+- `-f|--finish_last` -- Timed entry, marks last entry in section as @done
+
+## on
+
+_List entries for a date_
 
 Date argument can be natural language. "thursday" would be interpreted as "last thursday,"
 
@@ -482,514 +422,384 @@ and "2d" would be interpreted as "two days ago." If you use "to" or "through" be
 
 it will create a range.
 
-##### Options
+> doing on DATE_STRING 
 
-`-o|--output FORMAT`
-: Output to export format (csv\|doing\|html\|markdown\|say\|taskpaper\|template\|timeline)
-: *Default Value:* `None`
-: *Must Match:* `(?i-mx:^(?:csv|html?|web(?:page)?|json|time(?:line)?|markdown|mk?d|gfm|task(?:paper)?|tp|template|doing|template|doing|say(?:it)?)$)`
 
-`-s|--section NAME`
-: Section
-: *Default Value:* `All`
+**Options:**
 
-`--tag_sort KEY`
-: Sort tags by (name\|time)
-: *Default Value:* `name`
-: *Must Match:* `(?i-mx:^(?:name|time)$)`
+- `-o|--output FORMAT` -- Output to export format (csv\|doing\|html\|markdown\|say\|taskpaper\|template\|timeline) (default: `None`)
 
-`-t|--[no-]times`
-: Show time intervals on @done tasks
+- `-s|--section NAME` -- Section (default: `All`)
 
-`--totals`
-: Show time totals at the end of output
+- `--tag_sort KEY` -- Sort tags by (name\|time) (default: `name`)
 
-### open {#open}
+- `-t|--[no-]times` -- Show time intervals on @done tasks
 
-**Open the "doing" file in an editor**{:.description}
+- `--totals` -- Show time totals at the end of output
 
-`doing open` defaults to using the editor_app setting in /Users/ttscoff/.doingrc (Taskpaper)
-##### Options
+## open
 
-`-a|--app APP_NAME`
-: Open with app name
-: *Default Value:* `None`
+_Open the "doing" file in an editor_
 
-`-b|--bundle_id BUNDLE_ID`
-: Open with app bundle id
-: *Default Value:* `None`
+`doing open` defaults to using the editor_app setting in ~/.doingrc (Taskpaper)
+> doing open 
 
-`-e|--editor`
-: Open with $EDITOR (/Users/ttscoff/scripts/editor.sh)
 
-### recent  COUNT {#recent}
+**Options:**
 
-**List recent entries**{:.description}
+- `-a|--app APP_NAME` -- Open with app name (default: `None`)
 
-##### Options
+- `-b|--bundle_id BUNDLE_ID` -- Open with app bundle id (default: `None`)
 
-`-s|--section NAME`
-: Section
-: *Default Value:* `All`
+- `-e|--editor` -- Open with $EDITOR ($EDITOR)
 
-`--tag_sort KEY`
-: Sort tags by (name\|time)
-: *Default Value:* `name`
-: *Must Match:* `(?i-mx:^(?:name|time)$)`
+## plugins
 
-`-t|--[no-]times`
-: Show time intervals on @done tasks
+_List installed plugins_
 
-`--totals`
-: Show intervals with totals at the end of output
+Lists available plugins, including user-installed plugins.
 
-### rotate {#rotate}
+Export plugins are available with the `--output` flag on commands that support it.
 
-**Move entries to archive file**{:.description}
+Import plugins are available using `doing import --type PLUGIN`.
 
-##### Options
+> doing plugins 
 
-`--before DATE_STRING`
-: Rotate entries older than date
+
+**Options:**
+
+- `-t|--type TYPE` -- List plugins of type (import, export) (default: `all`)
+
+- `-c|--[no-]column` -- List in single column for completion
+
+## recent
+
+_List recent entries_
+
+> doing recent COUNT 
+
+
+**Options:**
+
+- `-s|--section NAME` -- Section (default: `All`)
+
+- `--tag_sort KEY` -- Sort tags by (name\|time) (default: `name`)
+
+- `-t|--[no-]times` -- Show time intervals on @done tasks
+
+- `--totals` -- Show intervals with totals at the end of output
+
+## rotate
+
+_Move entries to archive file_
+
+> doing rotate 
+
+
+**Options:**
+
+- `--before DATE_STRING` -- Rotate entries older than date
+
     (Flexible date format, e.g. 1/27/2021, 2020-07-19, or Monday 3pm)
+ (default: `None`)
 
-: *Default Value:* `None`
+- `--bool BOOLEAN` -- Tag boolean (AND\|OR\|NOT) (default: `AND`)
 
-`--bool BOOLEAN`
-: Tag boolean (AND\|OR\|NOT)
-: *Default Value:* `AND`
-: *Must Match:* `(?i-mx:^(?:and|all|any|or|not|none)$)`
+- `-k|--keep X` -- How many items to keep in each section (most recent) (default: `None`)
 
-`-k|--keep X`
-: How many items to keep in each section (most recent)
-: *Default Value:* `None`
-: *Must Match:* `(?-mix:^\d+$)`
+- `-s|--section SECTION_NAME` -- Section to rotate (default: `All`)
 
-`-s|--section SECTION_NAME`
-: Section to rotate
-: *Default Value:* `All`
+- `--search QUERY` -- Search filter (default: `None`)
 
-`--search QUERY`
-: Search filter
-: *Default Value:* `None`
+- `--tag TAG` -- Tag filter, combine multiple tags with a comma. Added for compatibility with other commands. (default: `None`)
 
-`--tag TAG`
-: Tag filter, combine multiple tags with a comma. Added for compatibility with other commands.
-: *Default Value:* `None`
+## sections
 
-### sections {#sections}
+_List sections_
 
-**List sections**{:.description}
+> doing sections 
 
-##### Options
 
-`-c|--[no-]column`
-: List in single column
+**Options:**
 
-### select {#select}
+- `-c|--[no-]column` -- List in single column
 
-**Display an interactive menu to perform operations (requires fzf)**{:.description}
+## select
+
+_Display an interactive menu to perform operations_
 
 List all entries and select with typeahead fuzzy matching.
 
-Multiple selections are allowed, hit tab to add the highlighted entry to the selection. Return processes the selected entries.
+Multiple selections are allowed, hit tab to add the highlighted entry to the
 
-##### Options
+selection, and use ctrl-a to select all visible items. Return processes the
 
-`-m|--move SECTION`
-: Move selected items to section
-: *Default Value:* `None`
+selected entries.
 
-`-o|--output FORMAT`
-: Output entries to format (csv\|doing\|html\|markdown\|say\|taskpaper\|template\|timeline)
-: *Default Value:* `None`
-: *Must Match:* `(?i-mx:^(?:csv|html?|web(?:page)?|json|time(?:line)?|markdown|mk?d|gfm|task(?:paper)?|tp|template|doing|template|doing|say(?:it)?)$)`
+> doing select 
 
-`-q|--query QUERY`
-: Initial search query for filtering. Matching is fuzzy. For exact matching, start query with a single quote, e.g. `--query "'search"
-: *Default Value:* `None`
 
-`-s|--section SECTION`
-: Select from a specific section
-: *Default Value:* `None`
+**Options:**
 
-`--save_to FILE`
-: Save selected entries to file using --output format
-: *Default Value:* `None`
+- `-m|--move SECTION` -- Move selected items to section (default: `None`)
 
-`-t|--tag TAG`
-: Tag selected entries
-: *Default Value:* `None`
+- `-o|--output FORMAT` -- Output entries to format (csv\|doing\|html\|markdown\|say\|taskpaper\|template\|timeline) (default: `None`)
 
-`-a|--archive`
-: Archive selected items
+- `-q|--query|--search QUERY` -- Initial search query for filtering. Matching is fuzzy. For exact matching, start query with a single quote, e.g. `--query "'search" (default: `None`)
 
-`-c|--cancel`
-: Cancel selected items (add @done without timestamp)
+- `-s|--section SECTION` -- Select from a specific section (default: `None`)
 
-`-d|--delete`
-: Delete selected items
+- `--save_to FILE` -- Save selected entries to file using --output format (default: `None`)
 
-`-e|--editor`
-: Edit selected item(s)
+- `-t|--tag TAG` -- Tag selected entries (default: `None`)
 
-`-f|--finish`
-: Add @done with current time to selected item(s)
+- `-a|--archive` -- Archive selected items
 
-`--flag`
-: Add flag to selected item(s)
+- `-c|--cancel` -- Cancel selected items (add @done without timestamp)
 
-`--force`
-: Perform action without confirmation.
+- `-d|--delete` -- Delete selected items
 
-`--[no-]menu`
-: Use --no-menu to skip the interactive menu. Use with --query to filter items and act on results automatically. Test with `--output doing` to preview matches.
+- `-e|--editor` -- Edit selected item(s)
 
-`-r|--remove`
-: Reverse -c, -f, --flag, and -t (remove instead of adding)
+- `-f|--finish` -- Add @done with current time to selected item(s)
 
-### show  [SECTION|@TAGS] {#show}
+- `--flag` -- Add flag to selected item(s)
 
-**List all entries**{:.description}
+- `--force` -- Perform action without confirmation.
+
+- `--[no-]menu` -- Use --no-menu to skip the interactive menu. Use with --query to filter items and act on results automatically. Test with `--output doing` to preview matches.
+
+- `-r|--remove` -- Reverse -c, -f, --flag, and -t (remove instead of adding)
+
+## show
+
+_List all entries_
 
 The argument can be a section name, @tag(s) or both. "pick" or "choose" as an argument will offer a section menu.
 
-##### Options
+> doing show [SECTION|@TAGS] 
 
-`-a|--age AGE`
-: Age (oldest\|newest)
-: *Default Value:* `newest`
 
-`--after DATE_STRING`
-: View entries newer than date
-: *Default Value:* `None`
+**Options:**
 
-`-b|--bool BOOLEAN`
-: Tag boolean (AND,OR,NOT)
-: *Default Value:* `OR`
-: *Must Match:* `(?i-mx:^(?:and|all|any|or|not|none)$)`
+- `-a|--age AGE` -- Age (oldest\|newest) (default: `newest`)
 
-`--before DATE_STRING`
-: View entries older than date
-: *Default Value:* `None`
+- `--after DATE_STRING` -- View entries newer than date (default: `None`)
 
-`-c|--count MAX`
-: Max count to show
-: *Default Value:* `0`
+- `-b|--bool BOOLEAN` -- Tag boolean (AND,OR,NOT) (default: `OR`)
 
-`-f|--from DATE_OR_RANGE`
-: Date range to show, or a single day to filter date on.
+- `--before DATE_STRING` -- View entries older than date (default: `None`)
+
+- `-c|--count MAX` -- Max count to show (default: `0`)
+
+- `-f|--from DATE_OR_RANGE` -- Date range to show, or a single day to filter date on.
+
     Date range argument should be quoted. Date specifications can be natural language.
 
     To specify a range, use "to" or "through": `doing show --from "monday to friday"`
+ (default: `None`)
 
-: *Default Value:* `None`
+- `-o|--output FORMAT` -- Output to export format (csv\|doing\|html\|markdown\|say\|taskpaper\|template\|timeline) (default: `None`)
 
-`-o|--output FORMAT`
-: Output to export format (csv\|doing\|html\|markdown\|say\|taskpaper\|template\|timeline)
-: *Default Value:* `None`
-: *Must Match:* `(?i-mx:^(?:csv|html?|web(?:page)?|json|time(?:line)?|markdown|mk?d|gfm|task(?:paper)?|tp|template|doing|template|doing|say(?:it)?)$)`
+- `-s|--sort ORDER` -- Sort order (asc/desc) (default: `asc`)
 
-`-s|--sort ORDER`
-: Sort order (asc/desc)
-: *Default Value:* `asc`
-: *Must Match:* `(?i-mx:^(?:a(?:sc)?|d(?:esc)?)$)`
+- `--search QUERY` -- Search filter, surround with slashes for regex (/query/), start with single quote for exact match ("'query") (default: `None`)
 
-`--search QUERY`
-: Search filter, surround with slashes for regex (/query/)
-: *Default Value:* `None`
+- `--tag TAG` -- Tag filter, combine multiple tags with a comma. Added for compatibility with other commands. (default: `None`)
 
-`--tag TAG`
-: Tag filter, combine multiple tags with a comma. Added for compatibility with other commands.
-: *Default Value:* `None`
+- `--tag_order DIRECTION` -- Tag sort direction (asc\|desc) (default: `asc`)
 
-`--tag_order DIRECTION`
-: Tag sort direction (asc\|desc)
-: *Default Value:* `asc`
-: *Must Match:* `(?i-mx:^(?:a(?:sc)?|d(?:esc)?)$)`
+- `--tag_sort KEY` -- Sort tags by (name\|time) (default: `name`)
 
-`--tag_sort KEY`
-: Sort tags by (name\|time)
-: *Default Value:* `name`
-: *Must Match:* `(?i-mx:^(?:name|time))`
+- `--only_timed` -- Only show items with recorded time intervals
 
-`--only_timed`
-: Only show items with recorded time intervals
+- `-t|--[no-]times` -- Show time intervals on @done tasks
 
-`-t|--[no-]times`
-: Show time intervals on @done tasks
+- `--totals` -- Show intervals with totals at the end of output
 
-`--totals`
-: Show intervals with totals at the end of output
+## since
 
-### since  DATE_STRING {#since}
-
-**List entries since a date**{:.description}
+_List entries since a date_
 
 Date argument can be natural language and are always interpreted as being in the past. "thursday" would be interpreted as "last thursday,"
 
 and "2d" would be interpreted as "two days ago."
 
-##### Options
+> doing since DATE_STRING 
 
-`-o|--output FORMAT`
-: Output to export format (csv\|doing\|html\|markdown\|say\|taskpaper\|template\|timeline)
-: *Default Value:* `None`
-: *Must Match:* `(?i-mx:^(?:csv|html?|web(?:page)?|json|time(?:line)?|markdown|mk?d|gfm|task(?:paper)?|tp|template|doing|template|doing|say(?:it)?)$)`
 
-`-s|--section NAME`
-: Section
-: *Default Value:* `All`
+**Options:**
 
-`--tag_sort KEY`
-: Sort tags by (name\|time)
-: *Default Value:* `name`
-: *Must Match:* `(?i-mx:^(?:name|time)$)`
+- `-o|--output FORMAT` -- Output to export format (csv\|doing\|html\|markdown\|say\|taskpaper\|template\|timeline) (default: `None`)
 
-`-t|--[no-]times`
-: Show time intervals on @done tasks
+- `-s|--section NAME` -- Section (default: `All`)
 
-`--totals`
-: Show time totals at the end of output
+- `--tag_sort KEY` -- Sort tags by (name\|time) (default: `name`)
 
-### tag  TAG... {#tag}
+- `-t|--[no-]times` -- Show time intervals on @done tasks
 
-**Add tag(s) to last entry**{:.description}
+- `--totals` -- Show time totals at the end of output
 
-Add (or remove) tags from the last entry, or from multiple entries
+## tag
 
-          (with `--count`), entries matching a search (with `--search), or entries
+_Add tag(s) to last entry_
 
-          containing another tag (with `--tag`).
+Add (or remove) tags from the last entry, or from multiple entries (with `--count`), entries matching a search (with `--search`), or entries containing another tag (with `--tag`). When removing tags with `-r`, wildcards are allowed (`*` to match multiple characters, `?` to match a single character). With `--regex`, regular expressions will be interpreted instead of wildcards. For all tag removals the match is case insensitive by default, but if the tag search string contains any uppercase letters, the match will become case sensitive automatically. Tag name arguments do not need to be prefixed with @.
 
-          When removing tags with `-r`, wildcards are allowed (`*` to match
+> doing tag TAG... 
 
-          multiple characters, `?` to match a single character). With `--regex`,
 
-          regular expressions will be interpreted instead of wildcards.
+**Options:**
 
-          For all tag removals the match is case insensitive by default, but if
+- `--bool BOOLEAN` -- Boolean (AND\|OR\|NOT) with which to combine multiple tag filters (default: `AND`)
 
-          the tag search string contains any uppercase letters, the match will
+- `-c|--count COUNT` -- How many recent entries to tag (0 for all) (default: `1`)
 
-          become case sensitive automatically.
+- `--rename ORIG_TAG` -- Replace existing tag with tag argument, wildcards (*,?) allowed, or use with --regex (default: `None`)
 
-          Tag name arguments do not need to be prefixed with @.
+- `-s|--section SECTION_NAME` -- Section (default: `All`)
 
-##### Options
+- `--search QUERY` -- Tag entries matching search filter, surround with slashes for regex (e.g. "/query.*/"), start with single quote for exact match ("'query") (default: `None`)
 
-`--bool BOOLEAN`
-: Boolean (AND\|OR\|NOT) with which to combine multiple tag filters
-: *Default Value:* `AND`
-: *Must Match:* `(?i-mx:^(?:and|all|any|or|not|none)$)`
+- `--tag TAG` -- Tag the last X entries containing TAG. Separate multiple tags with comma (--tag=tag1,tag2), combine with --bool (default: `None`)
 
-`-c|--count COUNT`
-: How many recent entries to tag (0 for all)
-: *Default Value:* `1`
+- `-a|--autotag` -- Autotag entries based on autotag configuration in ~/.doingrc
 
-`--rename ORIG_TAG`
-: Replace existing tag with tag argument, wildcards (*,?) allowed, or use with --regex
-: *Default Value:* `None`
+- `-d|--date` -- Include current date/time with tag
 
-`-s|--section SECTION_NAME`
-: Section
-: *Default Value:* `All`
+- `--force` -- Don't ask permission to tag all entries when count is 0
 
-`--search QUERY`
-: Tag entries matching search filter, surround with slashes for regex (e.g. "/query.*/")
-: *Default Value:* `None`
+- `-r|--remove` -- Remove given tag(s)
 
-`--tag TAG`
-: Tag the last X entries containing TAG. Separate multiple tags with comma (--tag=tag1,tag2), combine with --bool
-: *Default Value:* `None`
+- `--regex` -- Interpret tag string as regular expression (with --remove)
 
-`-a|--autotag`
-: Autotag entries based on autotag configuration in ~/.doingrc
+- `-u|--unfinished` -- Tag last entry (or entries) not marked @done
 
-`-d|--date`
-: Include current date/time with tag
+## template
 
-`--force`
-: Don't ask permission to tag all entries when count is 0
-
-`-r|--remove`
-: Remove given tag(s)
-
-`--regex`
-: Interpret tag string as regular expression (with --remove)
-
-`-u|--unfinished`
-: Tag last entry (or entries) not marked @done
-
-### template  TYPE {#template}
-
-**Output HTML, CSS, and Markdown (ERB) templates for customization**{:.description}
+_Output HTML, CSS, and Markdown (ERB) templates for customization_
 
 Templates are printed to STDOUT for piping to a file. Save them and use them in the configuration file under html_template.
 
  Example `doing template haml > ~/styles/my_doing.haml`
 
-##### Options
+> doing template TYPE 
 
-`-l|--[no-]list`
-: List all available templates
 
-### today {#today}
+**Options:**
 
-**List entries from today**{:.description}
+- `-c` -- List in single column for completion
 
-##### Options
+- `-l|--[no-]list` -- List all available templates
 
-`--after TIME_STRING`
-: View entries after specified time (e.g. 8am, 12:30pm, 15:00)
-: *Default Value:* `None`
+## today
 
-`--before TIME_STRING`
-: View entries before specified time (e.g. 8am, 12:30pm, 15:00)
-: *Default Value:* `None`
+_List entries from today_
 
-`-o|--output FORMAT`
-: Output to export format (csv\|doing\|html\|markdown\|say\|taskpaper\|template\|timeline)
-: *Default Value:* `None`
-: *Must Match:* `(?i-mx:^(?:csv|html?|web(?:page)?|json|time(?:line)?|markdown|mk?d|gfm|task(?:paper)?|tp|template|doing|template|doing|say(?:it)?)$)`
+> doing today 
 
-`-s|--section NAME`
-: Specify a section
-: *Default Value:* `All`
 
-`--tag_sort KEY`
-: Sort tags by (name\|time)
-: *Default Value:* `name`
-: *Must Match:* `(?i-mx:^(?:name|time)$)`
+**Options:**
 
-`-t|--[no-]times`
-: Show time intervals on @done tasks
+- `--after TIME_STRING` -- View entries after specified time (e.g. 8am, 12:30pm, 15:00) (default: `None`)
 
-`--totals`
-: Show time totals at the end of output
+- `--before TIME_STRING` -- View entries before specified time (e.g. 8am, 12:30pm, 15:00) (default: `None`)
 
-### undo {#undo}
+- `-o|--output FORMAT` -- Output to export format (csv\|doing\|html\|markdown\|say\|taskpaper\|template\|timeline) (default: `None`)
 
-**Undo the last change to the doing_file**{:.description}
+- `-s|--section NAME` -- Specify a section (default: `All`)
 
-##### Options
+- `--tag_sort KEY` -- Sort tags by (name\|time) (default: `name`)
 
-`-f|--file PATH`
-: Specify alternate doing file
-: *Default Value:* `None`
+- `-t|--[no-]times` -- Show time intervals on @done tasks
 
-### view  VIEW_NAME {#view}
+- `--totals` -- Show time totals at the end of output
 
-**Display a user-created view**{:.description}
+## undo
+
+_Undo the last change to the doing_file_
+
+> doing undo 
+
+
+**Options:**
+
+- `-f|--file PATH` -- Specify alternate doing file (default: `None`)
+
+## view
+
+_Display a user-created view_
 
 Command line options override view configuration
 
-##### Options
+> doing view VIEW_NAME 
 
-`--after DATE_STRING`
-: View entries newer than date
-: *Default Value:* `None`
 
-`-b|--bool BOOLEAN`
-: Tag boolean (AND,OR,NOT)
-: *Default Value:* `OR`
-: *Must Match:* `(?i-mx:^(?:and|all|any|or|not|none)$)`
+**Options:**
 
-`--before DATE_STRING`
-: View entries older than date
-: *Default Value:* `None`
+- `--after DATE_STRING` -- View entries newer than date (default: `None`)
 
-`-c|--count COUNT`
-: Count to display
-: *Default Value:* `None`
-: *Must Match:* `(?-mix:^\d+$)`
+- `-b|--bool BOOLEAN` -- Tag boolean (AND,OR,NOT) (default: `OR`)
 
-`-o|--output FORMAT`
-: Output to export format (csv\|doing\|html\|markdown\|say\|taskpaper\|template\|timeline)
-: *Default Value:* `None`
-: *Must Match:* `(?i-mx:^(?:csv|html?|web(?:page)?|json|time(?:line)?|markdown|mk?d|gfm|task(?:paper)?|tp|template|doing|template|doing|say(?:it)?)$)`
+- `--before DATE_STRING` -- View entries older than date (default: `None`)
 
-`-s|--section NAME`
-: Section
-: *Default Value:* `None`
+- `-c|--count COUNT` -- Count to display (default: `None`)
 
-`--search QUERY`
-: Search filter, surround with slashes for regex (/query/)
-: *Default Value:* `None`
+- `-o|--output FORMAT` -- Output to export format (csv\|doing\|html\|markdown\|say\|taskpaper\|template\|timeline) (default: `None`)
 
-`--tag TAG`
-: Tag filter, combine multiple tags with a comma.
-: *Default Value:* `None`
+- `-s|--section NAME` -- Section (default: `None`)
 
-`--tag_order DIRECTION`
-: Tag sort direction (asc\|desc)
-: *Default Value:* `None`
-: *Must Match:* `(?i-mx:^(?:a(?:sc)?|d(?:esc)?)$)`
+- `--search QUERY` -- Search filter, surround with slashes for regex (/query/), start with single quote for exact match ("'query") (default: `None`)
 
-`--tag_sort KEY`
-: Sort tags by (name\|time)
-: *Default Value:* `None`
-: *Must Match:* `(?i-mx:^(?:name|time)$)`
+- `--tag TAG` -- Tag filter, combine multiple tags with a comma. (default: `None`)
 
-`--[no-]color`
-: Include colors in output
+- `--tag_order DIRECTION` -- Tag sort direction (asc\|desc) (default: `None`)
 
-`--only_timed`
-: Only show items with recorded time intervals (override view settings)
+- `--tag_sort KEY` -- Sort tags by (name\|time) (default: `None`)
 
-`-t|--[no-]times`
-: Show time intervals on @done tasks
+- `--[no-]color` -- Include colors in output
 
-`--totals`
-: Show intervals with totals at the end of output
+- `--only_timed` -- Only show items with recorded time intervals (override view settings)
 
-### views {#views}
+- `-t|--[no-]times` -- Show time intervals on @done tasks
 
-**List available custom views**{:.description}
+- `--totals` -- Show intervals with totals at the end of output
 
-##### Options
+## views
 
-`-c|--[no-]column`
-: List in single column
+_List available custom views_
 
-### yesterday {#yesterday}
+> doing views 
 
-**List entries from yesterday**{:.description}
 
-##### Options
+**Options:**
 
-`--after TIME_STRING`
-: View entries after specified time (e.g. 8am, 12:30pm, 15:00)
-: *Default Value:* `None`
+- `-c|--[no-]column` -- List in single column
 
-`--before TIME_STRING`
-: View entries before specified time (e.g. 8am, 12:30pm, 15:00)
-: *Default Value:* `None`
+## yesterday
 
-`-o|--output FORMAT`
-: Output to export format (csv\|doing\|html\|markdown\|say\|taskpaper\|template\|timeline)
-: *Default Value:* `None`
-: *Must Match:* `(?i-mx:^(?:csv|html?|web(?:page)?|json|time(?:line)?|markdown|mk?d|gfm|task(?:paper)?|tp|template|doing|template|doing|say(?:it)?)$)`
+_List entries from yesterday_
 
-`-s|--section NAME`
-: Specify a section
-: *Default Value:* `All`
+> doing yesterday 
 
-`--tag_order DIRECTION`
-: Tag sort direction (asc\|desc)
-: *Default Value:* `asc`
-: *Must Match:* `(?i-mx:^(?:a(?:sc)?|d(?:esc)?)$)`
 
-`--tag_sort KEY`
-: Sort tags by (name\|time)
-: *Default Value:* `name`
-: *Must Match:* `(?i-mx:^(?:name|time)$)`
+**Options:**
 
-`-t|--[no-]times`
-: Show time intervals on @done tasks
+- `--after TIME_STRING` -- View entries after specified time (e.g. 8am, 12:30pm, 15:00) (default: `None`)
 
-`--totals`
-: Show time totals at the end of output
+- `--before TIME_STRING` -- View entries before specified time (e.g. 8am, 12:30pm, 15:00) (default: `None`)
+
+- `-o|--output FORMAT` -- Output to export format (csv\|doing\|html\|markdown\|say\|taskpaper\|template\|timeline) (default: `None`)
+
+- `-s|--section NAME` -- Specify a section (default: `All`)
+
+- `--tag_order DIRECTION` -- Tag sort direction (asc\|desc) (default: `asc`)
+
+- `--tag_sort KEY` -- Sort tags by (name\|time) (default: `name`)
+
+- `-t|--[no-]times` -- Show time intervals on @done tasks
+
+- `--totals` -- Show time totals at the end of output
 
 ## Default Command: [`recent`](#recent)
 
