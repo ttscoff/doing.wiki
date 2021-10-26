@@ -1,0 +1,445 @@
+### Attributes
+
+- `additional_configs` **[R]**
+- `auto_tag` **[RW]**
+- `config` **[RW]**
+- `config_file` **[RW]**
+- `content` **[R]**
+- `current_section` **[R]**
+- `default_option` **[RW]**
+- `doing_file` **[R]**
+- `user_home` **[RW]**
+
+## Methods
+
+## add_item(title, section = nil, opt = {})
+
+_Adds an entry_
+
+  * `title` – (String) The entry title
+
+  * `section` – (String) The section to add to
+
+  * `opt` – (Hash) Additional Options {:date, :note, :back, :timed}
+
+## add_section(title)
+
+_Adds a section._
+
+  * `title` – (String) The new section title
+
+## archive(section = @current_section, options = {})
+
+_Move entries from a section to Archive or other specified section_
+
+  * `section` – (String) The source section
+
+  * `options` – (Hash) Options
+
+## autotag(text)
+
+_Uses 'autotag' configuration to turn keywords into tags for time tracking. Does not repeat tags in a title, and only converts the first instance of an untagged keyword_
+
+  * `text` – (String) The text to tag
+
+## choose_from(options, prompt: 'Make a selection: ', multiple: false, sorted: true, fzf_args: [])
+
+_Generate a menu of options and allow user selection_
+
+Returns (String) The selected option
+
+## choose_from_items(items, opt = {}, include_section: false)
+
+## choose_section()
+
+_Generate a menu of sections and allow user selection_
+
+Returns (String) The selected section name
+
+## choose_view()
+
+_Generate a menu of views and allow user selection_
+
+Returns (String) The selected view name
+
+## chronify(input, future: false, guess: :begin)
+
+_Converts input string into a Time object when input takes on the following formats: - interval format e.g. '1d2h30m', '45m' etc. - a semantic phrase e.g. 'yesterday 5:30pm' - a strftime e.g. '2016-03-15 15:32:04 PDT'_
+
+  * `input` – (String) String to chronify
+
+Returns (DateTime) result
+
+## chronify_qty(qty)
+
+_Converts simple strings into seconds that can be added to a Time object_
+
+  * `qty` – (String) HH:MM or XX[[XXhm]] (1d2h30m, 45m, 1.5d, 1h20m, etc.)
+
+Returns (Integer) seconds
+
+## configure(opt = {})
+
+_Read user configuration and merge with defaults_
+
+  * `opt` – (Hash) Additional Options
+
+## create(filename = nil)
+
+_Create a new doing file_
+
+## dedup(items, no_overlap = false)
+
+_Remove items from a list that already exist in @content_
+
+  * `items` – (Array) The items to deduplicate
+
+  * `no_overlap` – (Boolean) Remove items with overlapping time spans
+
+## delete_item(item)
+
+_Delete an item from the index_
+
+  * `item` – The item
+
+## do_archive(sect, destination, opt = {})
+
+_Helper function, performs the actual archiving_
+
+  * `section` – (String) The source section
+
+  * `destination` – (String) The destination section
+
+  * `opt` – (Hash) Additional Options
+
+## edit_last(section: 'All', options: {})
+
+_Edit the last entry_
+
+  * `section` – (String) The section, default “All”
+
+## exec_available(cli)
+
+_Test if command line tool is available_
+
+  * `cli` – (String) The name or path of the cli
+
+## filter_items(items = [], opt: {})
+
+## find_local_config()
+
+_Finds a project-specific configuration file_
+
+Returns (String) A file path
+
+## fmt_time(seconds)
+
+_Format human readable time from seconds_
+
+  * `seconds` – The seconds
+
+## fork_editor(input = '')
+
+_Create a process for an editor and wait for the file handle to return_
+
+  * `input` – (String) Text input for editor
+
+## format_input(input)
+
+_Takes a multi-line string and formats it as an entry_
+
+Returns (Array) [(String)title, (Array)note]
+
+  * `input` – (String) The string to parse
+
+## get_interval(item, formatted: true, record: true)
+
+_Gets the interval between entry's start date and @done date_
+
+  * `item` – (Hash) The entry
+
+  * `formatted` – (Bool) Return human readable time (default seconds)
+
+  * `record` – (Bool) Add the interval to the total for each tag
+
+Returns Interval in seconds, or [d, h, m] array if formatted is true. False if no end date or interval is 0
+
+## get_view(title)
+
+_Gets a view from configuration_
+
+  * `title` – (String) The title of the view to retrieve
+
+## guess_section(frag, guessed: false, suggest: false)
+
+_Attempt to match a string with an existing section_
+
+  * `frag` – (String) The user-provided string
+
+  * `guessed` – (Boolean) already guessed and failed
+
+## guess_view(frag, guessed: false, suggest: false)
+
+_Attempt to match a string with an existing view_
+
+  * `frag` – (String) The user-provided string
+
+  * `guessed` – (Boolean) already guessed
+
+## import(paths, opt = {})
+
+_Imports external entries_
+
+  * `path` – (String) Path to JSON report file
+
+  * `opt` – (Hash) Additional Options
+
+## init_doing_file(path = nil)
+
+_Initializes the doing file._
+
+  * `path` – (String) Override path to a doing file, optional
+
+## interactive(opt = {})
+
+_Display an interactive menu of entries_
+
+  * `opt` – (Hash) Additional options
+
+## last(times: true, section: nil, options: {})
+
+_Show the last entry_
+
+  * `times` – (Bool) Show times
+
+  * `section` – (String) Section to pull from, default Currently
+
+## last_entry(opt = {})
+
+_Get the last entry_
+
+  * `opt` – (Hash) Additional Options
+
+## last_note(section = 'All')
+
+_Return the content of the last note for a given section_
+
+  * `section` – (String) The section to retrieve from, default All
+
+## list_date(dates, section, times = nil, output = nil, opt = {})
+
+_Display entries within a date range_
+
+  * `dates` – (Array) [start, end]
+
+  * `section` – (String) The section
+
+  * `times` – (Bool) Show times
+
+  * `output` – (String) Output format
+
+  * `opt` – (Hash) Additional Options
+
+## list_section(opt = {})
+
+_Overachieving function for displaying contents of a section. This is a fucking mess. I mean, Jesus Christ._
+
+  * `opt` – (Hash) Additional Options
+
+## load_plugins()
+
+## logger()
+
+_Logger_
+
+Responds to :debug, :info, :warn, and :error
+
+Each method takes a topic, and a message or block
+
+Example: debug('Hooks', 'Hook 1 triggered')
+
+## move_item(item, section)
+
+_Move item from current section to destination section_
+
+  * `item` – The item
+
+  * `section` – The destination section
+
+Returns Updated item
+
+## next_item(item)
+
+_Get next item in the index_
+
+  * `item` –
+
+## note_last(section, note, replace: false)
+
+_Add a note to the last entry in a section_
+
+  * `section` – (String) The section, default “All”
+
+  * `note` – (String) The note to add
+
+  * `replace` – (Bool) Should replace existing note
+
+overlapping_time?(item_a, item_b) 
+
+## read_config(opt = {})
+
+_Reads a configuration._
+
+## recent(count = 10, section = nil, opt = {})
+
+_Show recent entries_
+
+  * `count` – (Integer) The number to show
+
+  * `section` – (String) The section to show from, default Currently
+
+  * `opt` – (Hash) Additional Options
+
+## record_tag_times(item, seconds)
+
+_Record times for item tags_
+
+  * `item` – The item
+
+## restart_last(opt = {})
+
+_Restart the last entry_
+
+  * `opt` – (Hash) Additional Options
+
+## restore_backup(file)
+
+_Restore a backed up version of a file_
+
+  * `file` – (String) The filepath to restore
+
+## rotate(opt = {})
+
+_Rename doing file with date and start fresh one_
+
+same_time?(item_a, item_b) 
+
+## sections()
+
+_List sections_
+
+Returns (Array) section titles
+
+## stop_start(target_tag, opt = {})
+
+_Accepts one tag and the raw text of a new item if the passed tag is on any item, it's replaced with @done. if new_item is not nil, it's tagged with the passed tag and inserted. This is for use where only one instance of a given tag should exist (@meanwhile)_
+
+  * `tag` – (String) Tag to replace
+
+  * `opt` – (Hash) Additional Options
+
+## tag_item(item, tags, remove: false, date: false)
+
+_Tag an item from the index_
+
+  * `item` – (Item) The item to tag
+
+  * `tag` – (string) The tag to apply
+
+  * `date` – (Boolean) Include timestamp?
+
+## tag_last(opt = {})
+
+_Tag the last entry or X entries_
+
+  * `opt` – (Hash) Additional Options
+
+## tag_times(format: :text, sort_by_name: false, sort_order: 'asc')
+
+_Get total elapsed time for all tags in selection_
+
+  * `format` – (String) return format (html, json, or text)
+
+  * `sort_by_name` – (Boolean) Sort by name if true, otherwise by time
+
+  * `sort_order` – (String) The sort order (asc or desc)
+
+## today(times = true, output = nil, opt = {})
+
+_Show all entries from the current day_
+
+  * `times` – (Boolean) show times
+
+  * `output` – (String) output format
+
+  * `opt` – (Hash) Options
+
+## untag_item(item, tags)
+
+_Remove a tag on an item from the index_
+
+  * `item` – (Item) The item to tag
+
+  * `tags` – (Array) The tag to remove, comma-separated string will be split
+
+## update_item(old_item, new_item)
+
+_Update an item in the index with a modified item_
+
+  * `old_item` – The old item
+
+  * `new_item` – The new item
+
+## views()
+
+_List available views_
+
+Returns (Array) View names
+
+## wrapped_content()
+
+## write(file = nil, backup: true)
+
+_Write content to file or STDOUT_
+
+  * `file` – (String) The filepath to write to
+
+## write_config(file = nil, backup: false)
+
+_Write current configuration to file_
+
+  * `file` – The file
+
+  * `backup` – The backup
+
+## write_to_file(file, content, backup: true)
+
+_Write content to a file_
+
+  * `file` – (String) The path to the file to (over)write
+
+  * `content` – (String) The content to write to the file
+
+  * `backup` – (Boolean) create a ~ backup
+
+## yesterday(section, times = nil, output = nil, opt = {})
+
+_Show entries from the previous day_
+
+  * `section` – (String) The section
+
+  * `times` – (Bool) Show times
+
+  * `output` – (String) Output format
+
+  * `opt` – (Hash) Additional Options
+
+## yn(question, default_response: false)
+
+_Ask a yes or no question in the terminal_
+
+  * `question` – (String) The question to ask
+
+  * `default` – (Bool) default response if no input
+
+Returns (Bool) yes or no

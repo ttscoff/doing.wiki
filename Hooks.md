@@ -1,12 +1,19 @@
 Hooks allow you to register commands and script to run when doing performs certain actions. You can register the following events:
 
-- [`post_config`](#post_config) -- Runs after the configuration is read, including any local `.doingrc` file located at run time
+- [`post_config`](#post_config) -- Runs after the main configuration is read, before any local `.doingrc` configurations
+- [`post_local_config`](#post_config) -- Runs after local configurations are read and merged into the configuration object
 - [`post_read`](#post_read) -- Runs after the contents of the doing file are parsed
 - [`post_write`](#post_write) -- Runs after the contents of the doing file are changed. Does not run unless a modification is made
 
 To register a hook, simply place a Ruby file in your plugins folder. This folder is located at `~/.config/doing/plugins` by default, but you can specify another location in your config using the `plugin_path` key.
 
 The ruby file should contain a call to register the hook. Pass a block to perform when the associated event is triggered.
+
+The register method takes an optional `priority:` argument containing an integer. If multiple hooks are registered, they will be executed in order of priority, lowest to highest.
+
+```ruby
+Doing::Hooks.register :post_read, priority: 20 do { |wwid| ... }
+```
 
 The following runs a shell script called `after_doing.sh` whenever a change is made to the doing file (`post_write` event):
 
@@ -23,21 +30,33 @@ That's all there is to it. As an example, I use the above shell script to update
 
 ## :post_config
 
-The post_config hook receives a full copy of the configuration object. This is a read-only Hash for reference. Changes to it will not affect the in-memory configuration.
+The post_config hook receives the Doing::WWID object. This contains the @config hash and has access to all of the WWID methods. Changes made to the object within the block will carry through to the current doing operation.
+
+If you modify the configuration variable, the changes will be incorporated into the current operation but will not be saved. If you want to save the modified configuration, use wwid.write_config to save it to a file. This will _**overwrite**_ your current configuration with whatever you've done to the wwid.configuration object, so be careful. You can provide a filename argument to wwid.write to write to a different file than the primary config, e.g. (`wwid.write_config(File.expand_path('~/configuration.yml'))`).
 
 ```ruby
-Doing::Hooks.register :post_config do |config|
-  # Actions
+Doing::Hooks.register :post_config do |wwid|
+  wwid.config['new config key'] = 'My new value'
+end
+```
+
+## :post_local_config
+
+The post_local_config hook runs after local `.doingrc` files are merged into the configuration. Keys from these files are not written out to any configurations by default, so performing any destructive file write operations in this hook is discouraged.
+
+```ruby
+Doing::Hooks.register :post_config do |wwid|
+  wwid.config['new config key'] = 'My new value'
 end
 ```
 
 ## :post_read
 
-The post_read hook receives the full content hash. This contains keys for each section, and their values include an items key with an array of all of the items in that section. Each item has values for (Date)date, (String)title, section(String), and note(Note < Array).
+The post_read hook receives the current Doing::WWID object. This includes the @content object. `wwid.content` contains string keys for each section (named for the section title), and the values include an `:items` key with an array of all of the items in that section. Each item has values for (Date)date, (String)title, section(String), and note(Note < Array).
 
 ```ruby
-Doing::Hooks.register :post_read do |content|
-  # Actions
+Doing::Hooks.register :post_read do |wwid|
+  Doing.logger.info('Hook:', wwid.content.keys)
 end
 ```
 
