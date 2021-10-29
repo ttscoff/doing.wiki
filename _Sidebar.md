@@ -9,6 +9,7 @@ Documentation:
 - [Extras (Launchbar, Alfred)](Extras)
 - [[Troubleshooting]]
 - [[Creating Plugins]]
+- [[Environment Variables]]
 - [[Changelog]]
 
 &rarr; [BrettTerpstra.com](https://brettterpstra.com)

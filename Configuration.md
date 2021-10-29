@@ -13,6 +13,7 @@ A basic configuration looks like this:
     default_tags: []
     editor_app: TaskPaper
     config_editor_app: Sublime Text
+    paginate: false
     :include_notes: true
     views:
       color:
@@ -399,4 +400,8 @@ White lists and synonyms are defined like this:
 
 Note that you can include a tag with synonyms in the whitelist as well to tag it directly when used.
 
+### Pagination
 
+By default Doing will only page output if you use the `--pager` global option. You can turn on paging by default (whenever the output is longer than the terminal) with the configuration key:
+
+    paginate: true
