@@ -16,8 +16,6 @@
 
 - `--stdout` -- Send results report to STDOUT instead of STDERR
 
-- `--verbose|--debug` -- Verbose output
-
 - `--version` -- Display the program version
 
 - `-x|--noauto` -- Exclude auto tags and default tags
