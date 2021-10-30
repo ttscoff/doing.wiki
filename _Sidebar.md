@@ -8,11 +8,11 @@ Documentation:
 	- [[Custom Views]]
 - [The Doing File](Doing-File)
 - [[Usage]]
-	- [Adding Entries](Adding-Entries)
-	- [Modifying Entries](Modifying-Entries)
+	- [[Adding Entries]]
+	- [[Modifying Entries]]
 	- [[Annotating]]
-	- [Displaying Entries](Displaying-Entries)
-	- [Archiving and Maintenance](Archiving-and-Maintenance)
+	- [[Displaying Entries]]
+	- [[Archiving and Maintenance]]
 	- [[Batch Editing]]
 	- [[Importing]]
 	- [[All Commands]]
