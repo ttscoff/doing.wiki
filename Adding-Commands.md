@@ -3,7 +3,7 @@ You can add your own commands to Doing by placing ruby files in `~/.config/doing
 ```yaml
 ---
 plugins:
-	command_path: ~/my/path
+  command_path: ~/my/path
 ```
 
 Doing uses [GLI](https://github.com/davetron5000/gli/wiki/Reference) to add subcommands. The WWID object is available in the global options, the first argument passed to a command block.
