@@ -26,7 +26,8 @@ end
 Put a command like this in your command directory, and when you run `doing help`, you should see your command listed.
 
 ```console
-$ bdoing help test                                                                                                            10:55:49
+$ doing help test
+
 NAME
     test - Test Stuff
 
