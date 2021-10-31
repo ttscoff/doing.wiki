@@ -19,3 +19,4 @@ The available variables:
 | `DOING_PLUGIN_DEBUG`     | Provide additional logging during plugin loading |
 | `DOING_QUIET`            | Silence all output messages except for errors    |
 | `DOING_LOG_LEVEL`        | Set the log level from 0 (debug) to 3 (error)    |
+| `DOING_EDITOR`           | Same as setting `editor:` in config              |
