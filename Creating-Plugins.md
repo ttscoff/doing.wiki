@@ -2,6 +2,8 @@ Doing has a plugin architecture that allows you to create custom import and expo
 
 If you want to perform actions based on `doing` activity, see [[Hooks]].
 
+If you want to add new subcommands to Doing, see [[Adding Commands]].
+
 A plugin is a single ruby file located in a plugins directory. The directory is `~/.config/doing/plugins` by default, but you can add a `plugins_path` key to `~/.doingrc` to point doing to wherever you want to keep your plugins.
 
 Import and export plugins are similar, but have different required methods. Following is a breakdown of an export plugin. You can also view the [full source code for the example plugin](https://github.com/ttscoff/doing/blob/master/example_plugin.rb).

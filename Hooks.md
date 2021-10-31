@@ -52,7 +52,9 @@ end
 
 ## :post_read
 
-The post_read hook receives the current Doing::WWID object. This includes the @content object. `wwid.content` contains string keys for each section (named for the section title), and the values include an `:items` key with an array of all of the items in that section. Each item has values for (Date)date, (String)title, section(String), and note(Note < Array).
+The post_read hook receives the current Doing::WWID object. This includes the @content object. `wwid.content` contains string keys for each section (named for the section title), and the values include an `:items` key with an array of all of the items in that section. Each item has values for date(Date), title(String), section(String), and note(Note < Array).
+
+The items found in wwid.content have a variety of methods for testing whether they match search strings or tag filters, as well as for adding tags and modifying them. Modifications made to items by your hook will be passed on and saved when the file writes out at the end of a command. Not all commands write to disk, though; commands like `show` and `view` never save changes.
 
 ```ruby
 Doing::Hooks.register :post_read do |wwid|

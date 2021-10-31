@@ -1,0 +1,42 @@
+You can add your own commands to Doing by placing ruby files in `~/.config/doing/commands`. You can change the location of this folder by adding a path to your config file:
+
+```yaml
+---
+plugins:
+	command_path: ~/my/path
+```
+
+Doing uses [GLI](https://github.com/davetron5000/gli/wiki/Reference) to add subcommands. The WWID object is available in the global options, the first argument passed to a command block.
+
+An example command:
+
+```ruby
+desc "Test Stuff"
+long_desc "This command is coming from #{__FILE__}"
+command [:test] do |c|
+  c.action do |global, options, args|
+    path = Doing.config.settings.dig('plugins', 'command_path')
+    Doing.logger.info('Test:', "Command from #{path}")
+
+    puts global[:wwid].views.join("\t")
+  end
+end
+```
+
+Put a command like this in your command directory, and when you run `doing help`, you should see your command listed.
+
+```console
+$ bdoing help test                                                                                                            10:55:49
+NAME
+    test - Test Stuff
+
+SYNOPSIS
+
+    doing [global options] test
+
+
+
+DESCRIPTION
+    This command is coming from ~/.config/doing/commands/test.rb
+```
+

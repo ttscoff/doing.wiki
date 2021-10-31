@@ -20,6 +20,7 @@ Documentation:
 - [[Troubleshooting]]
 - [[Creating Plugins]]
 	- [[Hooks]]
+	- [[Adding Commands]]
 - [[Environment Variables]]
 - [[Changelog]]
 
