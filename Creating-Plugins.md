@@ -8,6 +8,8 @@ A plugin is a single ruby file located in a plugins directory. The directory is 
 
 Import and export plugins are similar, but have different required methods. Following is a breakdown of an export plugin. You can also view the [full source code for the example plugin](https://github.com/ttscoff/doing/blob/master/example_plugin.rb).
 
+> For a more detailed plugin example complete with templates, take a look at the [`wiki_export` plugin in the plugin examples directory](https://github.com/ttscoff/doing/tree/master/lib/examples/plugins).
+
 Include some meta at the top of the plugin. It's optional, but helpful.
 
 ```ruby

@@ -62,12 +62,34 @@ Doing::Hooks.register :post_read do |wwid|
 end
 ```
 
+## :pre_write
+
+The pre_write hook receives the WWID object and the filename that is going to be written. Modifications made to the WWID.content object at this point will be written out to `filename`.
+
+```ruby
+Doing::Hooks.register :pre_write do |wwid, filename|
+  return unless filename == wwid.config['doing_file']
+  
+  wwid.content.each do |section, content|
+    content[:items].each do |i|
+      # If any item has @test AND @todo tags, add @hooktest
+      if i.tags?(['test', 'todo'], :and)
+        i.tag('hooktest')
+      end
+    end
+  end
+end
+```
+
+
 ## :post_write
 
 The post_write hook receives the filename that was saved to.
 
 ```ruby
 Doing::Hooks.register :post_write do |filename|
-  # Actions
+  `~/scripts/btt_stats.rb refresh doing`
+  # This is what I use to update things like my
+  # BetterTouchTool widgets and my iTerm status bar.
 end
 ```

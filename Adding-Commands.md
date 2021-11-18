@@ -41,3 +41,4 @@ DESCRIPTION
     This command is coming from ~/.config/doing/commands/test.rb
 ```
 
+A more detailed example can be [seen in the wiki command example](https://github.com/ttscoff/doing/blob/master/lib/examples/commands/wiki.rb).

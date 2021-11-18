@@ -53,6 +53,7 @@ A basic configuration looks like this:
       haml: 
       css: 
       markdown:
+    timer_format: text
 
 ## Updating the config
 
@@ -141,6 +142,8 @@ By default Doing will only page output if you use the `--pager` global option. Y
     paginate: true
 
 ## Output Formatting
+
+The key `timer_format` affects how tag totals are displayed when view commands are given the `--totals` option. The default is "text", which will display the tag name followed by DD:HH:MM formatted time. If you set it to "human", a nicer ascii display will be output with totals listed in "XXh XXm" format. Other formats include "markdown", "html", and "json", but these are primarily for use in other output formats.
 
 For template formatting, see [[Templates]]
 

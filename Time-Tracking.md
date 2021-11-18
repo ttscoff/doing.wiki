@@ -1,5 +1,28 @@
 **Documentation in progress.** <!--TODO-->
 
+Doing entries always have a start date, and --- unless you specify otherwise --- when you mark an entry as @done, the @done tag gets a date value. Doing can then calculate the interval between start and finish to show how long you spent on any given entry.
+
+All of the display commands (show, view, etc.) have a template option to show `%interval` in the output. When this is present, any entry listed that has a non-zero interval will display its elapsed time.
+
+You can also use the `--totals` option with various commands to total up times based on @tags. The output will show the total time recorded for all items containing each tag. Times are listed in DD:HH:MM.
+
+For example, if you'd been adding entries as you worked last week and wanted to see where you spent your time during the work week, you could run `doing show --from "mon to fri" --times --totals`. The output would include a block at the end like this:
+
+```console
+--- Tag Totals ---
+bunch:           00:00:33
+coding:          00:06:58
+communication:   00:00:24
+contentcreation: 00:01:05
+design:          00:00:44
+doing:           00:02:34
+meetings:        00:03:42
+wiki:            00:00:25
+writing:         00:01:13
+```
+
+I use local config files to automatically tag projects and activities based on what directory I'm running Doing from, so this gives me a pretty good idea where I've been.
+
 ## Skipping time tracking for an entry
 
 You can use `--no-date` with tag/finish/done to avoid adding a timestamp to the @done tag. This means that in time totals reports the entry will show no elapsed interval. When you use `doing cancel`, it adds a dateless @done.
