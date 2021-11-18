@@ -162,7 +162,7 @@ end
 
 #### self.render
 
-Lastly, provide a render method that accepts a WWID object, an array of items, and additional options. This is where import and export plugins differ. An import plugin requires an `import` method, an export plugin requires a `render` method.
+Lastly, provide a render method that accepts a [WWID object](https://ttscoff.github.io/doing/doc/Doing/WWID.html), an array of items, and additional options. This is where import and export plugins differ. An import plugin requires an `import` method, an export plugin requires a `render` method.
 
 ```ruby
 ##
@@ -245,6 +245,8 @@ def self.render(wwid, items, variables: {})
   output
 end
 ```
+
+For a list of public methods available on the WWID object and other utilities, check the [API docs](https://ttscoff.github.io/doing/doc/Doing/WWID.html).
 
 ### Register the plugin with Doing
 
