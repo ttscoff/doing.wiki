@@ -4,9 +4,11 @@ If you want to perform actions based on `doing` activity, see [[Hooks]].
 
 If you want to add new subcommands to Doing, see [[Adding Commands]].
 
-A plugin is a single ruby file located in a plugins directory. The directory is `~/.config/doing/plugins` by default, but you can add a `plugins_path` key to `~/.doingrc` to point doing to wherever you want to keep your plugins.
+A plugin is a single ruby file, or a directory containing the ruby file, located in a plugins directory. The directory is `~/.config/doing/plugins` by default, but you can add a `plugins_path` key to `~/.doingrc` to point doing to wherever you want to keep your plugins.
 
-Import and export plugins are similar, but have different required methods. Following is a breakdown of an export plugin. You can also view the [full source code for the example plugin](https://github.com/ttscoff/doing/blob/master/example_plugin.rb).
+If your plugin has external templates or other dependencies, create a subdirectory to contain it as a "bundle". All subdirectories inside of the plugins folder will be traversed for plugins, so each plugin can be self-contained in its own folder. No naming convention for directories or files is enforced, but a descriptive name that indicates the use and type (import/export) of the plugin is recommended (e.g. `plugins/wiki_export/wiki_export.rb`).
+
+Import and export plugins are similar, but have different required methods. Following is a breakdown of an export plugin. You can also view the [full source code for the example plugin](https://github.com/ttscoff/doing/blob/master/lib/examples/plugins/say_export.rb).
 
 > For a more detailed plugin example complete with templates, take a look at the [`wiki_export` plugin in the plugin examples directory](https://github.com/ttscoff/doing/tree/master/lib/examples/plugins).
 
@@ -263,7 +265,9 @@ Doing::Plugins.register 'say', :export, SayExport
 
 Place the plugin in the plugins directory (defined in ~/.doingrc under 'plugin_path', default `~/.config/doing/plugins`). Now you can test it. If it's an export plugin, you should be able to use the name/trigger you registerd as an argument to `doing show -o NAME`.
 
-If properly registered, you should see your plugin listed in the output of `doing help show` under the `--output` flag description, or `doing help import` under the `--type` flag description if it's an import plugin.
+To see all registered plugins, run `doing plugins`.
+
+If properly registered, you should see your plugin listed in the output of `doing help show` under the `--output` flag description or, if it's an import plugin, with `doing help import` under the `--type` flag description.
 
 ### Debugging
 
