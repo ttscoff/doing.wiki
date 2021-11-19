@@ -11,6 +11,7 @@ Documentation:
 	- [[Adding Entries]]
 	- [[Modifying Entries]]
 	- [[Annotating]]
+	- [[Tagging]]
 	- [[Displaying Entries]]
 	- [[Archiving and Maintenance]]
 	- [[Batch Editing]]

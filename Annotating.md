@@ -14,4 +14,4 @@ If a string passed to `now`, `later`, or `done` has a parenthetical at the end, 
 
 ## Tagging and flagging
 
-You can add a `@flagged` tag to the last note with `doing flag`, and the `tag` command can perform tag a variety of tagging operations. See [Modifying Entries](Modifying-Entries) for info.
+See [[Tagging]] for details.
