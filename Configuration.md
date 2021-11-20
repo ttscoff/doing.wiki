@@ -47,9 +47,9 @@ A basic configuration looks like this:
         brainstorming:
         - thinking
         - idea
-    html_template:
-      haml: 
-      css: 
+    export_templates:
+      css:
+      haml:
       markdown:
     editors:
       default: vim
@@ -110,11 +110,11 @@ The only requirements for `default` and editors set in the environment are that 
 
 ## HTML/Markdown Templates
 
-For commands that provide an HTML or Markdown output option, you can customize the templates used for markup and CSS. The HTML markup uses [HAML](http://haml.info/), and the styles are pure CSS. The Markdown template uses Ruby ERB templating.
+For commands that provide an HTML or Markdown output option, you can customize the templates used for markup and CSS. The HTML markup uses [HAML](http://haml.info/), and the styles are pure CSS. The Markdown template uses Ruby ERB templating. 
 
-To export the default configurations for customization, use `doing templates --type=[HAML|CSS|MARKDOWN]`. This will output to STDOUT where you can pipe it to a file, e.g. `doing templates --type=HAML > my_template.haml`. You can modify the markup, the CSS, or both.
+To see all available template types, run `doing template -l`. To export the default configurations for customization, use `doing template TYPE`. This will output to STDOUT where you can pipe it to a file, e.g. `doing template haml > my_template.haml`.
 
-Once you have a template file prepared, edit `.doingrc` and look for the `html_template:` section. There are three sub-values, `haml:`, `css:`, and `markdown:`. Add the template paths to the appropriate keys. A tilde may be substituted for your home directory, e.g. `css: ~/styles/doing.css`.
+Once you have a template file prepared, edit `.doingrc` and look for the `export_templates:` section. There are sub-values for each available template type. (Run `doing config --update` if you're not seeing a template key you think you should.) Add the template paths to the appropriate keys. A tilde may be substituted for your home directory, e.g. `css: ~/styles/doing.css`.
 
 ## Pagination
 
