@@ -7,13 +7,21 @@ body_id: doingcommands
 ---
 **doing: A CLI for a What Was I Doing system**
 
-*v2.0.0*
+*Doing uses a TaskPaper-like formatting to keep a plain text*
 
 ## Table of Contents
 {:.no_toc}
 
 * Table of Contents
 {:toc}
+
+record of what you've been doing, complete with tag-based time tracking. The
+
+command line tool allows you to add entries, annotate with tags and notes, and
+
+view your entries with myriad options, with a focus on a "natural" language syntax.
+
+v2.0.11
 
 ## Global Options
 
@@ -28,6 +36,9 @@ body_id: doingcommands
 `--[no-]color`
 : Colored output
 
+`--debug`
+: Verbose output
+
 `--[no-]default`
 : Answer yes/no menus with default option
 
@@ -36,6 +47,9 @@ body_id: doingcommands
 
 `--[no-]notes`
 : Output notes if included in the template
+
+`-p|--[no-]pager`
+: Use a pager when output is longer than screen
 
 `-q|--quiet`
 : Silence info messages
@@ -66,6 +80,11 @@ body_id: doingcommands
 : *Default Value:* `AND`
 : *Must Match:* `(?i-mx:^(?:and|all|any|or|not|none)$)`
 
+`--case TYPE`
+: Case sensitivity for search string matching [(c)ase-sensitive, (i)gnore, (s)mart]
+: *Default Value:* `smart`
+: *Must Match:* `(?-mix:^[csi])`
+
 `--in SECTION_NAME`
 : Add new entry to section (default: same section as repeated entry)
 : *Default Value:* `None`
@@ -87,11 +106,29 @@ body_id: doingcommands
 : *Default Value:* `None`
 
 `-e|--editor`
-: Edit duplicated entry with $EDITOR before adding
+: Edit duplicated entry with vim before adding
 
-### archive  SECTION_NAME {#archive}
+`--fuzzy`
+: Use alternative fuzzy matching for search string
+
+`-i|--interactive`
+: Select item to resume from a menu of matching entries
+
+`--not`
+: Resume items that *don't* match search/tag filters
+
+`-x|--exact`
+: Force exact search string matching (case sensitive)
+
+### archive (*or* move)  SECTION_OR_TAG {#archive}
 
 **Move entries between sections**{:.description}
+
+Argument can be a section name to move all entries from a section,
+
+or start with an "@" to move entries matching a tag.
+
+Default with no argument moves items from the "Currently" section to Archive.
 
 ##### Options
 
@@ -105,6 +142,11 @@ body_id: doingcommands
 : Tag boolean (AND\|OR\|NOT)
 : *Default Value:* `AND`
 : *Must Match:* `(?i-mx:^(?:and|all|any|or|not|none)$)`
+
+`--case TYPE`
+: Case sensitivity for search string matching [(c)ase-sensitive, (i)gnore, (s)mart]
+: *Default Value:* `smart`
+: *Must Match:* `(?-mix:^[csi])`
 
 `-k|--keep X`
 : How many items to keep (ignored if archiving by tag or search)
@@ -123,8 +165,54 @@ body_id: doingcommands
 : Tag filter, combine multiple tags with a comma. Added for compatibility with other commands.
 : *Default Value:* `None`
 
+`--fuzzy`
+: Use alternative fuzzy matching for search string
+
 `--[no-]label`
 : Label moved items with @from(SECTION_NAME)
+
+`--not`
+: Show items that *don't* match search string
+
+`-x|--exact`
+: Force exact search string matching (case sensitive)
+
+### autotag {#autotag}
+
+**Autotag last entry or filtered entries**{:.description}
+
+##### Options
+
+`--bool BOOLEAN`
+: Boolean (AND\|OR\|NOT) with which to combine multiple tag filters
+: *Default Value:* `AND`
+: *Must Match:* `(?i-mx:^(?:and|all|any|or|not|none)$)`
+
+`-c|--count COUNT`
+: How many recent entries to autotag (0 for all)
+: *Default Value:* `1`
+: *Must Match:* `(?-mix:^\d+$)`
+
+`-s|--section SECTION_NAME`
+: Section
+: *Default Value:* `All`
+
+`--search QUERY`
+: Autotag entries matching search filter, surround with slashes for regex (e.g. "/query.*/"), start with single quote for exact match ("'query")
+: *Default Value:* `None`
+
+`--tag TAG`
+: Autotag the last X entries containing TAG. Separate multiple tags with comma (--tag=tag1,tag2), combine with --bool
+: *Default Value:* `None`
+
+`--force`
+: Don't ask permission to autotag all entries when count is 0
+
+`-i|--interactive`
+: Select item(s) to tag from a menu of matching entries
+
+`-u|--unfinished`
+: Autotag last entry (or entries) not marked @done
 
 ### cancel  COUNT {#cancel}
 
@@ -139,8 +227,17 @@ Adds @done tag without datestamp so no elapsed time is recorded. Alias for `doin
 : *Default Value:* `AND`
 : *Must Match:* `(?i-mx:^(?:and|all|any|or|not|none)$)`
 
+`--case TYPE`
+: Case sensitivity for search string matching [(c)ase-sensitive, (i)gnore, (s)mart]
+: *Default Value:* `smart`
+: *Must Match:* `(?-mix:^[csi])`
+
 `-s|--section NAME`
 : Section
+: *Default Value:* `None`
+
+`--search QUERY`
+: Cancel the last X entries matching search filter, surround with slashes for regex (e.g. "/query.*/"), start with single quote for exact match ("'query")
 : *Default Value:* `None`
 
 `--tag TAG`
@@ -150,8 +247,20 @@ Adds @done tag without datestamp so no elapsed time is recorded. Alias for `doin
 `-a|--archive`
 : Archive entries
 
+`--fuzzy`
+: Use alternative fuzzy matching for search string
+
+`-i|--interactive`
+: Select item(s) to cancel from a menu of matching entries
+
+`--not`
+: Finish items that *don't* match search/tag filters
+
 `-u|--unfinished`
 : Cancel last entry (or entries) not already marked @done
+
+`-x|--exact`
+: Force exact search string matching (case sensitive)
 
 ### choose {#choose}
 
@@ -161,9 +270,38 @@ Adds @done tag without datestamp so no elapsed time is recorded. Alias for `doin
 
 **List available color variables for configuration templates and views**{:.description}
 
-### config {#config}
+### completion {#completion}
 
-**Edit the configuration file**{:.description}
+**Generate shell completion scripts**{:.description}
+
+##### Options
+
+`-f|--file PATH`
+: File to write output to
+: *Default Value:* `stdout`
+
+`-t|--type SHELL`
+: Shell to generate for (bash, zsh, fish)
+: *Default Value:* `zsh`
+: *Must Match:* `(?i-mx:^[bzf](?:[ai]?sh)?$)`
+
+### config  KEY_PATH {#config}
+
+**Edit the configuration file or output a value from it**{:.description}
+
+Run without arguments, `doing config` opens your `.doingrc` in an editor.
+
+If local configurations are found in the path between the current directory
+
+and `~/.doingrc`, a menu will allow you to select which to open in the editor.
+
+It will use the editor defined in `config_editor_app`, or one specified with `--editor`.
+
+Use `doing config -d` to output the configuration to the terminal, and
+
+provide a dot-separated key path to get a specific value. Shows the current value
+
+including keys/overrides set by local configs.
 
 ##### Options
 
@@ -175,10 +313,6 @@ Adds @done tag without datestamp so no elapsed time is recorded. Alias for `doin
 : Application bundle id to use
 : *Default Value:* `None`
 
-`-d|--dump KEY`
-: Show a config key value. Separate key paths with colons or dots, e.g. "export_templates.html". Use . to output the entire config.
-: *Default Value:* `None`
-
 `-e|--editor EDITOR`
 : Editor to use
 : *Default Value:* `None`
@@ -188,11 +322,14 @@ Adds @done tag without datestamp so no elapsed time is recorded. Alias for `doin
 : *Default Value:* `yaml`
 : *Must Match:* `(?-mix:^(?:y(?:aml)?|j(?:son)?|r(?:aw)?)$)`
 
+`-d|--dump`
+: Show a config key value based on arguments. Separate key paths with colons or dots, e.g. "export_templates.html". Empty arguments outputs the entire config.
+
 `-u|--update`
 : Update config file with missing configuration options
 
 `-x`
-: Use the config_editor_app defined in ~/.doingrc (Sublime Text)
+: Use the config_editor_app defined in ~/.doingrc (config_editor_app not set)
 
 ### done (*or* did)  ENTRY {#done}
 
@@ -206,6 +343,10 @@ Adds @done tag without datestamp so no elapsed time is recorded. Alias for `doin
 
 `-b|--back DATE_STRING`
 : Backdate start date by interval [4pm\|20m\|2h\|yesterday noon]
+: *Default Value:* `None`
+
+`-n|--note TEXT`
+: Include a note
 : *Default Value:* `None`
 
 `-s|--section NAME`
@@ -223,10 +364,13 @@ Adds @done tag without datestamp so no elapsed time is recorded. Alias for `doin
 : Include date
 
 `-e|--editor`
-: Edit entry with $EDITOR
+: Edit entry with vim (with no arguments, edits the last entry)
 
 `-r|--remove`
 : Remove @done tag
+
+`-u|--unfinished`
+: Finish last entry not already marked @done
 
 ### finish  COUNT {#finish}
 
@@ -248,6 +392,11 @@ Marks the last X entries with a @done tag and current date. Does not alter alrea
 : Boolean (AND\|OR\|NOT) with which to combine multiple tag filters
 : *Default Value:* `AND`
 : *Must Match:* `(?i-mx:^(?:and|all|any|or|not|none)$)`
+
+`--case TYPE`
+: Case sensitivity for search string matching [(c)ase-sensitive, (i)gnore, (s)mart]
+: *Default Value:* `smart`
+: *Must Match:* `(?-mix:^[csi])`
 
 `-s|--section NAME`
 : Section
@@ -274,8 +423,23 @@ Marks the last X entries with a @done tag and current date. Does not alter alrea
 `--[no-]date`
 : Include date
 
+`--fuzzy`
+: Use alternative fuzzy matching for search string
+
+`-i|--interactive`
+: Select item(s) to finish from a menu of matching entries
+
+`--not`
+: Finish items that *don't* match search/tag filters
+
+`-r|--remove`
+: Remove done tag
+
 `-u|--unfinished`
 : Finish last entry (or entries) not already marked @done
+
+`-x|--exact`
+: Force exact search string matching (case sensitive)
 
 ### grep (*or* search)  SEARCH_PATTERN {#grep}
 
@@ -295,8 +459,13 @@ To search with regular expressions, single quote the string and surround with sl
 : Constrain search to entries older than date
 : *Default Value:* `None`
 
+`--case TYPE`
+: Case sensitivity for search string matching [(c)ase-sensitive, (i)gnore, (s)mart]
+: *Default Value:* `smart`
+: *Must Match:* `(?-mix:^[csi])`
+
 `-o|--output FORMAT`
-: Output to export format (csv\|doing\|html\|markdown\|say\|taskpaper\|template\|timeline)
+: Output to export format (csv\|doing\|html\|markdown\|say\|taskpaper\|template\|timeline\|wiki)
 : *Default Value:* `None`
 
 `-s|--section NAME`
@@ -308,8 +477,14 @@ To search with regular expressions, single quote the string and surround with sl
 : *Default Value:* `name`
 : *Must Match:* `(?i-mx:^(?:name|time)$)`
 
+`--fuzzy`
+: Use alternative fuzzy matching for search string
+
 `-i|--interactive`
 : Display an interactive menu of results to perform further operations
+
+`--not`
+: Show items that *don't* match search string
 
 `--only_timed`
 : Only show items with recorded time intervals
@@ -319,6 +494,9 @@ To search with regular expressions, single quote the string and surround with sl
 
 `--totals`
 : Show intervals with totals at the end of output
+
+`-x|--exact`
+: Force exact string matching (case sensitive)
 
 ### help  command {#help}
 
@@ -346,6 +524,11 @@ Imports entries from other sources. Available plugins: calendar, doing, timing
 `--before DATE_STRING`
 : Import entries older than date
 : *Default Value:* `None`
+
+`--case TYPE`
+: Case sensitivity for search string matching [(c)ase-sensitive, (i)gnore, (s)mart]
+: *Default Value:* `smart`
+: *Must Match:* `(?-mix:^[csi])`
 
 `-f|--from DATE_OR_RANGE`
 : Date range to import. Date range argument should be quoted. Date specifications can be natural language.
@@ -378,11 +561,20 @@ Imports entries from other sources. Available plugins: calendar, doing, timing
 `--[no-]autotag`
 : Autotag entries
 
+`--fuzzy`
+: Use alternative fuzzy matching for search string
+
+`--not`
+: Import items that *don't* match search/tag/date filters
+
 `--only_timed`
 : Only import items with recorded time intervals
 
 `--[no-]overlap`
 : Allow entries that overlap existing times
+
+`-x|--exact`
+: Force exact search string matching (case sensitive)
 
 ### last {#last}
 
@@ -394,6 +586,11 @@ Imports entries from other sources. Available plugins: calendar, doing, timing
 : Tag boolean
 : *Default Value:* `AND`
 : *Must Match:* `(?i-mx:^(?:and|all|any|or|not|none)$)`
+
+`--case TYPE`
+: Case sensitivity for search string matching [(c)ase-sensitive, (i)gnore, (s)mart]
+: *Default Value:* `smart`
+: *Must Match:* `(?-mix:^[csi])`
 
 `-s|--section NAME`
 : Specify a section
@@ -408,7 +605,16 @@ Imports entries from other sources. Available plugins: calendar, doing, timing
 : *Default Value:* `None`
 
 `-e|--editor`
-: Edit entry with $EDITOR
+: Edit entry with vim
+
+`--fuzzy`
+: Use alternative fuzzy matching for search string
+
+`--not`
+: Show items that *don't* match search string or tag filter
+
+`-x|--exact`
+: Force exact search string matching (case sensitive)
 
 ### later  ENTRY {#later}
 
@@ -425,7 +631,7 @@ Imports entries from other sources. Available plugins: calendar, doing, timing
 : *Default Value:* `None`
 
 `-e|--editor`
-: Edit entry with $EDITOR
+: Edit entry with vim
 
 ### mark (*or* flag) {#mark}
 
@@ -441,6 +647,12 @@ Imports entries from other sources. Available plugins: calendar, doing, timing
 `-c|--count COUNT`
 : How many recent entries to tag (0 for all)
 : *Default Value:* `1`
+: *Must Match:* `(?-mix:^\d+$)`
+
+`--case TYPE`
+: Case sensitivity for search string matching [(c)ase-sensitive, (i)gnore, (s)mart]
+: *Default Value:* `smart`
+: *Must Match:* `(?-mix:^[csi])`
 
 `-s|--section SECTION_NAME`
 : Section
@@ -460,11 +672,23 @@ Imports entries from other sources. Available plugins: calendar, doing, timing
 `--force`
 : Don't ask permission to flag all entries when count is 0
 
+`--fuzzy`
+: Use alternative fuzzy matching for search string
+
+`-i|--interactive`
+: Select item(s) to flag from a menu of matching entries
+
+`--not`
+: Flag items that *don't* match search/tag/date filters
+
 `-r|--remove`
 : Remove flag
 
 `-u|--unfinished`
 : Flag last entry (or entries) not marked @done
+
+`-x|--exact`
+: Force exact search string matching (case sensitive)
 
 ### meanwhile  ENTRY {#meanwhile}
 
@@ -484,11 +708,11 @@ Imports entries from other sources. Available plugins: calendar, doing, timing
 : Section
 : *Default Value:* `None`
 
-`-a|--[no-]archive`
+`-a|--archive`
 : Archive previous @meanwhile entry
 
 `-e|--editor`
-: Edit entry with $EDITOR
+: Edit entry with vim
 
 ### note  NOTE_TEXT {#note}
 
@@ -505,6 +729,11 @@ If -r is provided with no other arguments, the last note is removed. If new cont
 : *Default Value:* `AND`
 : *Must Match:* `(?i-mx:^(?:and|all|any|or|not|none)$)`
 
+`--case TYPE`
+: Case sensitivity for search string matching [(c)ase-sensitive, (i)gnore, (s)mart]
+: *Default Value:* `smart`
+: *Must Match:* `(?-mix:^[csi])`
+
 `-s|--section NAME`
 : Section
 : *Default Value:* `All`
@@ -518,14 +747,32 @@ If -r is provided with no other arguments, the last note is removed. If new cont
 : *Default Value:* `None`
 
 `-e|--editor`
-: Edit entry with $EDITOR
+: Edit entry with vim
+
+`--fuzzy`
+: Use alternative fuzzy matching for search string
+
+`-i|--interactive`
+: Select item for new note from a menu of matching entries
+
+`--not`
+: Add note to item that *doesn't* match search/tag filters
 
 `-r|--remove`
 : Replace/Remove last entry's note (default append)
 
+`-x|--exact`
+: Force exact search string matching (case sensitive)
+
 ### now (*or* next)  ENTRY {#now}
 
 **Add an entry**{:.description}
+
+Record what you're starting now, or backdate the start time using natural language.
+
+A parenthetical at the end of the entry will be converted to a note.
+
+Run with no argument to create a new entry using vim.
 
 ##### Options
 
@@ -534,7 +781,7 @@ If -r is provided with no other arguments, the last note is removed. If new cont
 : *Default Value:* `None`
 
 `-n|--note TEXT`
-: Note
+: Include a note
 : *Default Value:* `None`
 
 `-s|--section NAME`
@@ -542,7 +789,7 @@ If -r is provided with no other arguments, the last note is removed. If new cont
 : *Default Value:* `None`
 
 `-e|--editor`
-: Edit entry with $EDITOR
+: Edit entry with vim
 
 `-f|--finish_last`
 : Timed entry, marks last entry in section as @done
@@ -560,7 +807,7 @@ it will create a range.
 ##### Options
 
 `-o|--output FORMAT`
-: Output to export format (csv\|doing\|html\|markdown\|say\|taskpaper\|template\|timeline)
+: Output to export format (csv\|doing\|html\|markdown\|say\|taskpaper\|template\|timeline\|wiki)
 : *Default Value:* `None`
 
 `-s|--section NAME`
@@ -582,7 +829,7 @@ it will create a range.
 
 **Open the "doing" file in an editor**{:.description}
 
-`doing open` defaults to using the editor_app setting in ~/.doingrc (Taskpaper)
+`doing open` defaults to using the editor_app setting in ~/.doingrc (not set).
 ##### Options
 
 `-a|--app APP_NAME`
@@ -592,9 +839,6 @@ it will create a range.
 `-b|--bundle_id BUNDLE_ID`
 : Open with app bundle id
 : *Default Value:* `None`
-
-`-e|--editor`
-: Open with $EDITOR ($EDITOR)
 
 ### plugins {#plugins}
 
@@ -611,9 +855,9 @@ Import plugins are available using `doing import --type PLUGIN`.
 `-t|--type TYPE`
 : List plugins of type (import, export)
 : *Default Value:* `all`
-: *Must Match:* `(?i-mx:^[iea].*$)`
+: *Must Match:* `(?i-mx:^(?:[iea].*)$)`
 
-`-c|--[no-]column`
+`-c|--column`
 : List in single column for completion
 
 ### recent  COUNT {#recent}
@@ -631,11 +875,57 @@ Import plugins are available using `doing import --type PLUGIN`.
 : *Default Value:* `name`
 : *Must Match:* `(?i-mx:^(?:name|time)$)`
 
+`-i|--interactive`
+: Select from a menu of matching entries to perform additional operations
+
 `-t|--[no-]times`
 : Show time intervals on @done tasks
 
 `--totals`
 : Show intervals with totals at the end of output
+
+### reset (*or* begin) {#reset}
+
+**Reset the start time of an entry**{:.description}
+
+##### Options
+
+`--bool BOOLEAN`
+: Boolean (AND\|OR\|NOT) with which to combine multiple tag filters
+: *Default Value:* `AND`
+: *Must Match:* `(?i-mx:^(?:and|all|any|or|not|none)$)`
+
+`--case TYPE`
+: Case sensitivity for search string matching [(c)ase-sensitive, (i)gnore, (s)mart]
+: *Default Value:* `smart`
+: *Must Match:* `(?-mix:^[csi])`
+
+`-s|--section NAME`
+: Limit search to section
+: *Default Value:* `All`
+
+`--search QUERY`
+: Reset last entry matching search filter, surround with slashes for regex (e.g. "/query.*/"), start with single quote for exact match ("'query")
+: *Default Value:* `None`
+
+`--tag TAG`
+: Reset last entry matching tag
+: *Default Value:* `None`
+
+`--fuzzy`
+: Use alternative fuzzy matching for search string
+
+`-i|--interactive`
+: Select from a menu of matching entries
+
+`--not`
+: Reset items that *don't* match search/tag filters
+
+`-r|--[no-]resume`
+: Resume entry (remove @done)
+
+`-x|--exact`
+: Force exact search string matching (case sensitive)
 
 ### rotate {#rotate}
 
@@ -654,6 +944,11 @@ Import plugins are available using `doing import --type PLUGIN`.
 : *Default Value:* `AND`
 : *Must Match:* `(?i-mx:^(?:and|all|any|or|not|none)$)`
 
+`--case TYPE`
+: Case sensitivity for search string matching [(c)ase-sensitive, (i)gnore, (s)mart]
+: *Default Value:* `smart`
+: *Must Match:* `(?-mix:^[csi])`
+
 `-k|--keep X`
 : How many items to keep in each section (most recent)
 : *Default Value:* `None`
@@ -671,13 +966,22 @@ Import plugins are available using `doing import --type PLUGIN`.
 : Tag filter, combine multiple tags with a comma. Added for compatibility with other commands.
 : *Default Value:* `None`
 
+`--fuzzy`
+: Use alternative fuzzy matching for search string
+
+`--not`
+: Rotate items that *don't* match search string or tag filter
+
+`-x|--exact`
+: Force exact search string matching (case sensitive)
+
 ### sections {#sections}
 
 **List sections**{:.description}
 
 ##### Options
 
-`-c|--[no-]column`
+`-c|--column`
 : List in single column
 
 ### select {#select}
@@ -694,12 +998,17 @@ selected entries.
 
 ##### Options
 
+`--case TYPE`
+: Case sensitivity for search string matching [(c)ase-sensitive, (i)gnore, (s)mart]
+: *Default Value:* `smart`
+: *Must Match:* `(?-mix:^[csi])`
+
 `-m|--move SECTION`
 : Move selected items to section
 : *Default Value:* `None`
 
 `-o|--output FORMAT`
-: Output entries to format (csv\|doing\|html\|markdown\|say\|taskpaper\|template\|timeline)
+: Output entries to format (csv\|doing\|html\|markdown\|say\|taskpaper\|template\|timeline\|wiki)
 : *Default Value:* `None`
 
 `-q|--query|--search QUERY`
@@ -720,6 +1029,9 @@ selected entries.
 
 `-a|--archive`
 : Archive selected items
+
+`--again|--resume`
+: Copy selection as a new entry with current time and no @done tag. Only works with single selections. Can be combined with --editor.
 
 `-c|--cancel`
 : Cancel selected items (add @done without timestamp)
@@ -742,8 +1054,14 @@ selected entries.
 `--[no-]menu`
 : Use --no-menu to skip the interactive menu. Use with --query to filter items and act on results automatically. Test with `--output doing` to preview matches.
 
+`--not`
+: Select items that *don't* match search/tag filters
+
 `-r|--remove`
 : Reverse -c, -f, --flag, and -t (remove instead of adding)
+
+`-x|--exact`
+: Force exact search string matching (case sensitive)
 
 ### show  [SECTION|@TAGS] {#show}
 
@@ -774,6 +1092,11 @@ The argument can be a section name, @tag(s) or both. "pick" or "choose" as an ar
 : Max count to show
 : *Default Value:* `0`
 
+`--case TYPE`
+: Case sensitivity for search string matching [(c)ase-sensitive, (i)gnore, (s)mart]
+: *Default Value:* `smart`
+: *Must Match:* `(?-mix:^[csi])`
+
 `-f|--from DATE_OR_RANGE`
 : Date range to show, or a single day to filter date on.
     Date range argument should be quoted. Date specifications can be natural language.
@@ -783,7 +1106,7 @@ The argument can be a section name, @tag(s) or both. "pick" or "choose" as an ar
 : *Default Value:* `None`
 
 `-o|--output FORMAT`
-: Output to export format (csv\|doing\|html\|markdown\|say\|taskpaper\|template\|timeline)
+: Output to export format (csv\|doing\|html\|markdown\|say\|taskpaper\|template\|timeline\|wiki)
 : *Default Value:* `None`
 
 `-s|--sort ORDER`
@@ -809,6 +1132,15 @@ The argument can be a section name, @tag(s) or both. "pick" or "choose" as an ar
 : *Default Value:* `name`
 : *Must Match:* `(?i-mx:^(?:name|time))`
 
+`--fuzzy`
+: Use alternative fuzzy matching for search string
+
+`-i|--interactive`
+: Select from a menu of matching entries to perform additional operations
+
+`--not`
+: Show items that *don't* match search/tag/date filters
+
 `--only_timed`
 : Only show items with recorded time intervals
 
@@ -817,6 +1149,9 @@ The argument can be a section name, @tag(s) or both. "pick" or "choose" as an ar
 
 `--totals`
 : Show intervals with totals at the end of output
+
+`-x|--exact`
+: Force exact search string matching (case sensitive)
 
 ### since  DATE_STRING {#since}
 
@@ -829,7 +1164,7 @@ and "2d" would be interpreted as "two days ago."
 ##### Options
 
 `-o|--output FORMAT`
-: Output to export format (csv\|doing\|html\|markdown\|say\|taskpaper\|template\|timeline)
+: Output to export format (csv\|doing\|html\|markdown\|say\|taskpaper\|template\|timeline\|wiki)
 : *Default Value:* `None`
 
 `-s|--section NAME`
@@ -881,6 +1216,12 @@ Add (or remove) tags from the last entry, or from multiple entries
 `-c|--count COUNT`
 : How many recent entries to tag (0 for all)
 : *Default Value:* `1`
+: *Must Match:* `(?-mix:^\d+$)`
+
+`--case TYPE`
+: Case sensitivity for search string matching [(c)ase-sensitive, (i)gnore, (s)mart]
+: *Default Value:* `smart`
+: *Must Match:* `(?-mix:^[csi])`
 
 `--rename ORIG_TAG`
 : Replace existing tag with tag argument, wildcards (*,?) allowed, or use with --regex
@@ -907,6 +1248,15 @@ Add (or remove) tags from the last entry, or from multiple entries
 `--force`
 : Don't ask permission to tag all entries when count is 0
 
+`--fuzzy`
+: Use alternative fuzzy matching for search string
+
+`-i|--interactive`
+: Select item(s) to tag from a menu of matching entries
+
+`--not`
+: Tag items that *don't* match search/tag filters
+
 `-r|--remove`
 : Remove given tag(s)
 
@@ -916,21 +1266,28 @@ Add (or remove) tags from the last entry, or from multiple entries
 `-u|--unfinished`
 : Tag last entry (or entries) not marked @done
 
+`-x|--exact`
+: Force exact search string matching (case sensitive)
+
 ### template  TYPE {#template}
 
 **Output HTML, CSS, and Markdown (ERB) templates for customization**{:.description}
 
-Templates are printed to STDOUT for piping to a file. Save them and use them in the configuration file under html_template.
-
- Example `doing template haml > ~/styles/my_doing.haml`
+Templates are printed to STDOUT for piping to a file. Save them and use them in the configuration file under export_templates.
 
 ##### Options
 
 `-c`
 : List in single column for completion
 
-`-l|--[no-]list`
+`-l|--list`
 : List all available templates
+
+### test {#test}
+
+**Test Stuff**{:.description}
+
+This command is coming from ~/.config/doing/commands/test.rb
 
 ### today {#today}
 
@@ -947,7 +1304,7 @@ Templates are printed to STDOUT for piping to a file. Save them and use them in 
 : *Default Value:* `None`
 
 `-o|--output FORMAT`
-: Output to export format (csv\|doing\|html\|markdown\|say\|taskpaper\|template\|timeline)
+: Output to export format (csv\|doing\|html\|markdown\|say\|taskpaper\|template\|timeline\|wiki)
 : *Default Value:* `None`
 
 `-s|--section NAME`
@@ -1001,8 +1358,13 @@ Command line options override view configuration
 : *Default Value:* `None`
 : *Must Match:* `(?-mix:^\d+$)`
 
+`--case TYPE`
+: Case sensitivity for search string matching [(c)ase-sensitive, (i)gnore, (s)mart]
+: *Default Value:* `smart`
+: *Must Match:* `(?-mix:^[csi])`
+
 `-o|--output FORMAT`
-: Output to export format (csv\|doing\|html\|markdown\|say\|taskpaper\|template\|timeline)
+: Output to export format (csv\|doing\|html\|markdown\|say\|taskpaper\|template\|timeline\|wiki)
 : *Default Value:* `None`
 
 `-s|--section NAME`
@@ -1030,6 +1392,15 @@ Command line options override view configuration
 `--[no-]color`
 : Include colors in output
 
+`--fuzzy`
+: Use alternative fuzzy matching for search string
+
+`-i|--interactive`
+: Select from a menu of matching entries to perform additional operations
+
+`--not`
+: Show items that *don't* match search string
+
 `--only_timed`
 : Only show items with recorded time intervals (override view settings)
 
@@ -1039,6 +1410,9 @@ Command line options override view configuration
 `--totals`
 : Show intervals with totals at the end of output
 
+`-x|--exact`
+: Force exact search string matching (case sensitive)
+
 ### views {#views}
 
 **List available custom views**{:.description}
@@ -1047,6 +1421,48 @@ Command line options override view configuration
 
 `-c|--[no-]column`
 : List in single column
+
+### wiki {#wiki}
+
+**Output a tag wiki**{:.description}
+
+##### Options
+
+`--after DATE_STRING`
+: Include entries newer than date
+: *Default Value:* `None`
+
+`-b|--bool BOOLEAN`
+: Tag boolean (AND,OR,NOT)
+: *Default Value:* `OR`
+: *Must Match:* `(?i-mx:^(?:and|all|any|or|not|none)$)`
+
+`--before DATE_STRING`
+: Include entries older than date
+: *Default Value:* `None`
+
+`-f|--from DATE_OR_RANGE`
+: Date range to include, or a single day to filter date on.
+    Date range argument should be quoted. Date specifications can be natural language.
+
+    To specify a range, use "to" or "through": `doing show --from "monday to friday"`
+
+: *Default Value:* `None`
+
+`-s|--section SECTION_NAME`
+: Section to rotate
+: *Default Value:* `All`
+
+`--search QUERY`
+: Search filter, surround with slashes for regex (/query/), start with single quote for exact match ("'query")
+: *Default Value:* `None`
+
+`--tag TAG`
+: Tag filter, combine multiple tags with a comma, use with --bool
+: *Default Value:* `None`
+
+`--only_timed`
+: Only show items with recorded time intervals
 
 ### yesterday {#yesterday}
 
@@ -1063,7 +1479,7 @@ Command line options override view configuration
 : *Default Value:* `None`
 
 `-o|--output FORMAT`
-: Output to export format (csv\|doing\|html\|markdown\|say\|taskpaper\|template\|timeline)
+: Output to export format (csv\|doing\|html\|markdown\|say\|taskpaper\|template\|timeline\|wiki)
 : *Default Value:* `None`
 
 `-s|--section NAME`

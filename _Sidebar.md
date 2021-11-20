@@ -7,6 +7,7 @@ Documentation:
 	- [[Templates]]
 	- [[Custom Views]]
 	- [[Autotagging]]
+	- [[Environment Variables]]
 - [The Doing File](Doing-File)
 - [[Usage]]
 	- [[Adding Entries]]
@@ -18,12 +19,12 @@ Documentation:
 	- [[Batch Editing]]
 	- [[Importing]]
 	- [[All Commands]]
+	- [[Time Tracking]]
 - [Extras (Launchbar, Alfred)](Extras)
 - [[Troubleshooting]]
 - [[Creating Plugins]]
 	- [[Hooks]]
 	- [[Adding Commands]]
-- [[Environment Variables]]
 - [[Changelog]]
 
 &rarr; [BrettTerpstra.com](https://brettterpstra.com)
