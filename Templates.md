@@ -73,7 +73,7 @@ And `%t2note` is the same as `%idnote`, just the note indented by two tabs.
 
 Here's how a formatted note can look. This line in a template:
 
-    template: "%blue%shortdate %boldgreen??? %boldwhite%title %cyan(%section) %yellow%interval%default%white%_12??? note%default"
+    template: "%blue%shortdate %boldgreen│ %boldwhite%title %cyan(%section) %yellow%interval%default%white%_12┃ note%default"
 
 Renders the view as:
 
