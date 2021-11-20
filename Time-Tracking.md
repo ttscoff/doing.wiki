@@ -21,7 +21,7 @@ wiki:            00:00:25
 writing:         00:01:13
 ```
 
-I use local config files to automatically tag projects and activities based on what directory I'm running Doing from, so this gives me a pretty good idea where I've been.
+I use [local config files](Configuration#per-folder-configuration) to automatically tag projects and activities based on what directory I'm running Doing from, so this gives me a pretty good idea where I've been.
 
 ## Skipping time tracking for an entry
 
