@@ -87,6 +87,8 @@ Here's an example with wrapping and indent applied to title as well.
 
 ## Colors
 
+Run `doing colors` to see available placeholders and the colors the represent.
+
 You can use the following colors in view templates. Set a foreground color with a named color:
 
     %black
@@ -150,7 +152,7 @@ And it outputs:
     12:45pm > I think this thing (doing) is ready to document and distribute
     $ 
 
-You can get pretty clever and include line breaks and other formatting inside of double quotes. If you want multi-line templates, just use `\n` in the template line, and after the next run it will be rewritten as proper YAML automatically.
+You can get pretty clever and include line breaks and other formatting inside of double quotes. If you want multi-line templates, just use `\n` in the template line, and when you run `doing config --update` it will be rewritten as proper YAML automatically.
 
 For example, this block:
 
