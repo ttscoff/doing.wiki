@@ -3,6 +3,7 @@ Several commands modify existing entries, marking them complete with a timestamp
     finish      - Mark last X entries as @done
     cancel      - Mark last X entries as @done without completion date
     tag         - Tag last entry
+    mark, flag  - Mark last entry as flagged
     note        - Add a note to the last entry
     select      - Display an interactive menu to perform operations
 
@@ -30,48 +31,11 @@ By default `doing finish` works on a single entry, the last entry or the most re
 
 Both `finish` and `cancel` accept `--unfinished` as an argument. This causes them to act on the last entry not already marked @done, no matter how far back it's dated or how many @done entries come after it. You can use `doing finish --unfinished X -s SECTION` to finish the last X unfinished entries in SECTION.
 
-## Tagging and Autotagging
+## Tagging
 
-`tag` adds one or more tags to the last entry, or specify a count with `-c X`. Tags are specified as basic arguments, separated by spaces. For example:
+See [[Tagging]] for more info on tags.
 
-    doing tag -c 3 client cancelled
-
-... will mark the last three entries as _@client @cancelled_. Add `-r` as a switch to remove the listed tags instead.
-
-You can optionally define keywords for common tasks and projects in your `.doingrc` file. When these keywords appear in an item title, they'll automatically be converted into @tags. The `whitelist` tags are exact (but case insensitive) matches. 
-
-You can also define `synonyms`, which will add a tag at the end based on keywords associated with it. When defining `synonym` keys, be sure to indent but _not_ hyphenate the keys themselves, while hyphenating the list of synonyms at the same indent level as their key. See `playing` and `writing` in the example below for illustration. Follow standard YAML syntax.
-
-To add autotagging, include a section like this in your `~/.doingrc` file:
-
-    autotag:
-      whitelist:
-      - doing
-      - mindmeister
-      - marked
-      - playing
-      - working
-      - writing
-      synonyms:
-        playing:
-        - hacking
-        - tweaking
-        - toying
-        - messing
-        writing:
-        - blogging
-        - posting
-        - publishing
-
-### Tag transformation
-
-You can include a `transform` section in the autotag config which contains pairs of regular expressions and replacement patterns separated by a colon. These will be used to look at existing tags in the text and generate additional tags from them. For example:
-
-  autotag:
-    transform:
-    - (\w+)-\d+:$1
-
-This creates a search pattern looking for a string of word characters followed by a hyphen and one or more digits, e.g. `@projecttag-12`. Do not include the @ symbol in the pattern. The replacement (`$l`) indicates that the first matched group (in parenthesis) should be used to generate the new tag, resulting in `@projecttag` being added to the entry.
+See [[Autotagging]] to learn how to add tags automatically based on keywords.
 
 ## Modifying the last entry
 

@@ -6,6 +6,7 @@ Documentation:
 - [[Configuration]]
 	- [[Templates]]
 	- [[Custom Views]]
+	- [[Autotagging]]
 - [The Doing File](Doing-File)
 - [[Usage]]
 	- [[Adding Entries]]
