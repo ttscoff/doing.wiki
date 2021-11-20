@@ -31,11 +31,13 @@ Note that you can include a tag with synonyms in the whitelist as well to tag it
 
 ### Tag transformation
 
-You can include a `transform` section in the autotag config which contains pairs of regular expressions and replacement patterns separated by a colon. These will be used to look at existing tags in the text and generate additional tags from them. For example:
+You can include a `transform` section in the autotag config which contains pairs of regular expressions which match a tag and replacement patterns separated by a colon. These will be used to look at existing tags in the text and generate additional tags from them. For example:
 
     autotag:
       transform:
-      - (\w+)-\d+:$1
+      - "(\\w+)-\\d+:$1"
+
+_(note that backslashes need to be doubled, and the entire expression should be surrounded in double quotes.)_
 
 This creates a search pattern looking for a string of word characters followed by a hyphen and one or more digits, e.g. `@projecttag-12`. Do not include the @ symbol in the pattern. The replacement (`$1`) indicates that the first matched group (in parenthesis) should be used to generate the new tag, resulting in `@projecttag` being added to the entry. 
 
