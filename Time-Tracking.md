@@ -35,6 +35,6 @@ never_time: [@idea, @reminder, Ideas]
 
 With the above config, any entry tagged "@idea" or "@reminder", or in the section "Ideas" would never be timed. If a command is called which finishes them, they'll receive a "@done" tag with no date value. 
 
-In the above example, I'm be using the "@idea" tag to track ideas. I might add an idea for future reference and leave it for days. When I finally get around to doing something with it, I don't want 72 hours of time to be tracked in my reports. With the `never_time` setting, I'll know that I can just use `doing finish` with a search argument to mark it complete and it won't be dated.
+In the above example, I'm using the "@idea" tag to track ideas. I might add an idea for future reference and leave it for days. When I finally get around to doing something with it, I don't want 72 hours of time to be tracked in my reports. With the `never_time` setting, I'll know that I can just use `doing finish` with a search argument to mark it complete and it won't be dated.
 
 You can also prevent an entry from ever being marked `@done` with the `never_finish` key (using the same parameters).
