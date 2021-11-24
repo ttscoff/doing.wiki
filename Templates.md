@@ -45,7 +45,11 @@ You can use either or both parameters, but the width must come before the indent
 
 ## Note Formatting
 
-In addition to the static placeholders for inserting notes (`%note`, `%idnote`, `%odnote`), you can also provide custom formatting. A format string looks like `%^> 8: note`. Here's now it works:
+> When a note is included in a template, it will always be extracted and placed on a new line below the rest of the content. The only exception to this is `%chompnote`, which will compress the note to a single line and insert it directly.
+
+> Because notes are extracted to new lines, if you want to apply a color to a note, the note color needs to come at the end of the template string. If you do this, add `%reset` at the beginning of the template string to reset any changes before starting the next entry.
+
+In addition to the static placeholders for inserting notes (`%note`, `%idnote`, `%odnote`, `%chompnote`), you can also provide custom formatting. A format string looks like `%^> 8: note`. Here's now it works:
 
 There are three parts, all of them optional.
     
@@ -125,6 +129,19 @@ And a few special colors you'll just have to try out to see (or just run `doing 
     %yeller
     %whiteboard
 
+You can apply some additional formatting using modifiers. If you use one of these, it will be active until you use `%reset`.
+
+    %bold
+    %dark
+    %italic
+    %underline
+    %underscore
+    %blink
+    %rapid_blink
+    %negative
+    %concealed
+    %strikethrough
+
 Any time you use one of the foreground colors it will reset the bold and background settings to their default automatically. You can force a reset to default terminal colors using `%default`.
 
 ## Examples
@@ -152,28 +169,16 @@ And it outputs:
     12:45pm > I think this thing (doing) is ready to document and distribute
     $ 
 
-You can get pretty clever and include line breaks and other formatting inside of double quotes. If you want multi-line templates, just use `\n` in the template line, and when you run `doing config --update` it will be rewritten as proper YAML automatically.
+You can include line breaks and tabs using `%n` and `%t`.
 
 For example, this block:
 
     recent:
       date_format: '%_I:%M%P'
-      template: "\n%hr\n%date\n > %title%odnote\n%hr_under"
+      template: "%n%hr%n%date%n > %title%odnote%n%hr_under"
       wrap_width: 100
 
-will rewrite to:
-
-    recent:
-      date_format: '%_I:%M%P'
-      template: |2-
-
-        %hr
-        %date
-         > %title%odnote
-        %hr_under
-      wrap_width: 100
-
-and output my recent entries like this:
+will output my recent entries like this:
 
     $ doing recent 3
     -----------------------------------------------------------------------

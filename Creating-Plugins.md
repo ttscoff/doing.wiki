@@ -78,7 +78,7 @@ This method provides doing with options and configuration for your plugin. It ju
 
 Note that when defining a regular expression for the `trigger`, all parenthetical groups should be non-capturing, i.e. `(?:...)`.
 
-Once your plugin is installed, you can run `doing config --update` to add any keys the plugin registers to your config file.
+Once your plugin is installed, you can run `doing config update` to add any keys the plugin registers to your config file.
 
 ```ruby
 #-------------------------------------------------------
@@ -107,7 +107,7 @@ Once your plugin is installed, you can run `doing config --update` to add any ke
 ## config:    (optional) A Hash which will be
 ## added to the main configuration in the plugins section.
 ## Options defined here are included when config file is
-## created or updated with `config --update`. Use this to
+## created or updated with `config update`. Use this to
 ## add new configuration keys, not to override existing
 ## ones.
 ##

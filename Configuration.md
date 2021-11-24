@@ -59,7 +59,7 @@ A basic configuration looks like this:
 
 ## Updating the config
 
-From time to time a new configuration option is added to Doing, either by a plugin, or just a new feature in development. To incorporate keys that have been added since your `.doingrc` was created, run `doing config --update`. This will leave existing keys as is, but add any missing keys with their default values (or empty if the option has no default).
+From time to time a new configuration option is added to Doing, either by a plugin, or just a new feature in development. To incorporate keys that have been added since your `.doingrc` was created, run `doing config update`. This will leave existing keys as is, but add any missing keys with their default values (or empty if the option has no default).
 
 ## Per-folder configuration
 
@@ -114,7 +114,7 @@ For commands that provide an HTML or Markdown output option, you can customize t
 
 To see all available template types, run `doing template -l`. To export the default configurations for customization, use `doing template TYPE`. This will output to STDOUT where you can pipe it to a file, e.g. `doing template haml > my_template.haml`.
 
-Once you have a template file prepared, edit `.doingrc` and look for the `export_templates:` section. There are sub-values for each available template type. (Run `doing config --update` if you're not seeing a template key you think you should.) Add the template paths to the appropriate keys. A tilde may be substituted for your home directory, e.g. `css: ~/styles/doing.css`.
+Once you have a template file prepared, edit `.doingrc` and look for the `export_templates:` section. There are sub-values for each available template type. (Run `doing config update` if you're not seeing a template key you think you should.) Add the template paths to the appropriate keys. A tilde may be substituted for your home directory, e.g. `css: ~/styles/doing.css`.
 
 ## Pagination
 

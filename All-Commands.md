@@ -1,6 +1,6 @@
 ## Global Options
 
-- `--config_file arg` -- Use a specific configuration file. Deprecated, set $DOING_CONFIG instead. (default: `~/.doingrc`)
+- `--config_file arg` -- Use a specific configuration file. Deprecated, set $DOING_CONFIG instead. (default: `~/.config/doing/config.yml`)
 
 - `-f|--doing_file arg` -- Specify a different doing_file (default: `None`)
 
@@ -60,8 +60,6 @@ _Repeat last entry as new entry_
 
 - `-e|--editor` -- Edit duplicated entry with vim before adding
 
-- `--fuzzy` -- Use alternative fuzzy matching for search string
-
 - `-i|--interactive` -- Select item to resume from a menu of matching entries
 
 - `--not` -- Resume items that *don't* match search/tag filters
@@ -101,8 +99,6 @@ Default with no argument moves items from the "Currently" section to Archive.
 - `-t|--to SECTION_NAME` -- Move entries to (default: `Archive`)
 
 - `--tag TAG` -- Tag filter, combine multiple tags with a comma. Added for compatibility with other commands. (default: `None`)
-
-- `--fuzzy` -- Use alternative fuzzy matching for search string
 
 - `--[no-]label` -- Label moved items with @from(SECTION_NAME)
 
@@ -158,8 +154,6 @@ Adds @done tag without datestamp so no elapsed time is recorded. Alias for `doin
 
 - `-a|--archive` -- Archive entries
 
-- `--fuzzy` -- Use alternative fuzzy matching for search string
-
 - `-i|--interactive` -- Select item(s) to cancel from a menu of matching entries
 
 - `--not` -- Finish items that *don't* match search/tag filters
@@ -191,7 +185,7 @@ _Generate shell completion scripts_
 
 **Options:**
 
-- `-f|--file PATH` -- File to write output to (default: `stdout`)
+- `-f|--file PATH` -- File to write output to (default: `STDOUT`)
 
 - `-t|--type SHELL` -- Shell to generate for (bash, zsh, fish) (default: `zsh`)
 
@@ -199,24 +193,37 @@ _Generate shell completion scripts_
 
 _Edit the configuration file or output a value from it_
 
-Run without arguments, `doing config` opens your `.doingrc` in an editor.
+Run without arguments, `doing config` opens your `config.yml` in an editor.
 
 If local configurations are found in the path between the current directory
 
-and `~/.doingrc`, a menu will allow you to select which to open in the editor.
+and the root (/), a menu will allow you to select which to open in the editor.
 
 It will use the editor defined in `config_editor_app`, or one specified with `--editor`.
 
-Use `doing config -d` to output the configuration to the terminal, and
+Use `doing config get` to output the configuration to the terminal, and
 
 provide a dot-separated key path to get a specific value. Shows the current value
 
 including keys/overrides set by local configs.
 
-> doing config KEY_PATH 
+> doing config 
 
 
 **Options:**
+
+- `-d|--[no-]dump|-u|--[no-]update` -- DEPRECATED
+
+## Commands
+
+_Open config file in editor_
+
+> doing Commands 
+
+#### edit
+
+
+#**Options:**
 
 - `-a APP_NAME` -- Application to use (default: `None`)
 
@@ -224,17 +231,33 @@ including keys/overrides set by local configs.
 
 - `-e|--editor EDITOR` -- Editor to use (default: `None`)
 
-- `-o|--output FORMAT` -- Format for --dump (json\|yaml\|raw) (default: `yaml`)
+- `-x` -- Use the config_editor_app defined in ~/.config/doing/config.yml (config_editor_app not set)
 
-- `-d|--dump` -- Show a config key value based on arguments. Separate key paths with colons or dots, e.g. "export_templates.html". Empty arguments outputs the entire config.
+#### get/dump
 
-- `-u|--update` -- Update config file with missing configuration options
+_Output a key's value_
 
-- `-x` -- Use the config_editor_app defined in ~/.doingrc (config_editor_app not set)
+#**Options:**
 
-## done/did
+- `-o|--output FORMAT` -- Format for output (json\|yaml\|raw) (default: `yaml`)
+
+#### set
+
+_Set a key's value in the config file_
+
+#### undo
+
+_Undo the last change to a config file_
+
+#### update/refresh
+
+_Update default config file, adding any missing keys_
 
 _Add a completed item with @done(date). No argument finishes last entry._
+
+> **Default Command:** [`edit`](#edit)
+
+## done/did
 
 > doing done ENTRY 
 >
@@ -296,8 +319,6 @@ Marks the last X entries with a @done tag and current date. Does not alter alrea
 
 - `--[no-]date` -- Include date
 
-- `--fuzzy` -- Use alternative fuzzy matching for search string
-
 - `-i|--interactive` -- Select item(s) to finish from a menu of matching entries
 
 - `--not` -- Finish items that *don't* match search/tag filters
@@ -334,8 +355,6 @@ To search with regular expressions, single quote the string and surround with sl
 - `-s|--section NAME` -- Section (default: `All`)
 
 - `--tag_sort KEY` -- Sort tags by (name\|time) (default: `name`)
-
-- `--fuzzy` -- Use alternative fuzzy matching for search string
 
 - `-i|--interactive` -- Display an interactive menu of results to perform further operations
 
@@ -398,8 +417,6 @@ Imports entries from other sources. Available plugins: calendar, doing, timing
 
 - `--[no-]autotag` -- Autotag entries
 
-- `--fuzzy` -- Use alternative fuzzy matching for search string
-
 - `--not` -- Import items that *don't* match search/tag/date filters
 
 - `--only_timed` -- Only import items with recorded time intervals
@@ -428,8 +445,6 @@ _Show the last entry, optionally edit_
 - `--tag TAG` -- Tag filter, combine multiple tags with a comma. (default: `None`)
 
 - `-e|--editor` -- Edit entry with vim
-
-- `--fuzzy` -- Use alternative fuzzy matching for search string
 
 - `--not` -- Show items that *don't* match search string or tag filter
 
@@ -476,8 +491,6 @@ _Mark last entry as flagged_
 - `-d|--date` -- Include current date/time with tag
 
 - `--force` -- Don't ask permission to flag all entries when count is 0
-
-- `--fuzzy` -- Use alternative fuzzy matching for search string
 
 - `-i|--interactive` -- Select item(s) to flag from a menu of matching entries
 
@@ -532,8 +545,6 @@ If -r is provided with no other arguments, the last note is removed. If new cont
 - `--tag TAG` -- Add/remove note from last entry matching tag (default: `None`)
 
 - `-e|--editor` -- Edit entry with vim
-
-- `--fuzzy` -- Use alternative fuzzy matching for search string
 
 - `-i|--interactive` -- Select item for new note from a menu of matching entries
 
@@ -599,7 +610,7 @@ it will create a range.
 
 _Open the "doing" file in an editor_
 
-`doing open` defaults to using the editor_app setting in ~/.doingrc (not set).
+`doing open` defaults to using the editor_app setting in ~/.config/doing/config.yml (not set).
 > doing open 
 
 
@@ -668,8 +679,6 @@ _Reset the start time of an entry_
 
 - `--tag TAG` -- Reset last entry matching tag (default: `None`)
 
-- `--fuzzy` -- Use alternative fuzzy matching for search string
-
 - `-i|--interactive` -- Select from a menu of matching entries
 
 - `--not` -- Reset items that *don't* match search/tag filters
@@ -703,8 +712,6 @@ _Move entries to archive file_
 - `--search QUERY` -- Search filter (default: `None`)
 
 - `--tag TAG` -- Tag filter, combine multiple tags with a comma. Added for compatibility with other commands. (default: `None`)
-
-- `--fuzzy` -- Use alternative fuzzy matching for search string
 
 - `--not` -- Rotate items that *don't* match search string or tag filter
 
@@ -818,8 +825,6 @@ The argument can be a section name, @tag(s) or both. "pick" or "choose" as an ar
 
 - `--tag_sort KEY` -- Sort tags by (name\|time) (default: `name`)
 
-- `--fuzzy` -- Use alternative fuzzy matching for search string
-
 - `-i|--interactive` -- Select from a menu of matching entries to perform additional operations
 
 - `--not` -- Show items that *don't* match search/tag/date filters
@@ -880,13 +885,11 @@ Add (or remove) tags from the last entry, or from multiple entries (with `--coun
 
 - `--tag TAG` -- Tag the last X entries containing TAG. Separate multiple tags with comma (--tag=tag1,tag2), combine with --bool (default: `None`)
 
-- `-a|--autotag` -- Autotag entries based on autotag configuration in ~/.doingrc
+- `-a|--autotag` -- Autotag entries based on autotag configuration in ~/.config/doing/config.yml
 
 - `-d|--date` -- Include current date/time with tag
 
 - `--force` -- Don't ask permission to tag all entries when count is 0
-
-- `--fuzzy` -- Use alternative fuzzy matching for search string
 
 - `-i|--interactive` -- Select item(s) to tag from a menu of matching entries
 
@@ -993,8 +996,6 @@ Command line options override view configuration
 
 - `--[no-]color` -- Include colors in output
 
-- `--fuzzy` -- Use alternative fuzzy matching for search string
-
 - `-i|--interactive` -- Select from a menu of matching entries to perform additional operations
 
 - `--not` -- Show items that *don't* match search string
@@ -1073,5 +1074,5 @@ _List entries from yesterday_
 
 - `--totals` -- Show time totals at the end of output
 
-## Default Command: [`recent`](#recent)
+> **Default Command:** [`recent`](#recent)
 
