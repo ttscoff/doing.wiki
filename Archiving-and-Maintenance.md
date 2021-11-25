@@ -52,9 +52,9 @@ COMMAND OPTIONS
 
 ### config
 
-`doing config` will open your `.doingrc` file in an editor. 
+`doing config edit` will open your `.doingrc` file in an editor. 
 
-`doing --dump` lets you output configuration options to the terminal. It requires a key, which is a dot-separated path to a specific key. If you wanted to see the value for the html template in the export_templates section, you would use `doing config --dump export_templates.html`. Use `--dump .` to output the whole config. `--output FMG` can change the output format (json, yaml, or raw).
+`doing config get` lets you output configuration options to the terminal. It requires a key, which is a dot-separated path to a specific key. If you wanted to see the value for the html template in the export_templates section, you would use `doing config get export_templates.html`. Use `get .` to output the whole config. `--output FMT` can change the output format (json, yaml, or raw).
 
 On macOS, you can specify an app to be used to open the config with the `config_editor_app` configuration key, and then use it with `doing config -x`. This can be any app. You can also use `-a APP_NAME` or `-b BUNDLE_ID` to use a specific app at runtime (macOS only).
 

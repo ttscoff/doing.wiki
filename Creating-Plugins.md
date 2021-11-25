@@ -196,8 +196,8 @@ def self.render(wwid, items, variables: {})
   # or :map to generate output.
   i = items[-1]
 
-  # Format the item. Items are a hash with 4 keys: date,
-  # title, section (parent section), and note. Start
+  # Format the item. Items are objects with 4 methods: :date,
+  # :title, :section (parent section), and :note. Start
   # time is in item.date. The wwid object has some
   # methods for calculation and formatting, including
   # wwid.item.end_date to convert the @done timestamp to
