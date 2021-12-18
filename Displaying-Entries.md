@@ -8,6 +8,20 @@ Among the commands that can show you what you've been `doing`:
     grep      - Show entries matching text or pattern
     since     - List entries since a date
 
+## Filtering options
+
+Most of the display commands accept various filters for sifting through entries. Use `doing help COMMAND` to get specifics for each one.
+
+- `--search` will match a search string, and `--tag` will filter based on tags. See [[Tag And Search Filtering]] for details.
+- `--before` and `--after` take natural language date or time strings. If a day is specified, the filter will be a date filter. If only a time is specified, dates won't be filtered but times will.
+- `--from` accepts a date or range. Without a range it's the same as `--after`. With a range, e.g. "mon 8am to fri 5pm", it serves as both `--before` and `--after`. If only times are given, it becomes a time filter for all specified dates. The before, after, and from filters can be combined to filter on both dates and times.
+
+## Time tracking
+
+- `--totals`: Display total times for all tags displayed at the bottom of the output (change timer format using `timer_format` config key)
+- `--times`: On entries with a @done tag with date value, show the time interval between creation and @done value (requires `%interval` in template)
+- `--duration`: show current elapsed time on entries that don't have a @done tag (requires `%duration` in template) (available in 2.1.1)
+
 ## show
 
 `doing show` on its own will list all entries in the "Currently" section. Add a section name as an argument to display that section instead. Use "all" to display all entries from all sections.
@@ -28,7 +42,7 @@ All of the display commands (view, show, today, yesterday, search) support date 
 
 ## on
 
-`doing on` allows for full date ranges and filtering. `doing on saturday`, or `doing on one month to today` will give you ranges. You can use the same terms with the `show` command by adding the `-f` or `--from` flag. `doing show @done --from "monday to friday"` will give you all of your completed items for the last week (assuming it's the weekend). There's also `doing since` a simple alias for `doing on PAST_DATE to now`, e.g. `doing since monday`.
+`doing on` allows for full date ranges and filtering. `doing on saturday`, or `doing on one month to today` will give you ranges. You can use the same terms with the `show` command by adding the `-f` or `--from` flag. `doing show @done --from "monday to friday"` will give you all of your completed items for the last week (assuming it's the weekend). There's also `doing since`, a simple alias for `doing on PAST_DATE to now`, e.g. `doing since monday`.
 
 ## search/grep
 

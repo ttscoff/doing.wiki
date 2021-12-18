@@ -2,62 +2,69 @@ Doing's main config file is stored in `~/.doingrc`, and a skeleton file is creat
 
 A basic configuration looks like this:
 
-    ---
-    doing_file: /Users/username/Dropbox/doing.taskpaper
-    current_section: Currently
-    default_template: '%date: %title%note'
-    default_date_format: '%Y-%m-%d %H:%M'
-    marker_tag: flagged
-    marker_color: yellow
-    tags_color: boldcyan
-    default_tags: []
-    paginate: false
-    :include_notes: true
-    views:
-      color:
-        date_format: '%F %_I:%M%P'
-        section: Currently
-        count: 10
-        wrap_width: 0
-        template: '%boldblack%date %boldgreen| %boldwhite%title%default%note'
-        order: desc
-    templates:
-      default:
-        date_format: '%Y-%m-%d %H:%M'
-        template: '%date | %title%note'
-        wrap_width: 0
-      today:
-        date_format: '%_I:%M%P'
-        template: '%date: %title%odnote'
-        wrap_width: 0
-      last:
-        date_format: '%_I:%M%P on %a'
-        template: '%title (at %date)%odnote'
-        wrap_width: 0
-      recent:
-        date_format: '%_I:%M%P'
-        template: '%date > %title%odnote'
-        wrap_width: 50
-        count: 10
-    autotag:
-      whitelist:
-      - coding
-      - design
-      synonyms:
-        brainstorming:
-        - thinking
-        - idea
-    export_templates:
-      css:
-      haml:
-      markdown:
-    editors:
-      default: vim
-      doing_file: TaskPaper
-      config: Sublime Text
-    timer_format: human
+```yaml
+---
+doing_file: /Users/username/Dropbox/doing.taskpaper
+current_section: Currently
+default_template: '%date: %title%note'
+default_date_format: '%Y-%m-%d %H:%M'
+marker_tag: flagged
+marker_color: yellow
+tags_color: boldcyan
+default_tags: []
+paginate: false
+:include_notes: true
+views:
+  color:
+    date_format: '%F %_I:%M%P'
+    section: Currently
+    count: 10
+    wrap_width: 0
+    template: '%boldblack%date %boldgreen| %boldwhite%title%default%note'
+    order: desc
+templates:
+  default:
+    date_format: '%Y-%m-%d %H:%M'
+    template: '%date | %title%note'
+    wrap_width: 0
+  today:
+    date_format: '%_I:%M%P'
+    template: '%date: %title%odnote'
+    wrap_width: 0
+  last:
+    date_format: '%_I:%M%P on %a'
+    template: '%title (at %date)%odnote'
+    wrap_width: 0
+  recent:
+    date_format: '%_I:%M%P'
+    template: '%date > %title%odnote'
+    wrap_width: 50
+    count: 10
+autotag:
+  whitelist:
+  - coding
+ - design
+  synonyms:
+    brainstorming:
+    - thinking
+    - idea
+export_templates:
+  css:
+  haml:
+  markdown:
+editors:
+  default: vim
+  doing_file: TaskPaper
+  config: Sublime Text
+timer_format: human
+duration: true
+search:
+  matching: pattern
+  distance: 3
+  case: smart
+```
 
-## Updating the config
+# Updating the config
 
 From time to time a new configuration option is added to Doing, either by a plugin, or just a new feature in development. To incorporate keys that have been added since your `.doingrc` was created, run `doing config update`. This will leave existing keys as is, but add any missing keys with their default values (or empty if the option has no default).
 
@@ -74,6 +81,14 @@ Possible uses:
 - Use a different `doing_file` for each current project, or use top-level directories to define contextual doing files (e.g. work and personal).
 
 Any part of the configuration can be copied into these local files and modified. You only need to include the parts you want to change or add.
+
+To see a list of `.doingrc` files detected in the current directory tree, run `doing config list`. Files will be listed in order of precedence; values defined in a file override any matching keys in files below it.
+
+## Getting and setting individual values
+
+You can use `doing config get` to quickly see the value of a setting. Run without arguments, it will output the entire configuration (merged with any local `.doingrc` files found). To get the value for a specific key, provide a dot-separated key path. E.g. to get the wrap_width setting of your default template, run `doing config get templates.default.wrap_width`. Keys are fuzzy matched, so that can be shortened to `doing config get templ.def.wrap` or similar. You can change the output format using `--output TYPE`, where TYPE is yaml, json, or raw.
+
+You can also use `doing config set` to set a value. This will only work for existing keys in the configuration. If local configurations are detected, a menu will be presented asking which file to apply the setting to. This allows you to update config settings in just the current directory tree if desired. Provide a key path and a value. Use `--remove` to remove a key from the config file entirely. Any parent keys left empty by the removal will also be removed.
 
 ## Doing file location
 
@@ -93,10 +108,12 @@ You can rename the section that holds your current tasks. By default, this is `C
 
 Use the `editors` section to define what editor apps will be used for commands that require them. An editor can be a command line tool like `vim` or `subl`, or (on Mac) an application name like "VS Code" or "TaskPaper."
 
-    editors:
-      default: vim
-      doing_file: TaskPaper
-      config: Sublime Text
+```yaml
+editors:
+  default: vim
+  doing_file: TaskPaper
+  config: Sublime Text
+```
 
 `default` is the fallback for all editor commands. If this isn't defined, whatever is set in `$GIT_EDITOR` or `$EDITOR` will be used (in that order).
 
@@ -122,9 +139,35 @@ By default Doing will only page output if you use the `--pager` global option. Y
 
     paginate: true
 
+## Natural Language Expansion in Tags
+
+By default Doing will parse natural language date strings it finds in certain tags, including @done and @completed. Entering `doing now a quick entry @done(3pm)` would expand the @done tag value to a Doing-compatible date string (3pm of the current day). You can apply this to your own custom tags if needed, just add the tags to match to the `date_tags` key:
+
+	date_tags: ['completed?', deferred]
+
+Note that `'completed?'` is actually a pattern. All of the values will be read as regular expressions, so you can use regex syntax in your pattern to match multiple tags. In this case both @complete and @completed will have their dates parsed.
+
+Invalid date strings are ignored. If the value of a date_tag isn't parseable as a date string, its original content will be left in place.
+
+## Search Settings
+
+You can control the way searching is performed using the search settings. See [[Tag And Search Filtering]] for details.
+
+```yaml
+search:
+  matching: pattern # pattern, fuzzy, or exact
+  distance: 3       # distance allowed between letters when fuzzy matching
+  case: smart       # sensitive, ignore, or smart
+```
+
 ## Output Formatting
 
 The key `timer_format` affects how tag totals are displayed when view commands are given the `--totals` option. The default is "text", which will display the tag name followed by DD:HH:MM formatted time. If you set it to "human", a nicer ascii display will be output with totals listed in "XXh XXm" format. Other formats include "markdown", "html", and "json", but these are primarily for use in other output formats.
+
+The key `interval_format` is the same as `timer_format`, but applies to time intervals (`%interval`) and durations (`%duration`). It can be "human" or "text."
+
+The key `duration` can be applied to the root or to any template. If set to true, entries that don't have a @done tag can display an elapsed time since they were created (or reset). Requires that you include `%duration` in your templates.
+
 
 For template formatting, see [[Templates]]
 

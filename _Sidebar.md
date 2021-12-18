@@ -20,6 +20,7 @@ Documentation:
 	- [[Importing]]
 	- [[All Commands]]
 	- [[Time Tracking]]
+	- [[Undo History]]
 - [Extras (Launchbar, Alfred)](Extras)
 - [[Troubleshooting]]
 - [[Creating Plugins]]

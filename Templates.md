@@ -17,7 +17,8 @@ The templates section of the [[Configuration]] contains templates for various co
     - you can prefix `bg` to affect background colors (`%bgyellow`)
     - prefix `bold` and `boldbg` for strong colors (`%boldgreen`, `%boldbgblue`)
     - there are some random special combo colors. Use `doing colors` to see the list
-- `%interval`: when used with the `-t` switch on the `show` command, it will display the time between a timestamp or _@start(date)_ tag and the _@done(date)_ tag, if it exists. Otherwise, it will remain empty.
+- `%interval`: when used with the `-t` switch on the `show` command, it will display the time between a timestamp or _@start(date)_ tag and the _@done(date)_ tag, if it exists. Otherwise, it will remain empty. Format can be specified with the key `interval_format` (text or human).
+- `%duration`: when used with the `--duration` switch on display commands, entries not marked @done will display an elapsed time since start. Responds to `interval_format` template setting.
 
 Date formats are based on Ruby [`strftime`](http://www.ruby-doc.org/stdlib-2.1.1/libdoc/date/rdoc/Date.html#method-i-strftime) formatting. You can try it out [here](http://strftime.net).
 

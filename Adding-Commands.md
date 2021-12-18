@@ -41,4 +41,12 @@ DESCRIPTION
     This command is coming from ~/.config/doing/commands/test.rb
 ```
 
+If you want to create a command that serves as a shortcut for an existing command but with preset command line options, duplicate the command from the source code (in `bin/doing`) and manually set the options keys. Then you can call the original command with those options:
+
+```ruby
+cmd = commands[:view]
+action = cmd.send(:get_action, nil)
+return action.call(global_options, options, args)
+```
+
 A more detailed example can be [seen in the wiki command example](https://github.com/ttscoff/doing/blob/master/lib/examples/commands/wiki.rb).

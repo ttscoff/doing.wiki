@@ -200,8 +200,8 @@ def self.render(wwid, items, variables: {})
   # :title, :section (parent section), and :note. Start
   # time is in item.date. The wwid object has some
   # methods for calculation and formatting, including
-  # wwid.item.end_date to convert the @done timestamp to
-  # an end date.
+  # wwid.end_date to convert the @done timestamp to
+  # a Date object.
   if opt[:times]
     interval = i.interval
 
@@ -219,7 +219,7 @@ def self.render(wwid, items, variables: {})
   tpl = template('say')
  
   if wwid.config['export_templates'].key?('say')
-    cfg_tpl = wwid.config['export_templates']['say']
+    cfg_tpl = wwid.config.dig('export_templates', 'say')
     tpl = cfg_tpl unless cfg_tpl.nil? || cfg_tpl.empty?
   end
 
@@ -232,11 +232,11 @@ def self.render(wwid, items, variables: {})
   # Debugging output
   # warn "Saying: #{output}"
 
-  # To provide results on the command line after the
-  # command runs, add to the wwid.results array. Results
-  # are provided on STDERR unless doing is run with
-  # `--stdout`
-  wwid.results.push([['Spoke the last entry. Did you hear it?', 0], 0])
+  # To provide results on the command line after the command
+  # runs, use the logger methods debug, info, warn, and
+  # error. Results are provided on STDERR unless doing is
+  # run with `--stdout`
+  Doing.logger.info('Say:', 'Spoke the last entry. Did you hear it?')
 
   # This export runs a command for fun, most plugins won't
   `say -v #{wwid.config['say_voice']} "#{output}"`

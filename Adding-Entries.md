@@ -35,8 +35,6 @@ When used with `doing done`, `--back` and `--took` allow time intervals to be ac
 > - `doing done --back 1h --took 20m The thing I just finished` --- Record an entry you started an hour ago and finished 20 minutes later
 > - `doing done --took 20m` --- Finish the last task but change the finish date so that the total elapsed time is only 20 minutes (if the finish date would be in the future, start date will be adjusted accordingly)
 
-All of these commands accept a `-e` argument. This opens your command line editor (as defined in the environment variable `$EDITOR`). Add your entry, save the temp file, and close it. The new entry is added. Anything after the first line is included as a note on the entry.
-
 ## again
 
 `doing again` (or `doing resume`) will duplicate the last @done entry (most recently completed) with a new start date (and without the @done tag). To resume the last entry matching specific tags, use `--tag=TAG`. You can specify multiple tags by separating with a comma. Multiple tags are combined with 'AND' by default (all tags must exist on the entry to match), but you can use `--bool=` to set it to 'OR' or 'NOT'. By default the new entry will be added to the same section as the matching entry, but you can specify a section with `--in=SECTION`.
@@ -46,3 +44,9 @@ All of these commands accept a `-e` argument. This opens your command line edito
 `doing meanwhile` is a special command for creating and finishing tasks that may have other entries come before they're complete. When you create an entry with `doing meanwhile [entry text]`, it will automatically complete the last _@meanwhile_ item (dated _@done_ tag) and add the _@meanwhile_ tag to the new item. This allows time tracking on a more general basis, and still lets you keep track of the smaller things you do while working on an overarching project. The `meanwhile` command accepts `--back [time]` and will backdate the _@done_ tag and start date of the new task at the same time. Running `meanwhile` with no arguments will simply complete the last _@meanwhile_ task. 
 
 See `doing help meanwhile` for more options.
+
+## Using an editor
+
+All of these commands accept a `--editor` argument. This opens your command line editor (as defined in the environment variable `$EDITOR`, or editors->default in your config). Add your entry, save the temp file, and close it. The new entry is added. Anything after the first line is included as a note on the entry.
+
+You can replace doing-formatted dates (YYYY-MM-DD HH:MM) at the beginning of an entry (start date) or in a @done tag using natural language and it will be parsed into a date when you save and exit the editor. Start times must be followed by a pipe (`|`) with a space on either side of it to be parsed.

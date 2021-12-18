@@ -23,6 +23,26 @@ writing:         00:01:13
 
 I use [local config files](Configuration#per-folder-configuration) to automatically tag projects and activities based on what directory I'm running Doing from, so this gives me a pretty good idea where I've been.
 
+## Modifying the Start Date of an Entry
+
+Start dates are set when creating an entry, based on the current time and any flags that modify it (`--back`, `--took`, `--at`, etc.). If you want to update a start date, there are a couple of commands that make it easy.
+
+`doing reset` will reset the start date of the last entry to the current time. You can choose a different time by providing a date string, e.g. `doing reset yesterday 5pm`. The reset command accepts search and tag filters to allow it to act on an entry further back in the history.
+
+```
+doing reset --tag working,project1 --bool AND 12:30pm
+```
+
+You can also manually edit the start times of entries. Any command that opens an editor will include the start time in the editable text. You can modify this, and when you save, the start time will be parsed and updated. You don't have to use Doing formatting for the date, any natural language date/time string that Doing can parse will work.
+
+```
+doing last --tag working,project1 --bool AND --editor
+```
+
+Edit multiple entries using `doing select --editor`. All start times for the selected entries can be modified.
+
+Note: when modifying dates in an editor, you can also use natural language in @done tags, e.g. `@done(yesterday 3pm)` The content of the tag will be parsed and updated when the entry is saved. To configure doing to expand dates in other tags, add an array of tag names/patterns to the `date_tags` key in your [[Configuration]].
+
 ## Skipping time tracking for an entry
 
 You can use `--no-date` with tag/finish/done to avoid adding a timestamp to the @done tag. This means that in time totals reports the entry will show no elapsed interval. When you use `doing cancel`, it adds a dateless @done.
