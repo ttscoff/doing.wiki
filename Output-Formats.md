@@ -14,6 +14,7 @@ export_templates:
 `doing show [filters] --output [format]`, where format is one of:
 
 - **csv** --- output the results of the command as well-formatted comma-separated values
+- **json** --- outputs results as a JSON object containing an entries array and an array of tag 
 - **doing** --- output the Doing file format, good for archiving and splitting entries
 - **html** --- outputs a formatted HTML page with the results (customizable HAML and CSS templates)
 - **markdown** --- outputs some tasty GFM Markdown (customizable ERB template)
