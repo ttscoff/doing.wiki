@@ -13,12 +13,12 @@ export_templates:
 
 `doing show [filters] --output [format]`, where format is one of:
 
-- **csv** --- output the results of the command as well-formatted comma-separated values
-- **json** --- outputs results as a JSON object containing an entries array and an array of tag 
-- **doing** --- output the Doing file format, good for archiving and splitting entries
-- **html** --- outputs a formatted HTML page with the results (customizable HAML and CSS templates)
-- **markdown** --- outputs some tasty GFM Markdown (customizable ERB template)
-- **taskpaper** --- outputs a fully TaskPaper-friendly list of entries
+- **csv** -- output the results of the command as well-formatted comma-separated values
+- **json** -- outputs results as a JSON object containing an entries array and an array of tag times
+- **doing** -- output the Doing file format, good for archiving and splitting entries
+- **html** -- outputs a formatted HTML page with the results (customizable HAML and CSS templates)
+- **markdown** -- outputs some tasty GFM Markdown (customizable ERB template)
+- **taskpaper** -- outputs a fully TaskPaper-friendly list of entries
 
 Because the formats are plugin-based, you may or may not have the same list available. You can list all installed plugins with `doing plugins`. Any command that supports `--output` will also show you all export plugins available when you run `doing help COMMAND`.
 
