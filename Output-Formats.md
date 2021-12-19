@@ -21,7 +21,6 @@ export_templates:
 | html      | outputs a formatted HTML page with the results (customizable HAML and CSS templates) |
 | markdown  | outputs some tasty GFM Markdown (customizable ERB template)                          |
 | taskpaper | outputs a fully TaskPaper-friendly list of entries                                   |
-[standard formats]
 
 Because the formats are plugin-based, you may or may not have the same list available. You can list all installed plugins with `doing plugins`. Any command that supports `--output` will also show you all export plugins available when you run `doing help COMMAND`.
 
@@ -34,4 +33,3 @@ Because the formats are plugin-based, you may or may not have the same list avai
 | dayone         | output the entries to a single Day One journal entry, including tags. Mac-only, requires that Day One be installed |
 | dayone-days    | output the entries collected by day, with an entry for each day on the day                                         |
 | dayone-entries | output each Doing entry as a new Day One Journal entry based on start time                                         |
-[experimental ]
