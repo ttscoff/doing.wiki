@@ -13,19 +13,25 @@ export_templates:
 
 `doing show [filters] --output [format]`, where format is one of:
 
-- **csv** -- output the results of the command as well-formatted comma-separated values
-- **json** -- outputs results as a JSON object containing an entries array and an array of tag times
-- **doing** -- output the Doing file format, good for archiving and splitting entries
-- **html** -- outputs a formatted HTML page with the results (customizable HAML and CSS templates)
-- **markdown** -- outputs some tasty GFM Markdown (customizable ERB template)
-- **taskpaper** -- outputs a fully TaskPaper-friendly list of entries
+|   format  |                                     description                                      |
+|-----------|--------------------------------------------------------------------------------------|
+| csv       | output the results of the command as well-formatted comma-separated values           |
+| json      | outputs results as a JSON object with entries and tag times                          |
+| doing     | output the Doing file format, good for archiving and splitting entries               |
+| html      | outputs a formatted HTML page with the results (customizable HAML and CSS templates) |
+| markdown  | outputs some tasty GFM Markdown (customizable ERB template)                          |
+| taskpaper | outputs a fully TaskPaper-friendly list of entries                                   |
+[standard formats]
 
 Because the formats are plugin-based, you may or may not have the same list available. You can list all installed plugins with `doing plugins`. Any command that supports `--output` will also show you all export plugins available when you run `doing help COMMAND`.
 
 **Experimental formats:**
 
-- **timeline** --- Outputs a Viz timeline of the command's results. Hit and miss, open to improvements.
-- **wiki** --- Outputs a tag-based wiki of entries
-- **dayone** --- output the entries to a single Day One journal entry, including tags. Mac-only, requires that Day One be installed
-- **dayone-days** --- output the entries collected by day, with an entry for each day on the day
-- **dayone-entries** --- output each Doing entry as a new Day One Journal entry based on start time
+|     format     |                                                    description                                                     |
+|----------------|--------------------------------------------------------------------------------------------------------------------|
+| timeline       | Outputs a Viz timeline of the command's results. Hit and miss, open to improvements.                               |
+| wiki           | Outputs a tag-based wiki of entries                                                                                |
+| dayone         | output the entries to a single Day One journal entry, including tags. Mac-only, requires that Day One be installed |
+| dayone-days    | output the entries collected by day, with an entry for each day on the day                                         |
+| dayone-entries | output each Doing entry as a new Day One Journal entry based on start time                                         |
+[experimental ]
