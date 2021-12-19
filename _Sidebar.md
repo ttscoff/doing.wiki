@@ -15,6 +15,7 @@ Documentation:
 	- [[Annotating]]
 	- [[Tagging]]
 	- [[Displaying Entries]]
+	- [[Output Formats]]
 	- [[Archiving and Maintenance]]
 	- [[Batch Editing]]
 	- [[Importing]]

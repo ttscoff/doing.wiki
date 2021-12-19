@@ -23,7 +23,7 @@ Now you can run `doing import --type timing -s SECTION PATH`, where SECTION is t
     # Import to default section (Currently) and prefix entries with '[Imported]'
     doing import --type timing --prefix="[Imported]" "~/Desktop/All Activities.json"
 
-## Calendar
+## Calendar.app
 
 ... <!--TODO-->
 

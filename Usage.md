@@ -17,9 +17,10 @@ Use `doing help` to get a full list of available commands, and use `doing help C
 
 There are a lot of commands, so they're broken up here into groups.
 
-- [Adding Entries](Adding-Entries)
-- [Modifying Entries](Modifying-Entries)
+- [[Adding Entries]]
+- [[Modifying Entries]]
 - [[Annotating]]
-- [Displaying Entries](Displaying-Entries)
-- [Archiving and Maintenance](Archiving-and-Maintenance)
+- [[Displaying Entries]]
+- [[Output Formats]]
+- [[Archiving and Maintenance]]
 - [[Importing]]
