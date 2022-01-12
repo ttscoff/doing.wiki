@@ -21,7 +21,7 @@ wiki:            00:00:25
 writing:         00:01:13
 ```
 
-I use [local config files](Configuration#per-folder-configuration) to automatically tag projects and activities based on what directory I'm running Doing from, so this gives me a pretty good idea where I've been.
+I use [local config files](Configuration#per-folder-configuration) to automatically tag projects and activities based on what directory I'm running Doing from, so this gives me a pretty good idea where I've been. You can easily create a local config with a `default_tags` key by running `doing tag_dir TAG`, which will create/update a `.doingrc` in the current directory with your TAG arguments as an array.
 
 ## Modifying the Start Date of an Entry
 

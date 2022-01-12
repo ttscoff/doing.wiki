@@ -7,7 +7,9 @@ Default tags are tags that are applied to every entry. You probably don't want t
 
 And anything I enter while in the directory gets tagged with _@marked_ and _@coding_.
 
-A whitelist is a list of words that should be converted directly into _@tags_. If my whitelist contains "design" and I type `doing now working on site design`, that's automatically converted to "working on site @design."
+> You can easily add default tags to the current directory by running `doing tag_dir TAG`. This will offer to create a `.doingrc` file at your current location, and all entries created within that directory (or subdirectories) will be tagged with the tag(s) you specify. Multiple arguments allowed, and the value will always overwrite the current setting. Use `doing tag_dir -r` to clear the default tags.
+
+A whitelist is a list of words that should be converted directly into _@tags_. If my whitelist contains "design" and I type `doing now working on site design`, that's automatically converted to "working on site @design." The array of trigger words for each white list tag can include `?` and `*` wildcards.
 
 Synonyms allow you to define keywords that will trigger their parent tag. If I have a tag called _@design_, I can add "typography" as a synonym. Then entering `doing now working on site typography` will become "working on site typography @design."
 
@@ -19,8 +21,8 @@ White lists and synonyms are defined like this:
         - typography
         - layout
         brainstorming
-        - thinking
-        - idea
+        - think*
+        - idea*
       whitelist:
       - brainstorming
       - coding
@@ -37,7 +39,7 @@ You can include a `transform` section in the autotag config which contains pairs
       transform:
       - "(\\w+)-\\d+:$1"
 
-_(note that backslashes need to be doubled, and the entire expression should be surrounded in double quotes.)_
+_Note that backslashes need to be doubled, and the entire expression should be surrounded in double quotes. If your pattern needs to include a `:`, then use `::` to split the pattern and replacement, e.g. `tag1:(d.*?)::tag1 tag1-$1`_
 
 This creates a search pattern looking for a string of word characters followed by a hyphen and one or more digits, e.g. `@projecttag-12`. Do not include the @ symbol in the pattern. The replacement (`$1`) indicates that the first matched group (in parenthesis) should be used to generate the new tag, resulting in `@projecttag` being added to the entry. 
 

@@ -1,5 +1,7 @@
 Many commands accept `--tag` and `--search` filters for tracking down entries in your doing file history or filtering which entries are shown.
 
+Commands accepting tag/search filters: autotag, reset, note, select, cancel, finish, again, tags, tag, mark, show, last, view, archive, rotate, import.
+
 ## Tag Filtering
 
 The `--tag` filter accepts two formats. First, it can take one or more tags separated by commas, e.g. `--tag doing,coding`. This will search for any entries tagged @doing OR @coding. To only show entries that have _both_ tags, add `--bool AND` to the command.

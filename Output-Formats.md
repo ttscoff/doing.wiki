@@ -1,6 +1,6 @@
 By default Doing outputs its data to the terminal, using whatever templates you've set up in your [[Configuration]]. But the template rendering is only one of the ways to work with the data you collect using Doing.
 
-Doing has a plugin architecture that can be extended if needed, but it comes with an array of options. All of the following can be used with any command that accepts the `--output` flag (`show`, `view`, `search`, `select`, etc.).
+Doing has a plugin architecture that can be extended if needed, but it comes with an array of options. All of the following can be used with any command that accepts the `--output` flag: select, show, grep, today, on, since, yesterday, and view.
 
 Some of the plugins use templates. If you want to customize a template, Doing can output it to the terminal for your use. Just run `doing template --list` to see all available templates, and then run `doing template [TYPE]` to output any template, redirecting it to save it to a file (e.g. `doing template css > ~/.config/doing/templates/mycustom.css`). Once you've customized a template, you just need to add a path to it in the plugins' configuration:
 
@@ -31,5 +31,5 @@ Because the formats are plugin-based, you may or may not have the same list avai
 | timeline       | Outputs a Viz timeline of the command's results. Hit and miss, open to improvements.                               |
 | wiki           | Outputs a tag-based wiki of entries                                                                                |
 | dayone         | output the entries to a single Day One journal entry, including tags. Mac-only, requires that Day One be installed |
-| dayone-days    | output the entries collected by day, with an entry for each day on the day                                         |
+| dayone-days    | output the entries collected by day, with an entry for each day on the day. See [[Exporting to Day One.md]]                                         |
 | dayone-entries | output each Doing entry as a new Day One Journal entry based on start time                                         |

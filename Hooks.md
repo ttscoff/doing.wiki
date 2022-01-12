@@ -62,6 +62,34 @@ Doing::Hooks.register :post_read do |wwid|
 end
 ```
 
+## :pre_entry_add
+
+Called before every item is added, and receives the WWID object and the new entry, which can be modified before it's added.
+
+```ruby
+Doing::Hooks.register :post_entry_add do |wwid, entry|
+  if entry.tags?('hooked')
+    entry.tag('addhook')
+  end
+end
+```
+
+## :post_entry_added
+
+Called after adding a new entry, receives the WWID object and a copy of the added entry.
+
+## :post_entry_updated
+
+Called after an existing entry is modified, receives the WWID object and the modified entry (which can be modified)
+
+## :post_entry_removed
+
+Called after removing an entry, receives the WWID object and a copy of the removed entry
+
+## :pre_export
+
+Called before any output operation, receives the WWID object, the output format, and the array of entries (which can be modified, but modifications will only affect the output, not the doing file content)
+
 ## :pre_write
 
 The pre_write hook receives the WWID object and the filename that is going to be written. Modifications made to the WWID.content object at this point will be written out to `filename`.
@@ -84,7 +112,9 @@ end
 
 ## :post_write
 
-The post_write hook receives the filename that was saved to.
+The post_write hook receives the filename that was saved to. 
+
+If you want to see what changed, you can use `WWID.new.get_diff(filename)`. Note that this does a line-by-line diff between the current Doing file and the most recent backup, so it can be slow and will introduce a couple of seconds wait after any command that updates the doing file. `:get_diff` returns an Items object (which is an array of Items, each with date, title, note, and section, plus its own ).
 
 ```ruby
 Doing::Hooks.register :post_write do |filename|
