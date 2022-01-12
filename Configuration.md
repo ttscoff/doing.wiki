@@ -43,7 +43,7 @@ templates:
 autotag:
   whitelist:
   - coding
- - design
+  - design
   synonyms:
     brainstorming:
     - thinking
