@@ -42,9 +42,5 @@ When **adding tags** with `doing tag`, you can include `--value VAL` to specify 
 
 ### Querying Tag Values
 
-You can use tag values when displaying entries by including the `--val QUERY` flag. The QUERY consists of a tag name, a comparator, and a value. For example, to find all entries with a @done date in the last two weeks, you could use `doing show --val "done < 2 weeks ago"`. Multiple `--val` flags can be used in a single command. By default these are combined and all value queries must succeed for an entry to be shown. You can change this using `--bool OR` to match on any of the queries, or `--bool NOT` to skip matching queries. In most cases you can also use `--not` to invert the results.
-
-For numeric/date comparisons, you can use `<` (less than), `>` (greater than), `>=` (greater than or equal), `<=` (less than or equal), or `==` (equal). For date comparisons, natural language is processed, so you can use `done < fri at 5pm` and it will find all entries with a done date before Friday at 5pm. Numeric comparisons allow decimals, and percent symbols are ignored. `progress < 50%` would still match `@progress(45)`.
-
-For string comparisons, you can use `==` (full string match), `^=` (starts with), `$=` (ends with), and `*=` (partial match). All string comparisons are case insensitive, and you can use wildcards (? and *) in the value (e.g. `--val "project == proj*"`). You can also use basic regular expression syntax (but not ? or *, as those are reserved for wildcards), so if you wanted to match @atag(value1) and @atag(value3), you could use `atag == value[13]`.
+See [[Tag And Search Filtering]]
 

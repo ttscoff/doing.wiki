@@ -3,6 +3,12 @@ Hooks allow you to register commands and script to run when doing performs certa
 - [`post_config`](#post_config) -- Runs after the main configuration is read, before any local `.doingrc` configurations
 - [`post_local_config`](#post_config) -- Runs after local configurations are read and merged into the configuration object
 - [`post_read`](#post_read) -- Runs after the contents of the doing file are parsed
+- [`pre_entry_add`](#pre_entry_add) -- Runs when an entry is prepared but before it's added
+- [`post_entry_added`](#post_entry_added) -- Runs after an entry has been added to the index, allows modification
+- [`post_entry_updated`](#post_entry_updated) -- Runs when an existing entry is modified
+- [`post_entry_removed`](#post_entry_removed) -- Runs after an entry has been deleted
+- [`pre_export`](#pre_export) -- Runs when an export is ready but before output, allows modification
+- [`pre_write`](#pre_write) -- Runs prior to writing the index to a file, allows modification
 - [`post_write`](#post_write) -- Runs after the contents of the doing file are changed. Does not run unless a modification is made
 
 To register a hook, simply place a Ruby file in your plugins folder. This folder is located at `~/.config/doing/plugins` by default, but you can specify another location in your config using the `plugin_path` key.

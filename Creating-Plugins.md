@@ -300,7 +300,7 @@ def self.import(wwid, path, options: {})
 end
 ```
 
-The `--no_overlap` flag can be honored by using the WWID.dedup method once an array of new items is created. The dedup method will remove items from the array that overlap existing entries (start time between an existing entry's start and end ) in the doing file. If no_overlap is false, only items with exact duplicate times will be skipped.
+The `--no_overlap` flag can be honored by using the WWID.dedup method once an array of new items is created. The dedup method will remove items from the array that overlap existing entries (start time between an existing entry's start and end time) in the doing file. If no_overlap is false, only items with exact duplicate times will be skipped.
 
 ```ruby
 new_items = wwid.dedup(new_items, no_overlap: options[:no_overlap])
