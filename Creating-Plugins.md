@@ -10,7 +10,7 @@ If your plugin has external templates or other dependencies, create a subdirecto
 
 Import and export plugins are similar, but have different required methods. Following is a breakdown of an export plugin. You can also view the [full source code for the example plugin](https://github.com/ttscoff/doing/blob/master/lib/examples/plugins/say_export.rb).
 
-> For a more detailed plugin example complete with templates, take a look at the [`wiki_export` plugin in the plugin examples directory](https://github.com/ttscoff/doing/tree/master/lib/examples/plugins).
+> For a more detailed export plugin example complete with templates, take a look at the [`wiki_export` plugin in the plugin examples directory](https://github.com/ttscoff/doing/tree/master/lib/examples/plugins).
 
 Include some meta at the top of the plugin. It's optional, but helpful.
 
@@ -300,7 +300,7 @@ def self.import(wwid, path, options: {})
 end
 ```
 
-The `--no_overlap` flag can be honored by using the WWID.dedup method once an array of new items is created.
+The `--no_overlap` flag can be honored by using the WWID.dedup method once an array of new items is created. The dedup method will remove items from the array that overlap existing entries (start time between an existing entry's start and end ) in the doing file. If no_overlap is false, only items with exact duplicate times will be skipped.
 
 ```ruby
 new_items = wwid.dedup(new_items, no_overlap: options[:no_overlap])
