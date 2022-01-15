@@ -250,7 +250,7 @@ end
 
 For a list of public methods available on the WWID object and other utilities, check the [API docs](https://ttscoff.github.io/doing/doc/Doing/WWID.html).
 
-### Register the plugin with Doing
+## Register the plugin with Doing
 
 Now you're ready to register the plugin.
 
@@ -273,7 +273,81 @@ To see all registered plugins, run `doing plugins`.
 
 If properly registered, you should see your plugin listed in the output of `doing help show` under the `--output` flag description or, if it's an import plugin, with `doing help import` under the `--type` flag description.
 
+### Import Plugin Options
+
+Import plugins receive optional date range and search filters which must be implemented on a per-plugin basis. If your plugin generates a new Item object, you can use the built-in search method and the Item's date object for comparisons. The search query is found in options[:search] (nil if not provided), and the date range (via the `--from` flag) is in options[:date_filter], which is a 2-element array with start and end Dates. The options hash also include the values of `--not` and `--case`. In the import method:
+
+```ruby
+def self.import(wwid, path, options: {})
+	# ...items.each
+		# code to generate new item, probably in a loop
+		new_item = Item.new(start_time, title, section)
+		new_item.note.add(entry['notes']) if entry.key?('notes')
+		
+		is_match = true
+		
+		if options[:search]
+		  is_match = new_item.search(options[:search], case_type: options[:case], negate: options[:not])
+		end
+		
+		if is_match && options[:date_filter]
+		  is_match = start_time > options[:date_filter][0] && start_time < options[:date_filter][1]
+		  is_match = options[:not] ? !is_match : is_match
+		end
+		
+		new_items.push(new_item) if is_match
+	# end
+end
+```
+
+The `--no_overlap` flag can be honored by using the WWID.dedup method once an array of new items is created.
+
+```ruby
+new_items = wwid.dedup(new_items, no_overlap: options[:no_overlap])
+```
+
+Import plugins also receive the `--autotag` flag, which should be handled by calling WWID.autotag if the option is set:
+
+```ruby
+title = wwid.autotag(title) if options[:autotag]
+```
+
+The `--tag` option defines a tag that should be added to all imported entries, and the `--prefix` flag indicates a string that should be prefixed to imported entries. These need to be handled by your plugin:
+
+```ruby
+add_tags = options[:tag] ? options[:tag].split(/[ ,]+/).map { |t| t.sub(/^@?/, '') } : []
+prefix = options[:prefix] || '[Timing.app]'
+tags = [] # this array may already be populated
+tags.concat(add_tags)
+title = "#{prefix} " # Append the title after this
+tags.each do |tag|
+  if title =~ /\b#{tag}\b/i
+    title.sub!(/\b#{tag}\b/i, "@#{tag}")
+  else
+    title += " @#{tag}"
+  end
+end
+```
+
 ### Debugging
 
 To enable verbose output and traces for debugging, run `GLI_DEBUG=true doing show -o NAME`.
 
+```ruby
+# Register the plugin with doing.
+# Doing::Plugins.register 'NAME', TYPE, Class
+#
+# Name should be lowercase, no spaces
+#
+# TYPE is :import or :export
+#
+# Class is the plugin class (e.g. Doing::SayExport), or
+# self if called within the class
+Doing::Plugins.register 'say', :export, SayExport
+```
+
+Place the plugin in the plugins directory (defined in ~/.doingrc under 'plugin_path', default `~/.config/doing/plugins`). Now you can test it. If it's an export plugin, you should be able to use the name/trigger you registerd as an argument to `doing show -o NAME`.
+
+To see all registered plugins, run `doing plugins`.
+
+If properly registered, you should see your plugin listed in the output of `doing help show` under the `--output` flag description or, if it's an import plugin, with `doing help import` under the `--type` flag description.

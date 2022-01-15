@@ -38,7 +38,7 @@ Most commands accept a `--tag` flag. For example, if you wanted to repeat an ent
 
 Tags can have values appended in parenthesis. The @done tag is an example of this, where `@done(2022-01-15 12:00)` has a date value. A value can be any text or number. For example, you can track progress on something using `@progress(50)` or `@completed(25%)`, or define a scope using `@context(Work)` or `@context(Personal)`.
 
-When **adding tags** with `doing tag`, you can include `--value VAL` to specify a value for the new tag, e.g. `doing tag context --value Personal` would add `@context(Personal)` to the last entry. When including tags in the entry title, just add the parenthesis and the value inline.
+When **adding tags** with `doing tag`, you can include `--value VAL` to specify a value for the new tag, e.g. `doing tag context --value Personal` would add `@context(Personal)` to the last entry. When including tags in the entry title, just add the parenthesis and the value inline. If more than one tag is passed as an argument, the value will be applied to all of them, so this is best used with a single tag. If the tag already exists, its value will be updated.
 
 ### Querying Tag Values
 
