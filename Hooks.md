@@ -58,9 +58,9 @@ end
 
 ## :post_read
 
-The post_read hook receives the current Doing::WWID object. This includes the @content object. `wwid.content` contains string keys for each section (named for the section title), and the values include an `:items` key with an array of all of the items in that section. Each item has values for date(Date), title(String), section(String), and note(Note < Array).
+The post_read hook receives the current Doing::WWID object. This includes the @content object. `wwid.content` acts like an Array of items. Each item has values for date(Date), title(String), section(String), and note(Note < Array). Additionally, there's a `wwid.content.sections` attribute containing an array of section titles.
 
-The items found in wwid.content have a variety of methods for testing whether they match search strings or tag filters, as well as for adding tags and modifying them. Modifications made to items by your hook will be passed on and saved when the file writes out at the end of a command. Not all commands write to disk, though; commands like `show` and `view` never save changes.
+The items found in wwid.content have a variety of methods for testing whether they match search strings or tag filters (see the [`#tags?`](https://ttscoff.github.io/doing/doc/Doing/Item.html#tags%3F-instance_method) and [`#search`](https://ttscoff.github.io/doing/doc/Doing/Item.html#search-instance_method) methods), as well as for adding tags and modifying them. Modifications made to items by your hook will be passed on and saved when the file writes out at the end of a command. Not all commands write to disk, though; commands like `show` and `view` never save changes.
 
 ```ruby
 Doing::Hooks.register :post_read do |wwid|
@@ -80,13 +80,42 @@ Doing::Hooks.register :post_entry_add do |wwid, entry|
 end
 ```
 
+Or make entry of a note optional when adding new items without one:
+
+```ruby
+Hooks.register :pre_entry_add do |wwid, entry|
+  if entry.note.empty?
+    res = Doing::Prompt.yn('Want to add a note?', default_response: false)
+    if res
+      note = Doing::Prompt.enter_text('Enter note')
+      entry.note.add(note) unless note.empty?
+    end
+  end
+end
+```
+
 ## :post_entry_added
 
 Called after adding a new entry, receives the WWID object and a copy of the added entry.
 
+```ruby
+Hooks.register :post_entry_added do |wwid, entry|
+  # Do something with the new entry, such as setting an environment variable 
+  # that you can use in your prompt. Changes to the entry variable will not be 
+  # saved.
+end
+```
+
 ## :post_entry_updated
 
 Called after an existing entry is modified, receives the WWID object and the modified entry (which can be modified)
+
+```ruby
+Hooks.register :post_entry_updated do |wwid, entry|
+  # entry (Item) can be modified and changes will be saved
+end
+```
+
 
 ## :post_entry_removed
 
@@ -98,7 +127,7 @@ Called before any output operation, receives the WWID object, the output format,
 
 ## :pre_write
 
-The pre_write hook receives the WWID object and the filename that is going to be written. Modifications made to the WWID.content object at this point will be written out to `filename`.
+The pre_write hook receives the WWID object and the filename that is going to be written. Modifications made to the WWID.content object at this point will be written out to `filename` (and thus permanently saved).
 
 ```ruby
 Doing::Hooks.register :pre_write do |wwid, filename|

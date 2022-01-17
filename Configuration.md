@@ -84,6 +84,8 @@ Any part of the configuration can be copied into these local files and modified.
 
 To see a list of `.doingrc` files detected in the current directory tree, run `doing config list`. Files will be listed in order of precedence; values defined in a file override any matching keys in files below it.
 
+To generate a local `.doingrc` file for the current directory, you can use `doing config set [key] [value]`. A menu will be shown allowing you to select from all configuration files, or to generate a new file for the current directory. As a convenience, you can use `doing tag_dir [tag...]`, which will create a local config containing the `default_tags` key for quickly adding [[time tracking]] to a project folder.
+
 ## Getting and setting individual values
 
 You can use `doing config get` to quickly see the value of a setting. Run without arguments, it will output the entire configuration (merged with any local `.doingrc` files found). To get the value for a specific key, provide a dot-separated key path. E.g. to get the wrap_width setting of your default template, run `doing config get templates.default.wrap_width`. Keys are fuzzy matched, so that can be shortened to `doing config get templ.def.wrap` or similar. You can change the output format using `--output TYPE`, where TYPE is yaml, json, or raw.

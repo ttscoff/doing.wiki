@@ -6,7 +6,7 @@ For example, tag a an entry with @coding and @project1 by running `doing now @co
 
     doing tag -c 3 client cancelled
 
-... will mark the last three entries as _@client @cancelled_. Add `-r` as a switch to remove the listed tags instead. Use `--search` to add tags based on search results, and you can do interactive batch tagging using `doing select`.
+... will mark the last three entries as _@client @cancelled_. Add `-r/--remove` as a switch to remove the listed tags instead. Use `--search` to add tags based on search results, and you can do interactive batch tagging using `doing select`. If you want to include a value (e.g. `@tag(value)`), use the `-v/--value` flag, e.g. `doing tag progress -v 50`.
 
 You can also have tags added automatically based on keywords. See [[Autotagging]].
 
@@ -39,6 +39,8 @@ Most commands accept a `--tag` flag. For example, if you wanted to repeat an ent
 Tags can have values appended in parenthesis. The @done tag is an example of this, where `@done(2022-01-15 12:00)` has a date value. A value can be any text or number. For example, you can track progress on something using `@progress(50)` or `@completed(25%)`, or define a scope using `@context(Work)` or `@context(Personal)`.
 
 When **adding tags** with `doing tag`, you can include `--value VAL` to specify a value for the new tag, e.g. `doing tag context --value Personal` would add `@context(Personal)` to the last entry. When including tags in the entry title, just add the parenthesis and the value inline. If more than one tag is passed as an argument, the value will be applied to all of them, so this is best used with a single tag. If the tag already exists, its value will be updated.
+
+When adding tags interactively using `doing select` -> `add tag`, you can include a value in the tag when requested, e.g. `progress(50)`. Spaces are allowed in tag values.
 
 ### Querying Tag Values
 

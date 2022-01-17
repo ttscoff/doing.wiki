@@ -21,7 +21,7 @@ wiki:            00:00:25
 writing:         00:01:13
 ```
 
-I use [local config files](Configuration#per-folder-configuration) to automatically tag projects and activities based on what directory I'm running Doing from, so this gives me a pretty good idea where I've been. You can easily create a local config with a `default_tags` key by running `doing tag_dir TAG`, which will create/update a `.doingrc` in the current directory with your TAG arguments as an array.
+I use [local config files](Configuration#per-folder-configuration) to automatically tag projects and activities based on what directory I'm running Doing from, so this gives me a pretty good idea where I've been. You can easily create a local config with a `default_tags` key by running `doing tag_dir TAG`, which will create/update a `.doingrc` in the current directory with your TAG arguments as an array. You can easily generate a local configuration file with a `default_tags` key using `doing tag_dir [tag...]`.
 
 ## Modifying the Start Date of an Entry
 
@@ -42,6 +42,12 @@ doing last --tag working,project1 --bool AND --editor
 Edit multiple entries using `doing select --editor`. All start times for the selected entries can be modified.
 
 Note: when modifying dates in an editor, you can also use natural language in @done tags, e.g. `@done(yesterday 3pm)` The content of the tag will be parsed and updated when the entry is saved. To configure doing to expand dates in other tags, add an array of tag names/patterns to the `date_tags` key in your [[Configuration]].
+
+## End Dates
+
+When you finish an entry with `doing done` or `doing finish`, the current time is applied to the @done tag. This can be adjusted using flags like `--took` (specify a duration from start date) and `--at` (specify a day/time). After the fact you can open an entry in your editor (e.g. `doing last -e`) and update the @done tag value manually. Remember that you can use natural language (e.g. `@done(mon 3pm)`) and it will be converted to a timestamp when you save.
+
+When using `doing finish` or `doing done`, if the total elapsed time that would be recorded is greater than 5 hours, you will be presented with a confirmation request (unless you're not running in a TTY). If you answer No to the confirmation, you can enter a duration manually (natural language) to override the @done value that will be added. You can adjust the maximum time that triggers the dialog in your config under `interaction.confirm_longer_than`.
 
 ## Skipping time tracking for an entry
 
