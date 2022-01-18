@@ -733,6 +733,9 @@ allowing `doing last` to target historical entries.
 `-e|--editor`
 : Edit entry with vim
 
+`-h|--[no-]hilite`
+: Highlight search matches in output. Only affects command line output
+
 `--not`
 : Show items that *don't* match search string or tag filter
 
@@ -1361,6 +1364,9 @@ The argument can be a section name, @tag(s) or both. "pick" or "choose" as an ar
 `--[no-]duration`
 : Show elapsed time on entries without @done tag
 
+`-h|--[no-]hilite`
+: Highlight search matches in output. Only affects command line output
+
 `-i|--interactive`
 : Select from a menu of matching entries to perform additional operations
 
@@ -1759,6 +1765,9 @@ Command line options override view configuration.
 
 `--[no-]duration`
 : Show elapsed time on entries without @done tag
+
+`-h|--[no-]hilite`
+: Highlight search matches in output. Only affects command line output
 
 `-i|--interactive`
 : Select from a menu of matching entries to perform additional operations

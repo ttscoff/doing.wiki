@@ -1,5 +1,3 @@
-v2.1.17
-
 ## Global Options
 
 - `--config_file arg` -- Use a specific configuration file. Deprecated, set $DOING_CONFIG instead (default: `~/.config/doing/config.yml`)
@@ -539,6 +537,8 @@ allowing `doing last` to target historical entries.
 
 - `-e|--editor` -- Edit entry with vim
 
+- `-h|--[no-]hilite` -- Highlight search matches in output. Only affects command line output
+
 - `--not` -- Show items that *don't* match search string or tag filter
 
 - `-x|--exact` -- Force exact search string matching (case sensitive)
@@ -1005,6 +1005,8 @@ and "2d" would be interpreted as "two days ago."
 
 - `--[no-]duration` -- Show elapsed time on entries without @done tag
 
+- `-h|--[no-]hilite` -- Highlight search matches in output. Only affects command line output
+
 - `-i|--interactive` -- Select from a menu of matching entries to perform additional operations
 
 - `-m|--menu` -- Select section or tag to display from a menu
@@ -1272,6 +1274,8 @@ Command line options override view configuration.
 - `--[no-]color` -- Include colors in output
 
 - `--[no-]duration` -- Show elapsed time on entries without @done tag
+
+- `-h|--[no-]hilite` -- Highlight search matches in output. Only affects command line output
 
 - `-i|--interactive` -- Select from a menu of matching entries to perform additional operations
 
