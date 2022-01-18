@@ -22,6 +22,8 @@ Each tag used gets an elapsed time (the time between the entry creation and the 
 
 ![Tag Totals](assets/tagtotals.jpg)
 
+See [[Time Tracking]] for more details.
+
 ## Filtering
 
 The `show` command can display entries containing specific tags just by prefixing an argument with `@`. `doing show @work` will show all entries tagged @work. You can have multiple tag arguments and combine them with booleans (and, or, not). For example, to show all entries tagged both @personal and @writing:

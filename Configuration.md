@@ -72,7 +72,7 @@ From time to time a new configuration option is added to Doing, either by a plug
 
 Any options found in a `.doingrc` anywhere in the hierarchy between your current folder and your home folder will be appended to the base configuration, overriding or extending existing options. This allows you to put a `.doingrc` file into the base of a project and add specific configurations (such as default tags) when working in that project on the command line. These can be cascaded, with the closest `.doingrc` to your current directory taking precedence.
 
-> Configurations are deep merged, but arrays are not concatenated. If a configuration value is an array, the new array will overwrite the old array entirely. For example, if you have autotag whitelist tags defined in your base config, and then a local config defines a new array of whitelisted words, the array in your default config will be ignored and only the local whitelist will be used.
+> Configurations are deep merged, and arrays are concatenated. If a configuration value is an array, the new array will be appended to the old array. For example, if you have autotag whitelist tags defined in your base config, and then a local config defines a new array of whitelisted words, the lists will be combined.
 
 Possible uses:
 

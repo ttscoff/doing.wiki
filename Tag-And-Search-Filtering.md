@@ -37,9 +37,14 @@ search:
 
 If search.matching is "pattern" (default) the `--search` flag also accepts a tokenized string similar to the PATTERN mode of tag filtering. A plain string with no tokens will be treated as an OR combination, entries matching any of the words in the search will match. Adding `+/-` symbols allows you to refine the search, and you can surround phrases in double quotes to require consecutive words to match. Quoted phrases can optionally have a `+` or `-` prefix. For example, `--search 'testing +"wildcard tag" +@doing'`. 
 
+When using the `doing search` command with PATTERN matching, you may want to use a negative match as the first argument, which will cause errors as it will be interpreted as a flag. To avoid this, use `--` in the command to end option processing and treat everything after it as arguments:
+
+	doing search --from 'saturday to sunday' -i -- -@freetime
+
 Alternatively, you can force exact string matching by starting your search with a single quote, e.g. `--search "'exact string to match"`. Case sensitivity is "smart" by default, meaning if your search string is all lowercase, then the matching will be case insensitive. If your search contains any uppercase letters, search will become case sensitive. With most commands you can force case sensitivity with `--case c` for case sensitive, or `--case i` for case insensitive.
 
 You can also search with regular expressions by surrounding your search with slashes, e.g. `--search "/regul[ ra]+exp(?=ression)/"`. No flags allowed outside of the slashes; you can control case sensitivity with the `--case` flag.
+
 
 ## Wildcard Matching
 
