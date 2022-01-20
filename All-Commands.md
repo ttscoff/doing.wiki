@@ -50,6 +50,8 @@ This command is designed to allow multiple time intervals to be created for an e
 
 **Options:**
 
+- `-b|--back|--started DATE_STRING` -- Backdate start date by interval or set to time [4pm\|20m\|2h\|"yesterday noon"] (default: `None`)
+
 - `--bool BOOLEAN` -- Boolean used to combine multiple tags. Use PATTERN to parse + and - as booleans (default: `PATTERN`)
 
 - `--case TYPE` -- Case sensitivity for search string matching [(c)ase-sensitive, (i)gnore, (s)mart] (default: `smart`)
@@ -351,9 +353,9 @@ Marks the last X entries with a @done tag and current date. Does not alter alrea
 
 **Options:**
 
-- `--at DATE_STRING` -- Set finish date to specific date/time (natural langauge parsed, e.g. --at=1:30pm). If used, ignores --back. (default: `None`)
+- `--at|--finished DATE_STRING` -- Set finish date to specific date/time (natural langauge parsed, e.g. --at=1:30pm). If used, ignores --back. (default: `None`)
 
-- `-b|--back DATE_STRING` -- Backdate completed date to date string [4pm\|20m\|2h\|yesterday noon] (default: `None`)
+- `-b|--back|--started DATE_STRING` -- Backdate completed date to date string [4pm\|20m\|2h\|yesterday noon] (default: `None`)
 
 - `--bool BOOLEAN` -- Boolean (AND\|OR\|NOT) with which to combine multiple tag filters. Use PATTERN to parse + and - as booleans (default: `PATTERN`)
 
@@ -550,7 +552,7 @@ allowing `doing last` to target historical entries.
 
 **Options:**
 
-- `-b|--back DATE_STRING` -- Backdate start time to date string [4pm\|20m\|2h\|yesterday noon] (default: `None`)
+- `-b|--back|--started DATE_STRING` -- Backdate start time to date string [4pm\|20m\|2h\|yesterday noon] (default: `None`)
 
 - `-n|--note TEXT` -- Note (default: `None`)
 
@@ -614,7 +616,7 @@ itself to mark the entry as @done.
 
 **Options:**
 
-- `-b|--back DATE_STRING` -- Backdate start date for new entry to date string [4pm\|20m\|2h\|yesterday noon] (default: `None`)
+- `-b|--back|--started DATE_STRING` -- Backdate start date for new entry to date string [4pm\|20m\|2h\|yesterday noon] (default: `None`)
 
 - `-n|--note TEXT` -- Note (default: `None`)
 
@@ -1182,7 +1184,7 @@ List entries from the current day. Use --before, --after, and
 
 - `--before TIME_STRING` -- View entries before specified time (e.g. 8am, 12:30pm, 15:00) (default: `None`)
 
-- `--from DATE_OR_RANGE` -- Time range to show `doing today --from "12pm to 4pm"` (default: `None`)
+- `--from TIME_RANGE` -- Time range to show `doing today --from "12pm to 4pm"` (default: `None`)
 
 - `-o|--output FORMAT` -- Output to export format (csv\|dayone\|dayone-days\|dayone-entries\|doing\|html\|json\|markdown\|say\|taskpaper\|template\|timeline\|wiki) (default: `None`)
 

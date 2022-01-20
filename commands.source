@@ -21,7 +21,7 @@ command line tool allows you to add entries, annotate with tags and notes, and
 
 view your entries with myriad options, with a focus on a "natural" language syntax.
 
-v2.1.19
+v2.1.20
 
 ## Global Options
 
@@ -82,6 +82,10 @@ v2.1.19
 This command is designed to allow multiple time intervals to be created for an entry by duplicating it with a new start (and end, eventually) time
 
 ##### Options
+
+`-b|--back|--started DATE_STRING`
+: Backdate start date by interval or set to time [4pm\|20m\|2h\|"yesterday noon"]
+: *Default Value:* `None`
 
 `--bool BOOLEAN`
 : Boolean used to combine multiple tags. Use PATTERN to parse + and - as booleans
@@ -422,6 +426,7 @@ way to add entries in post and maintain accurate (albeit manual) time tracking.
         Overrides other date flags.
 
 : *Default Value:* `None`
+: *Must Match:* `(?i-mx:^\S+ +(?:to|through|thru|(?:un)?til|-+) ++\S+)`
 
 `-n|--note TEXT`
 : Include a note
@@ -461,11 +466,11 @@ Marks the last X entries with a @done tag and current date. Does not alter alrea
 
 ##### Options
 
-`--at DATE_STRING`
+`--at|--finished DATE_STRING`
 : Set finish date to specific date/time (natural langauge parsed, e.g. --at=1:30pm). If used, ignores --back.
 : *Default Value:* `None`
 
-`-b|--back DATE_STRING`
+`-b|--back|--started DATE_STRING`
 : Backdate completed date to date string [4pm\|20m\|2h\|yesterday noon]
 : *Default Value:* `None`
 
@@ -748,7 +753,7 @@ allowing `doing last` to target historical entries.
 
 ##### Options
 
-`-b|--back DATE_STRING`
+`-b|--back|--started DATE_STRING`
 : Backdate start time to date string [4pm\|20m\|2h\|yesterday noon]
 : *Default Value:* `None`
 
@@ -835,7 +840,7 @@ itself to mark the entry as @done.
 
 ##### Options
 
-`-b|--back DATE_STRING`
+`-b|--back|--started DATE_STRING`
 : Backdate start date for new entry to date string [4pm\|20m\|2h\|yesterday noon]
 : *Default Value:* `None`
 
@@ -1628,7 +1633,7 @@ List entries from the current day. Use --before, --after, and
 : View entries before specified time (e.g. 8am, 12:30pm, 15:00)
 : *Default Value:* `None`
 
-`--from DATE_OR_RANGE`
+`--from TIME_RANGE`
 : Time range to show `doing today --from "12pm to 4pm"`
 : *Default Value:* `None`
 
@@ -1859,6 +1864,7 @@ time spans within the day.
 `--from TIME_RANGE`
 : Time range to show, e.g. `doing yesterday --from "1am to 8am"`
 : *Default Value:* `None`
+: *Must Match:* `(?i-mx:^(?:\d{1,2}+(?::\d{1,2}+)?(?: *(?:am|pm))?|midnight|noon) +(?:to|through|thru|(?:un)?til|-+) +(?:\d{1,2}+(?::\d{1,2}+)?(?: *(?:am|pm))?|midnight|noon)$)`
 
 `-o|--output FORMAT`
 : Output to export format (csv\|dayone\|dayone-days\|dayone-entries\|doing\|html\|json\|markdown\|say\|taskpaper\|template\|timeline\|wiki)
