@@ -5,6 +5,7 @@ A basic configuration looks like this:
 ```yaml
 ---
 doing_file: /Users/username/Dropbox/doing.taskpaper
+doing_file_sort: desc
 current_section: Currently
 default_template: '%date: %title%note'
 default_date_format: '%Y-%m-%d %H:%M'
@@ -64,7 +65,7 @@ search:
   case: smart
 ```
 
-# Updating the config
+## Updating the config
 
 From time to time a new configuration option is added to Doing, either by a plugin, or just a new feature in development. To incorporate keys that have been added since your `.doingrc` was created, run `doing config update`. This will leave existing keys as is, but add any missing keys with their default values (or empty if the option has no default).
 
@@ -92,7 +93,9 @@ You can use `doing config get` to quickly see the value of a setting. Run withou
 
 You can also use `doing config set` to set a value. This will only work for existing keys in the configuration. If local configurations are detected, a menu will be presented asking which file to apply the setting to. This allows you to update config settings in just the current directory tree if desired. Provide a key path and a value. Use `--remove` to remove a key from the config file entirely. Any parent keys left empty by the removal will also be removed.
 
-## Doing file location
+## Common settings
+
+### Doing file location
 
 The one thing you'll probably want to adjust is the file that the notes are stored in. That's the `doing_file` key:
 
@@ -100,13 +103,15 @@ The one thing you'll probably want to adjust is the file that the notes are stor
 
 I keep mine in my nvUltra folder for quick access and syncing between machines. If desired, you can give it a `.taskpaper` extension to make it more recognizable to other applications.
 
-## "Current actions" section
+By default the entries in the Doing file are sorted descending by date, with the newest entries in each section at the top. If you'd prefer to have each section sorted oldest to newest, change `doing_file_sort` to "asc".
+
+### "Current actions" section
 
 You can rename the section that holds your current tasks. By default, this is `Currently`, but if you have some other bright idea, feel free:
 
     current_section: Currently
 
-## Default editors
+### Default editors
 
 Use the `editors` section to define what editor apps will be used for commands that require them. An editor can be a command line tool like `vim` or `subl`, or (on Mac) an application name like "VS Code" or "TaskPaper."
 
@@ -127,7 +132,7 @@ The only requirements for `default` and editors set in the environment are that 
 
 `config` defines a separate app in which to open the config file when running `doing config`.
 
-## HTML/Markdown Templates
+### HTML/Markdown Templates
 
 For commands that provide an HTML or Markdown output option, you can customize the templates used for markup and CSS. The HTML markup uses [HAML](http://haml.info/), and the styles are pure CSS. The Markdown template uses Ruby ERB templating. 
 
@@ -135,13 +140,13 @@ To see all available template types, run `doing template -l`. To export the defa
 
 Once you have a template file prepared, edit `.doingrc` and look for the `export_templates:` section. There are sub-values for each available template type. (Run `doing config update` if you're not seeing a template key you think you should.) Add the template paths to the appropriate keys. A tilde may be substituted for your home directory, e.g. `css: ~/styles/doing.css`.
 
-## Pagination
+### Pagination
 
 By default Doing will only page output if you use the `--pager` global option. You can turn on paging by default (whenever the output is longer than the terminal) with the configuration key:
 
     paginate: true
 
-## Natural Language Expansion in Tags
+### Natural Language Expansion in Tags
 
 By default Doing will parse natural language date strings it finds in certain tags, including @done and @completed. Entering `doing now a quick entry @done(3pm)` would expand the @done tag value to a Doing-compatible date string (3pm of the current day). You can apply this to your own custom tags if needed, just add the tags to match to the `date_tags` key:
 
@@ -151,7 +156,7 @@ Note that `'completed?'` is actually a pattern. All of the values will be read a
 
 Invalid date strings are ignored. If the value of a date_tag isn't parseable as a date string, its original content will be left in place.
 
-## Search Settings
+### Search Settings
 
 You can control the way searching is performed using the search settings. See [[Tag And Search Filtering]] for details.
 
@@ -160,9 +165,10 @@ search:
   matching: pattern # pattern, fuzzy, or exact
   distance: 3       # distance allowed between letters when fuzzy matching
   case: smart       # sensitive, ignore, or smart
+  highlight: true   # highlight search results in terminal output
 ```
 
-## Output Formatting
+### Output Formatting
 
 The key `timer_format` affects how tag totals are displayed when view commands are given the `--totals` option. The default is "text", which will display the tag name followed by DD:HH:MM formatted time. If you set it to "human", a nicer ascii display will be output with totals listed in "XXh XXm" format. Other formats include "markdown", "html", and "json", but these are primarily for use in other output formats.
 

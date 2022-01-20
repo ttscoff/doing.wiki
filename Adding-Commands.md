@@ -8,6 +8,8 @@ plugins:
 
 Doing uses [GLI](https://github.com/davetron5000/gli/wiki/Reference) to add subcommands. The WWID object is available in the global options, the first argument passed to a command block.
 
+You can find [some example commands](https://github.com/ttscoff/doing/tree/master/lib/examples/commands) in the Doing repo. These mostly show how to use existing commands and apply pre-determined flags and options to create more natural language commands (shortcuts, kind of).
+
 An example command:
 
 ```ruby
