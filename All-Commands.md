@@ -8,7 +8,7 @@
 
 - `--debug` -- Verbose output
 
-- `--[no-]default` -- Answer yes/no menus with default option
+- `--default` -- Answer yes/no menus with default option
 
 - `--help` -- Show this message
 
@@ -308,9 +308,9 @@ way to add entries in post and maintain accurate (albeit manual) time tracking.
 
 ## done/did
 
-> doing done ENTRY 
+> doing done [ENTRY] 
 >
-> doing did ENTRY 
+> doing did [ENTRY] 
 
 
 **Options:**
@@ -348,7 +348,7 @@ _Mark last X entries as @done_
 
 Marks the last X entries with a @done tag and current date. Does not alter already completed entries.
 
-> doing finish COUNT 
+> doing finish [COUNT] 
 
 
 **Options:**
@@ -611,7 +611,7 @@ itself to mark the entry as @done.
 
 ## meanwhile
 
-> doing meanwhile ENTRY 
+> doing meanwhile [ENTRY] 
 
 
 **Options:**
@@ -636,7 +636,7 @@ If -r is provided with no other arguments, the last note is removed. If new cont
 
  Use -e to load the last entry in a text editor where you can append a note.
 
-> doing note NOTE_TEXT 
+> doing note [NOTE_TEXT] 
 
 
 **Options:**
@@ -791,9 +791,9 @@ If no argument is provided, the start time will be reset to the current time.
 
 If a date string is provided as an argument, the start time will be set to the parsed result.
 
-> doing reset DATE_STRING 
+> doing reset [DATE_STRING] 
 >
-> doing begin DATE_STRING 
+> doing begin [DATE_STRING] 
 
 
 **Options:**
@@ -819,6 +819,8 @@ file. You'll still have access to all historical data, but it won't be slowing d
 > two hours ago" or "@progress < 50"). May be used multiple times, combined with --bool (default: `None`)
 
 - `-i|--interactive` -- Select from a menu of matching entries
+
+- `-n` -- Change start date but do not remove @done (shortcut for --no-resume)
 
 - `--not` -- Reset items that *don't* match search/tag filters
 
