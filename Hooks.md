@@ -13,7 +13,7 @@ Hooks allow you to register commands and script to run when doing performs certa
 
 To register a hook, simply place a Ruby file in your plugins folder. This folder is located at `~/.config/doing/plugins` by default, but you can specify another location in your config using the `plugin_path` key.
 
-The ruby file should contain a call to register the hook. Pass a block to perform when the associated event is triggered.
+The ruby file should contain a call to register the hook. Pass a block to perform when the associated event is triggered. A single file can contain as many hooks as you like.
 
 The register method takes an optional `priority:` argument containing an integer. If multiple hooks are registered, they will be executed in order of priority, lowest to highest.
 
@@ -29,6 +29,14 @@ The following runs a shell script called `after_doing.sh` whenever a change is m
 Doing::Hooks.register :post_write do |filename|
   res = `/bin/bash ~/scripts/after_doing.sh`.strip
   Doing.logger.debug('Hooks:', res)
+end
+```
+
+Events that receive that same block arguments can be combined as an array, e.g.:
+
+```ruby
+Doing::Hooks.register [:post_entry_updated, :post_entry_added] do |wwid, entry|
+  # Actions
 end
 ```
 

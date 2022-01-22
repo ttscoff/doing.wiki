@@ -168,7 +168,7 @@ Adds @done tag without datestamp so no elapsed time is recorded. Alias for `doin
 
 - `--val QUERY` -- Perform a tag value query ("@done _List recent changes in Doing_
 
-Display a formatted list of changes in recent versions, latest at the top
+Display a formatted list of changes in recent versions.   Without flags, displays only the most recent version.   Use --lookup or --all for history.
 
 > two hours ago" or "@progress < 50"). May be used multiple times, combined with --bool (default: `None`)
 
@@ -182,16 +182,26 @@ Display a formatted list of changes in recent versions, latest at the top
 
 - `-x|--exact` -- Force exact search string matching (case sensitive)
 
-## changelog/changes
+## changes/changelog
 
-> doing changelog 
->
 > doing changes 
+>
+> doing changelog 
 
+
+**Options:**
+
+- `-l|--lookup VERSION` -- Look up a specific version. Specify versions as "MAJ.MIN.PATCH", MIN  and PATCH are optional. Use _Select a section to display from a menu_
+
+> or < to see all changes since or prior  to a version.
+ (default: `None`)
+
+- `-s|--search arg` -- Show changelogs matching search terms (uses pattern-based searching).  Add slashes to search with regular expressions, e.g. `--search "/output.*flag/"`
+ (default: `None`)
+
+- `-a|--all` -- Display all versions
 
 ## choose
-
-_Select a section to display from a menu_
 
 > doing choose 
 
@@ -410,6 +420,8 @@ To search with regular expressions, single quote the string and surround with sl
 
 - `--case TYPE` -- Case sensitivity for search string matching [(c)ase-sensitive, (i)gnore, (s)mart] (default: `smart`)
 
+- `--config_template TEMPLATE_KEY` -- Output using a template from configuration (default: `default`)
+
 - `--from DATE_OR_RANGE` -- Date range to show, or a single day to filter date on.
 
       Date range argument should be quoted. Date specifications can be natural language.
@@ -426,6 +438,8 @@ To search with regular expressions, single quote the string and surround with sl
 - `-s|--section NAME` -- Section (default: `All`)
 
 - `--tag_sort KEY` -- Sort tags by (name\|time) (default: `name`)
+
+- `--template TEMPLATE_STRING` -- Override output format with a template string containing %placeholders (default: `None`)
 
 - `--val QUERY` -- Perform a tag value query ("@done _Shows a list of commands or help for one command_
 
@@ -523,11 +537,15 @@ allowing `doing last` to target historical entries.
 
 - `--case TYPE` -- Case sensitivity for search string matching [(c)ase-sensitive, (i)gnore, (s)mart] (default: `smart`)
 
+- `--config_template TEMPLATE_KEY` -- Output using a template from configuration (default: `last`)
+
 - `-s|--section NAME` -- Specify a section (default: `All`)
 
 - `--search QUERY` -- Search filter, surround with slashes for regex (/query/), start with single quote for exact match ("'query") (default: `None`)
 
 - `--tag TAG` -- Tag filter, combine multiple tags with a comma. Wildcards allowed (*, ?) (default: `None`)
+
+- `--template TEMPLATE_STRING` -- Override output format with a template string containing %placeholders (default: `None`)
 
 - `--val QUERY` -- Perform a tag value query ("@done _Add an item to the Later section_
 
@@ -711,11 +729,15 @@ it will create a range.
 
 **Options:**
 
+- `--config_template TEMPLATE_KEY` -- Output using a template from configuration (default: `default`)
+
 - `-o|--output FORMAT` -- Output to export format (csv\|dayone\|dayone-days\|dayone-entries\|doing\|html\|json\|markdown\|say\|taskpaper\|template\|timeline\|wiki) (default: `None`)
 
 - `-s|--section NAME` -- Section (default: `All`)
 
 - `--tag_sort KEY` -- Sort tags by (name\|time) (default: `name`)
+
+- `--template TEMPLATE_STRING` -- Override output format with a template string containing %placeholders (default: `None`)
 
 - `--[no-]duration` -- Show elapsed time on entries without @done tag
 
@@ -769,9 +791,13 @@ _List recent entries_
 
 **Options:**
 
+- `--config_template TEMPLATE_KEY` -- Output using a template from configuration (default: `recent`)
+
 - `-s|--section NAME` -- Section (default: `All`)
 
 - `--tag_sort KEY` -- Sort tags by (name\|time) (default: `name`)
+
+- `--template TEMPLATE_STRING` -- Override output format with a template string containing %placeholders (default: `None`)
 
 - `--[no-]duration` -- Show elapsed time on entries without @done tag
 
@@ -976,6 +1002,8 @@ The argument can be a section name, @tag(s) or both. "pick" or "choose" as an ar
 
 - `--case TYPE` -- Case sensitivity for search string matching [(c)ase-sensitive, (i)gnore, (s)mart] (default: `smart`)
 
+- `--config_template TEMPLATE_KEY` -- Output using a template from configuration (default: `default`)
+
 - `--from DATE_OR_RANGE` -- Date range to show, or a single day to filter date on.
 
       Date range argument should be quoted. Date specifications can be natural language.
@@ -998,6 +1026,8 @@ The argument can be a section name, @tag(s) or both. "pick" or "choose" as an ar
 - `--tag_order DIRECTION` -- Tag sort direction (asc\|desc) (default: `asc`)
 
 - `--tag_sort KEY` -- Sort tags by (name\|time) (default: `name`)
+
+- `--template TEMPLATE_STRING` -- Override output format with a template string containing %placeholders (default: `None`)
 
 - `--val QUERY` -- Perform a tag value query ("@done _List entries since a date_
 
@@ -1032,11 +1062,15 @@ and "2d" would be interpreted as "two days ago."
 
 **Options:**
 
+- `--config_template TEMPLATE_KEY` -- Output using a template from configuration (default: `default`)
+
 - `-o|--output FORMAT` -- Output to export format (csv\|dayone\|dayone-days\|dayone-entries\|doing\|html\|json\|markdown\|say\|taskpaper\|template\|timeline\|wiki) (default: `None`)
 
 - `-s|--section NAME` -- Section (default: `All`)
 
 - `--tag_sort KEY` -- Sort tags by (name\|time) (default: `name`)
+
+- `--template TEMPLATE_STRING` -- Override output format with a template string containing %placeholders (default: `None`)
 
 - `--[no-]duration` -- Show elapsed time on entries without @done tag
 
@@ -1112,7 +1146,7 @@ manually editing the .doingrc file.
 
 _List all tags in the current Doing file_
 
-> doing tags 
+> doing tags [MAX_COUNT] 
 
 
 **Options:**
@@ -1140,6 +1174,8 @@ Templates are printed to STDOUT for piping to a file. Save them and use them in 
 - `-c|--[no-]counts` -- Show count of occurrences
 
 - `-i|--interactive` -- Select items to scan from a menu of matching entries
+
+- `-l|--[no-]line` -- Output in a single line with @ symbols. Ignored if --counts is specified.
 
 - `--not` -- Get tags from items that *don't* match search/tag filters
 
@@ -1186,6 +1222,8 @@ List entries from the current day. Use --before, --after, and
 
 - `--before TIME_STRING` -- View entries before specified time (e.g. 8am, 12:30pm, 15:00) (default: `None`)
 
+- `--config_template TEMPLATE_KEY` -- Output using a template from configuration (default: `today`)
+
 - `--from TIME_RANGE` -- Time range to show `doing today --from "12pm to 4pm"` (default: `None`)
 
 - `-o|--output FORMAT` -- Output to export format (csv\|dayone\|dayone-days\|dayone-entries\|doing\|html\|json\|markdown\|say\|taskpaper\|template\|timeline\|wiki) (default: `None`)
@@ -1193,6 +1231,8 @@ List entries from the current day. Use --before, --after, and
 - `-s|--section NAME` -- Specify a section (default: `All`)
 
 - `--tag_sort KEY` -- Sort tags by (name\|time) (default: `name`)
+
+- `--template TEMPLATE_STRING` -- Override output format with a template string containing %placeholders (default: `None`)
 
 - `--[no-]duration` -- Show elapsed time on entries without @done tag
 
@@ -1349,6 +1389,8 @@ time spans within the day.
 
 - `--before TIME_STRING` -- View entries before specified time (e.g. 8am, 12:30pm, 15:00) (default: `None`)
 
+- `--config_template TEMPLATE_KEY` -- Output using a template from configuration (default: `today`)
+
 - `--from TIME_RANGE` -- Time range to show, e.g. `doing yesterday --from "1am to 8am"` (default: `None`)
 
 - `-o|--output FORMAT` -- Output to export format (csv\|dayone\|dayone-days\|dayone-entries\|doing\|html\|json\|markdown\|say\|taskpaper\|template\|timeline\|wiki) (default: `None`)
@@ -1358,6 +1400,8 @@ time spans within the day.
 - `--tag_order DIRECTION` -- Tag sort direction (asc\|desc) (default: `asc`)
 
 - `--tag_sort KEY` -- Sort tags by (name\|time) (default: `name`)
+
+- `--template TEMPLATE_STRING` -- Override output format with a template string containing %placeholders (default: `None`)
 
 - `--[no-]duration` -- Show elapsed time on entries without @done tag
 
