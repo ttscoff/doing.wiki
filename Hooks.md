@@ -32,11 +32,11 @@ Doing::Hooks.register :post_write do |filename|
 end
 ```
 
-Events that receive that same block arguments can be combined as an array, e.g.:
+Events that receive that same block arguments can be combined as array when registering. In a case like :post_entry_updated, which receives `wwid, entry, old_entry` and post_entry_added, which receives `wwid, entry`, you can include the extra block parameter and it will just be nil for the event that doesn't need it.
 
 ```ruby
-Doing::Hooks.register [:post_entry_updated, :post_entry_added] do |wwid, entry|
-  # Actions
+Doing::Hooks.register [:post_entry_updated, :post_entry_added] do |wwid, entry, old_entry|
+  # Actions, can test for old_entry.nil?
 end
 ```
 
@@ -116,10 +116,10 @@ end
 
 ## :post_entry_updated
 
-Called after an existing entry is modified, receives the WWID object and the modified entry (which can be modified)
+Called after an existing entry is modified, receives the WWID object, the updated entry (which can be modified), and a clone of the entry prior to the update
 
 ```ruby
-Hooks.register :post_entry_updated do |wwid, entry|
+Hooks.register :post_entry_updated do |wwid, entry, old_|
   # entry (Item) can be modified and changes will be saved
 end
 ```
