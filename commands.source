@@ -21,7 +21,7 @@ command line tool allows you to add entries, annotate with tags and notes, and
 
 view your entries with myriad options, with a focus on a "natural" language syntax.
 
-v2.1.25
+v2.1.26
 
 ## Global Options
 
@@ -313,13 +313,27 @@ Display a formatted list of changes in recent versions.
 `-a|--all`
 : Display all versions
 
-### choose {#choose}
-
-**Select a section to display from a menu**{:.description}
-
 ### colors {#colors}
 
 **List available color variables for configuration templates and views**{:.description}
+
+### commands {#commands}
+
+**Enable and disable Doing commands**{:.description}
+
+### Commands
+
+#### add (*or* enable)  COMMAND [COMMAND...]
+
+**Enable Doing commands**{:.description}
+
+Run without arguments to select commands from a list.
+
+#### remove (*or* disable)
+
+**Disable Doing commands**{:.description}
+
+> **Default Command:** [`add`](#add)
 
 ### completion {#completion}
 

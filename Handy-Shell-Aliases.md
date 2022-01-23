@@ -12,6 +12,9 @@ alias did="doing done"
 
 alias thinking="doing done --section Ideas --no-date @idea"
 # $ thinking It might be a good idea to add @sparkle to @project
+
+finish() { doing finish -u --search "$*" } # (or use --tag "$*")
+# $ finish last unfinished entry matching search
 ```
 
 You can also add aliases for Doing display commands for quick access to a preferred set of options.

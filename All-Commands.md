@@ -191,7 +191,7 @@ Display a formatted list of changes in recent versions.   Without flags, display
 
 **Options:**
 
-- `-l|--lookup VERSION` -- Look up a specific version. Specify versions as "MAJ.MIN.PATCH", MIN  and PATCH are optional. Use _Select a section to display from a menu_
+- `-l|--lookup VERSION` -- Look up a specific version. Specify versions as "MAJ.MIN.PATCH", MIN  and PATCH are optional. Use _List available color variables for configuration templates and views_
 
 > or < to see all changes since or prior  to a version.
  (default: `None`)
@@ -201,25 +201,42 @@ Display a formatted list of changes in recent versions.   Without flags, display
 
 - `-a|--all` -- Display all versions
 
-## choose
-
-> doing choose 
-
-
 ## colors
-
-_List available color variables for configuration templates and views_
 
 > doing colors 
 
 
-## completion
+## commands
+
+_Enable and disable Doing commands_
+
+> doing commands 
+
+
+## Commands
+
+_Enable Doing commands_
+
+Run without arguments to select commands from a list.
+
+> doing Commands 
+
+#### add/enable  COMMAND [COMMAND...]
+
+
+#### remove/disable
+
+_Disable Doing commands_
 
 _Generate shell completion scripts_
 
 Generates the necessary scripts to add command line completion to various shells, so typing 'doing' and hitting
 
 tab will offer completions of subcommands and their options.
+
+> **Default Command:** [`add`](#add)
+
+## completion
 
 > doing completion 
 
