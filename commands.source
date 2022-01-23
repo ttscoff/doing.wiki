@@ -21,7 +21,7 @@ command line tool allows you to add entries, annotate with tags and notes, and
 
 view your entries with myriad options, with a focus on a "natural" language syntax.
 
-v2.1.24
+v2.1.25
 
 ## Global Options
 
@@ -126,7 +126,7 @@ This command is designed to allow multiple time intervals to be created for an e
 : Prompt for note via multi-line input
 
 `-e|--editor`
-: Edit duplicated entry with vim before adding
+: Edit duplicated entry with /opt/homebrew/bin/vim before adding
 
 `-i|--interactive`
 : Select item to resume from a menu of matching entries
@@ -474,7 +474,7 @@ way to add entries in post and maintain accurate (albeit manual) time tracking.
 : Include date
 
 `-e|--editor`
-: Edit entry with vim (with no arguments, edits the last entry)
+: Edit entry with /opt/homebrew/bin/vim (with no arguments, edits the last entry)
 
 `-r|--remove`
 : Remove @done tag
@@ -626,7 +626,7 @@ To search with regular expressions, single quote the string and surround with sl
 : Show elapsed time on entries without @done tag
 
 `-e|--editor`
-: Edit matching entries with vim
+: Edit matching entries with /opt/homebrew/bin/vim
 
 `-h|--[no-]hilite`
 : Highlight search matches in output. Only affects command line output
@@ -776,7 +776,7 @@ allowing `doing last` to target historical entries.
 : Show elapsed time if entry is not tagged @done
 
 `-e|--editor`
-: Edit entry with vim
+: Edit entry with /opt/homebrew/bin/vim
 
 `-h|--[no-]hilite`
 : Highlight search matches in output. Only affects command line output
@@ -805,7 +805,7 @@ allowing `doing last` to target historical entries.
 : Prompt for note via multi-line input
 
 `-e|--editor`
-: Edit entry with vim
+: Edit entry with /opt/homebrew/bin/vim
 
 ### mark (*or* flag) {#mark}
 
@@ -899,7 +899,7 @@ itself to mark the entry as @done.
 : Prompt for note via multi-line input
 
 `-e|--editor`
-: Edit entry with vim
+: Edit entry with /opt/homebrew/bin/vim
 
 ### note  [NOTE_TEXT] {#note}
 
@@ -942,7 +942,7 @@ If -r is provided with no other arguments, the last note is removed. If new cont
 : Prompt for note via multi-line input
 
 `-e|--editor`
-: Edit entry with vim
+: Edit entry with /opt/homebrew/bin/vim
 
 `-i|--interactive`
 : Select item for new note from a menu of matching entries
@@ -966,12 +966,18 @@ A parenthetical at the end of the entry will be converted to a note.
 
 Run without arguments to create a new entry interactively.
 
-Run with --editor to create a new entry using vim.
+Run with --editor to create a new entry using /opt/homebrew/bin/vim.
 
 ##### Options
 
 `-b|--back|--started DATE_STRING`
 : Backdate start time [4pm\|20m\|2h\|"yesterday noon"]
+: *Default Value:* `None`
+
+`--from TIME_RANGE`
+: Set a start and optionally end time as a date range ("from 1pm to 2:30pm").
+        If an end time is provided, a dated @done tag will be added
+
 : *Default Value:* `None`
 
 `-n|--note TEXT`
@@ -986,7 +992,7 @@ Run with --editor to create a new entry using vim.
 : Prompt for note via multi-line input
 
 `-e|--editor`
-: Edit entry with vim
+: Edit entry with /opt/homebrew/bin/vim
 
 `-f|--finish_last`
 : Timed entry, marks last entry in section as @done
@@ -1038,7 +1044,7 @@ it will create a range.
 **Open the "doing" file in an editor**{:.description}
 
 `doing open` defaults to using the editors->doing_file setting
-in ~/.config/doing/config.yml (TaskPaper).
+in ~/.config/doing/config.yml (/opt/homebrew/bin/vim).
 
 ##### Options
 

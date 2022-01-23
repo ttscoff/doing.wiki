@@ -78,7 +78,7 @@ Default with no argument moves items from the "Currently" section to Archive.
 
 - `--ask` -- Prompt for note via multi-line input
 
-- `-e|--editor` -- Edit duplicated entry with vim before adding
+- `-e|--editor` -- Edit duplicated entry with /opt/homebrew/bin/vim before adding
 
 - `-i|--interactive` -- Select item to resume from a menu of matching entries
 
@@ -346,7 +346,7 @@ way to add entries in post and maintain accurate (albeit manual) time tracking.
 
 - `--[no-]date` -- Include date
 
-- `-e|--editor` -- Edit entry with vim (with no arguments, edits the last entry)
+- `-e|--editor` -- Edit entry with /opt/homebrew/bin/vim (with no arguments, edits the last entry)
 
 - `-r|--remove` -- Remove @done tag
 
@@ -451,7 +451,7 @@ Gets help for the application or its commands. Can also list the commands in a w
 
 - `--[no-]duration` -- Show elapsed time on entries without @done tag
 
-- `-e|--editor` -- Edit matching entries with vim
+- `-e|--editor` -- Edit matching entries with /opt/homebrew/bin/vim
 
 - `-h|--[no-]hilite` -- Highlight search matches in output. Only affects command line output
 
@@ -555,7 +555,7 @@ allowing `doing last` to target historical entries.
 
 - `--[no-]duration` -- Show elapsed time if entry is not tagged @done
 
-- `-e|--editor` -- Edit entry with vim
+- `-e|--editor` -- Edit entry with /opt/homebrew/bin/vim
 
 - `-h|--[no-]hilite` -- Highlight search matches in output. Only affects command line output
 
@@ -576,7 +576,7 @@ allowing `doing last` to target historical entries.
 
 - `--ask` -- Prompt for note via multi-line input
 
-- `-e|--editor` -- Edit entry with vim
+- `-e|--editor` -- Edit entry with /opt/homebrew/bin/vim
 
 ## mark/flag
 
@@ -644,7 +644,7 @@ itself to mark the entry as @done.
 
 - `--ask` -- Prompt for note via multi-line input
 
-- `-e|--editor` -- Edit entry with vim
+- `-e|--editor` -- Edit entry with /opt/homebrew/bin/vim
 
 ## note
 
@@ -677,13 +677,13 @@ A parenthetical at the end of the entry will be converted to a note.
 
 Run without arguments to create a new entry interactively.
 
-Run with --editor to create a new entry using vim.
+Run with --editor to create a new entry using /opt/homebrew/bin/vim.
 
 > two hours ago" or "@progress < 50"). May be used multiple times, combined with --bool (default: `None`)
 
 - `--ask` -- Prompt for note via multi-line input
 
-- `-e|--editor` -- Edit entry with vim
+- `-e|--editor` -- Edit entry with /opt/homebrew/bin/vim
 
 - `-i|--interactive` -- Select item for new note from a menu of matching entries
 
@@ -704,13 +704,18 @@ Run with --editor to create a new entry using vim.
 
 - `-b|--back|--started DATE_STRING` -- Backdate start time [4pm\|20m\|2h\|"yesterday noon"] (default: `None`)
 
+- `--from TIME_RANGE` -- Set a start and optionally end time as a date range ("from 1pm to 2:30pm").
+
+        If an end time is provided, a dated @done tag will be added
+ (default: `None`)
+
 - `-n|--note TEXT` -- Include a note (default: `None`)
 
 - `-s|--section NAME` -- Section (default: `None`)
 
 - `--ask` -- Prompt for note via multi-line input
 
-- `-e|--editor` -- Edit entry with vim
+- `-e|--editor` -- Edit entry with /opt/homebrew/bin/vim
 
 - `-f|--finish_last` -- Timed entry, marks last entry in section as @done
 
@@ -750,7 +755,7 @@ it will create a range.
 _Open the "doing" file in an editor_
 
 `doing open` defaults to using the editors->doing_file setting
-in ~/.config/doing/config.yml (TaskPaper).
+in ~/.config/doing/config.yml (/opt/homebrew/bin/vim).
 
 > doing open 
 
