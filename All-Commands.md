@@ -208,6 +208,8 @@ Display a formatted list of changes in recent versions.   Without flags, display
 - `-s|--search arg` -- Show changelogs matching search terms (uses pattern-based searching).  Add slashes to search with regular expressions, e.g. `--search "/output.*flag/"`
  (default: `None`)
 
+- `--sort ORDER` -- Sort order (asc/desc) (default: `desc`)
+
 - `-C|--changes` -- Only output changes, no version numbers, headers, or dates
 
 - `-a|--all` -- Display all versions
