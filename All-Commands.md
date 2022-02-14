@@ -214,7 +214,11 @@ Display a formatted list of changes in recent versions.   Without flags, display
 
 - `-a|--all` -- Display all versions
 
+- `-i|--interactive` -- Open changelog in interactive viewer
+
 - `-m|--md|--markdown` -- Output raw Markdown
+
+- `--render` -- Force rendered output
 
 ## colors
 
@@ -591,7 +595,7 @@ allowing `doing last` to target historical entries.
 
 - `--template TEMPLATE_STRING` -- Override output format with a template string containing %placeholders (default: `None`)
 
-- `--val QUERY` -- Perform a tag value query ("@done _Add an item to the Later section_
+- `--val QUERY` -- Perform a tag value query ("@done _Mark last entry as flagged_
 
 > two hours ago" or "@progress < 50").   May be used multiple times, combined with --bool
  (default: `None`)
@@ -608,24 +612,7 @@ allowing `doing last` to target historical entries.
 
 - `-x|--exact` -- Force exact search string matching (case sensitive)
 
-## later
-
-> doing later ENTRY 
-
-
-**Options:**
-
-- `-b|--back|--started DATE_STRING` -- Backdate start time to date string [4pm\|20m\|2h\|yesterday noon] (default: `None`)
-
-- `-n|--note TEXT` -- Note (default: `None`)
-
-- `--ask` -- Prompt for note via multi-line input
-
-- `-e|--editor` -- Edit entry with vim
-
 ## mark/flag
-
-_Mark last entry as flagged_
 
 > doing mark 
 >
