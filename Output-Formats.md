@@ -31,5 +31,5 @@ Because the formats are plugin-based, you may or may not have the same list avai
 | timeline       | Outputs a Viz timeline of the command's results. Hit and miss, open to improvements.                               |
 | wiki           | Outputs a tag-based wiki of entries                                                                                |
 | dayone         | output the entries to a single Day One journal entry, including tags. Mac-only, requires that Day One be installed |
-| dayone-days    | output the entries collected by day, with an entry for each day on the day. See [[Exporting to Day One.md]]                                         |
+| dayone-days    | output the entries collected by day, with an entry for each day on the day. See [[Exporting to Day One]]                                         |
 | dayone-entries | output each Doing entry as a new Day One Journal entry based on start time                                         |
