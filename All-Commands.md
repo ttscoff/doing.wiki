@@ -202,7 +202,7 @@ Display a formatted list of changes in recent versions.   Without flags, display
 
 - `-l|--lookup VERSION` -- Look up a specific version. Specify versions as "MAJ.MIN.PATCH", MIN  and PATCH are optional. Use _List available color variables for configuration templates and views_
 
-> or < to see all changes since or prior  to a version.
+> or < to see all changes since or prior  to a version. Wildcards (*?) accepted unless using < or >.
  (default: `None`)
 
 - `-s|--search arg` -- Show changelogs matching search terms (uses pattern-based searching).  Add slashes to search with regular expressions, e.g. `--search "/output.*flag/"`
@@ -794,7 +794,7 @@ it will create a range.
 
 _Open the "doing" file in an editor_
 
-`doing open` defaults to using the editors->doing_file setting
+`doing open` defaults to using the editors.doing_file setting
 in ~/.config/doing/config.yml (TaskPaper).
 
 > doing open 
