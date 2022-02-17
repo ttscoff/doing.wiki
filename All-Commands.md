@@ -247,7 +247,7 @@ Run without arguments to select commands from a list.
 
 _Disable Doing commands_
 
-_Generate shell completion scripts_
+_Generate shell completion scripts for doing_
 
 Generates the necessary scripts to add command line completion to various shells,
 
@@ -262,11 +262,31 @@ so typing 'doing' and hitting tab will offer completions of subcommands and thei
 
 **Options:**
 
-- `-f|--file PATH` -- File to write output to (default: `STDOUT`)
+- `-t|--type arg` -- Deprecated, specify shell as argument to subcommand (default: `None`)
 
-- `-t|--type SHELL` -- Shell to generate for (bash, zsh, fish) (default: `zsh`)
+## Commands
 
-## config
+_Generate completion scripts, including custom plugins and command options_
+
+Argument specifies which shell to install for: zsh, bash, fish, all
+
+> doing Commands 
+
+#### generate  [zsh|bash|fish|all]
+
+
+#**Options:**
+
+- `-f|--file PATH` -- Alternative file to write output to (default: `None`)
+Argument specifies which shell to install for: zsh, bash, fish, all
+
+- `--stdout` -- Output result to STDOUT only
+
+#### install  [zsh|bash|fish]
+
+_Install default completion scripts_
+
+Argument specifies which shell to install for: zsh, bash, fish, or all
 
 _Edit the configuration file or output a value from it_
 
@@ -283,6 +303,10 @@ Use `doing config get` to output the configuration to the terminal, and
 provide a dot-separated key path to get a specific value. Shows the current value
 
 including keys/overrides set by local configs.
+
+> **Default Command:** [`generate`](#generate)
+
+## config
 
 > doing config 
 

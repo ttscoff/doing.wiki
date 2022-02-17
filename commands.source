@@ -21,7 +21,7 @@ command line tool allows you to add entries, annotate with tags and notes, and
 
 view your entries with myriad options, with a focus on a "natural" language syntax.
 
-v2.1.30
+v2.1.31pre
 
 ## Global Options
 
@@ -379,7 +379,7 @@ Run without arguments to select commands from a list.
 
 ### completion {#completion}
 
-**Generate shell completion scripts**{:.description}
+**Generate shell completion scripts for doing**{:.description}
 
 Generates the necessary scripts to add command line completion to various shells,
 
@@ -387,14 +387,36 @@ so typing 'doing' and hitting tab will offer completions of subcommands and thei
 
 ##### Options
 
-`-f|--file PATH`
-: File to write output to
-: *Default Value:* `STDOUT`
-
-`-t|--type SHELL`
-: Shell to generate for (bash, zsh, fish)
-: *Default Value:* `zsh`
+`-t|--type arg`
+: Deprecated, specify shell as argument to subcommand
+: *Default Value:* `None`
 : *Must Match:* `(?i-mx:^(?:[bzf](?:[ai]?sh)?|all)$)`
+
+### Commands
+
+#### generate  [zsh|bash|fish|all]
+
+**Generate completion scripts, including custom plugins and command options**{:.description}
+
+Argument specifies which shell to install for: zsh, bash, fish, all
+
+###### Options
+
+`-f|--file PATH`
+: Alternative file to write output to
+: *Default Value:* `None`
+Argument specifies which shell to install for: zsh, bash, fish, all
+
+`--stdout`
+: Output result to STDOUT only
+
+#### install  [zsh|bash|fish]
+
+**Install default completion scripts**{:.description}
+
+Argument specifies which shell to install for: zsh, bash, fish, or all
+
+> **Default Command:** [`generate`](#generate)
 
 ### config {#config}
 

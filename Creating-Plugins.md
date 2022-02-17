@@ -12,6 +12,8 @@ Import and export plugins are similar, but have different required methods. Foll
 
 > For a more detailed export plugin example complete with templates, take a look at the [`wiki_export` plugin in the plugin examples directory](https://github.com/ttscoff/doing/tree/master/lib/examples/plugins).
 
+**Accessing Config Settings:** Each plugin receives a WWID object which has a @config attribute that contains a Hash of all current configuration options (after reading user config and any local (per-directory) configurations). This can be accessed as a hash, e.g. `wwid.config['search']['case']`. There's a shortcut method available that takes a dot-separated key path, though, which is a nice convenience. Use `Doing.setting('search.case')`. This method also accepts an array, which is an alternative if you want to use a variable in the key path, e.g. `Doing.setting(['template', options[:template]])`. You can also include a second argument which is the default value to return if the path provided returns nil (doesn't exist or isn't set).
+
 Include some meta at the top of the plugin. It's optional, but helpful.
 
 ```ruby
@@ -43,7 +45,9 @@ As well as any info a user would need to use/configure it
 # Use a different voice by adding a `say_voice` key to your
 # .doingrc. Use `say -v ?` to see available voices.
 #
-# say_voice: Zarvox
+# plugins:
+#   say:
+#     say_voice: Zarvox
 ```
 
 Use the example plugin as a skeleton to define required methods:
@@ -104,7 +108,7 @@ Once your plugin is installed, you can run `doing config update` to add any keys
 ##   automatically be added for the user to override
 ##   The config key will be available at:
 ##
-##       wwid.config['export_templates'][PLUGIN_NAME]
+##       Doing.settings['export_templates'][PLUGIN_NAME]
 ##
 ## config:    (optional) A Hash which will be
 ## added to the main configuration in the plugins section.
@@ -115,7 +119,7 @@ Once your plugin is installed, you can run `doing config update` to add any keys
 ##
 ##   The configuration keys will be available at:
 ##
-##      wwid.config['plugins'][PLUGIN_NAME][KEY]
+##      Doing.settings['plugins'][PLUGIN_NAME][KEY]
 ##
 ## @brief      Method to return plugin settings (required)
 ##
@@ -220,9 +224,9 @@ def self.render(wwid, items, variables: {})
   title = i.title.gsub(/@/, 'hashtag ')
   tpl = template('say')
  
-  if wwid.config['export_templates'].key?('say')
-    cfg_tpl = wwid.config.dig('export_templates', 'say')
-    tpl = cfg_tpl unless cfg_tpl.nil? || cfg_tpl.empty?
+  if Doing.setting('export_templates.say')
+    cfg_tpl = Doing.setting('export_templates.say')
+    tpl = cfg_tpl if cfg_tpl.good?
   end
 
   output = tpl.dup
@@ -241,7 +245,7 @@ def self.render(wwid, items, variables: {})
   Doing.logger.info('Say:', 'Spoke the last entry. Did you hear it?')
 
   # This export runs a command for fun, most plugins won't
-  `say -v #{wwid.config['say_voice']} "#{output}"`
+  `say -v #{Doing.setting('plugins.say.say_voice')} "#{output}"`
 
   # Return the result (don't output to terminal with puts or print)
   output

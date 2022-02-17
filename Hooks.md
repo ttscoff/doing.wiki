@@ -139,7 +139,7 @@ The pre_write hook receives the WWID object and the filename that is going to be
 
 ```ruby
 Doing::Hooks.register :pre_write do |wwid, filename|
-  return unless filename == wwid.config['doing_file']
+  return unless filename == Doing.setting('doing_file')
   
   wwid.content.each do |section, content|
     content[:items].each do |i|
