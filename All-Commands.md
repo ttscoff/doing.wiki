@@ -356,6 +356,8 @@ _Set a key's value in the config file_
 
 #**Options:**
 
+- `--local` -- Force update to .doingrc in the current directory
+
 - `-r|--remove` -- Delete specified key
 
 #### undo

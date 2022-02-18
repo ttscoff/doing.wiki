@@ -21,7 +21,7 @@ command line tool allows you to add entries, annotate with tags and notes, and
 
 view your entries with myriad options, with a focus on a "natural" language syntax.
 
-v2.1.31pre
+v2.1.32
 
 ## Global Options
 
@@ -489,6 +489,9 @@ Config files are listed in order of precedence (if there are multiple configs de
 **Set a key's value in the config file**{:.description}
 
 ###### Options
+
+`--local`
+: Force update to .doingrc in the current directory
 
 `-r|--remove`
 : Delete specified key
