@@ -21,7 +21,7 @@ command line tool allows you to add entries, annotate with tags and notes, and
 
 view your entries with myriad options, with a focus on a "natural" language syntax.
 
-v2.1.32
+v2.1.33
 
 ## Global Options
 
@@ -531,7 +531,7 @@ way to add entries in post and maintain accurate (albeit manual) time tracking.
         Overrides other date flags.
 
 : *Default Value:* `None`
-: *Must Match:* `(?i-mx:^\S+ +(?:to|through|thru|(?:un)?til|-+) ++\S+)`
+: *Must Match:* `(?i-mx:^\S+.*? +(?:to|through|thru|(?:un)?til|-+) +\S+.*?$)`
 
 `-n|--note TEXT`
 : Include a note
