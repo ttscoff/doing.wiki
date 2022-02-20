@@ -21,7 +21,7 @@ command line tool allows you to add entries, annotate with tags and notes, and
 
 view your entries with myriad options, with a focus on a "natural" language syntax.
 
-v2.1.33
+v2.1.34
 
 ## Global Options
 
@@ -70,10 +70,6 @@ v2.1.33
 : Answer all yes/no menus with yes
 
 ## Commands
-
-### add_section  SECTION_NAME {#add_section}
-
-**Add a new section to the "doing" file**{:.description}
 
 ### again (*or* resume) {#again}
 
@@ -464,8 +460,8 @@ including keys/overrides set by local configs.
 : Editor to use
 : *Default Value:* `None`
 
-`-x|--[no-]default`
-: Use the config_editor_app defined in ~/.config/doing/config.yml (config_editor_app not set)
+`-x|--default`
+: Use the config editor defined in ~/.config/doing/config.yml (Sublime Text)
 
 #### get (*or* dump)
 
@@ -667,7 +663,7 @@ To search with regular expressions, single quote the string and surround with sl
 : *Default Value:* `None`
 
 `--bool BOOLEAN`
-: Combine multiple tags or value queries using AND, OR, or NOT
+: Boolean used to combine multiple tags. Use PATTERN to parse + and - as booleans
 : *Default Value:* `pattern`
 : *Must Match:* `(?i-mx:^(?:and|all|any|or|not|none|p(?:at(?:tern)?)?)$)`
 
@@ -698,6 +694,15 @@ To search with regular expressions, single quote the string and surround with sl
 : Section
 : *Default Value:* `All`
 
+`--tag TAG`
+: Filter entries by tag. Combine multiple tags with a comma. Wildcards allowed (*, ?)
+: *Default Value:* `None`
+
+`--tag_order DIRECTION`
+: Tag sort direction (asc\|desc)
+: *Default Value:* `asc`
+: *Must Match:* `(?i-mx:^(?:a(?:sc)?|d(?:esc)?)$)`
+
 `--tag_sort KEY`
 : Sort tags by (name\|time)
 : *Default Value:* `name`
@@ -708,7 +713,9 @@ To search with regular expressions, single quote the string and surround with sl
 : *Default Value:* `None`
 
 `--val QUERY`
-: Perform a tag value query ("@done > two hours ago" or "@progress < 50"). May be used multiple times, combined with --bool
+: Perform a tag value query ("@done > two hours ago" or "@progress < 50").
+            May be used multiple times, combined with --bool
+
 : *Default Value:* `None`
 : *Must Match:* `(?-mix:^(?:!)?@?(?:\S+) +(?:!?[<>=][=*]?|[$*^]=) +(?:.*?)$)`
 
@@ -728,7 +735,7 @@ To search with regular expressions, single quote the string and surround with sl
 : Display an interactive menu of results to perform further operations
 
 `--not`
-: Show items that *don't* match search string
+: Search items that *don't* match search/tag filters
 
 `--only_timed`
 : Only show items with recorded time intervals
@@ -737,7 +744,7 @@ To search with regular expressions, single quote the string and surround with sl
 : Show time intervals on @done tasks
 
 `--totals`
-: Show intervals with totals at the end of output
+: Show time totals at the end of output
 
 `-x|--exact`
 : Force exact string matching (case sensitive)
@@ -1108,9 +1115,32 @@ it will create a range.
 
 ##### Options
 
+`--after TIME_STRING`
+: View entries after specified time (e.g. 8am, 12:30pm, 15:00)
+: *Default Value:* `None`
+
+`--before TIME_STRING`
+: View entries before specified time (e.g. 8am, 12:30pm, 15:00)
+: *Default Value:* `None`
+
+`--bool BOOLEAN`
+: Boolean used to combine multiple tags. Use PATTERN to parse + and - as booleans
+: *Default Value:* `pattern`
+: *Must Match:* `(?i-mx:^(?:and|all|any|or|not|none|p(?:at(?:tern)?)?)$)`
+
+`--case TYPE`
+: Case sensitivity for search string matching [(c)ase-sensitive, (i)gnore, (s)mart]
+: *Default Value:* `smart`
+: *Must Match:* `(?i-mx:^[cis].*?$)`
+
 `--config_template TEMPLATE_KEY`
 : Output using a template from configuration
 : *Default Value:* `default`
+
+`--from TIME_RANGE`
+: Time range to show `doing on --from "12pm to 4pm"`
+: *Default Value:* `None`
+: *Must Match:* `(?i-mx:^(?:\d{1,2}+(?::\d{1,2}+)?(?: *(?:am|pm))?|midnight|noon)(?: +(?:to|through|thru|(?:un)?til|-+) +(?:\d{1,2}+(?::\d{1,2}+)?(?: *(?:am|pm))?|midnight|noon))?$)`
 
 `-o|--output FORMAT`
 : Output to export format (csv\|dayone\|dayone-days\|dayone-entries\|doing\|html\|json\|markdown\|say\|taskpaper\|template\|timeline\|wiki)
@@ -1119,6 +1149,21 @@ it will create a range.
 `-s|--section NAME`
 : Section
 : *Default Value:* `All`
+
+`--search QUERY`
+: Filter entries using a search query, surround with slashes for regex (e.g. "/query.*/"),
+            start with single quote for exact match ("'query")
+
+: *Default Value:* `None`
+
+`--tag TAG`
+: Filter entries by tag. Combine multiple tags with a comma. Wildcards allowed (*, ?)
+: *Default Value:* `None`
+
+`--tag_order DIRECTION`
+: Tag sort direction (asc\|desc)
+: *Default Value:* `asc`
+: *Must Match:* `(?i-mx:^(?:a(?:sc)?|d(?:esc)?)$)`
 
 `--tag_sort KEY`
 : Sort tags by (name\|time)
@@ -1129,14 +1174,30 @@ it will create a range.
 : Override output format with a template string containing %placeholders
 : *Default Value:* `None`
 
+`--val QUERY`
+: Perform a tag value query ("@done > two hours ago" or "@progress < 50").
+            May be used multiple times, combined with --bool
+
+: *Default Value:* `None`
+: *Must Match:* `(?-mix:^(?:!)?@?(?:\S+) +(?:!?[<>=][=*]?|[$*^]=) +(?:.*?)$)`
+
 `--[no-]duration`
 : Show elapsed time on entries without @done tag
+
+`--not`
+: Show items that *don't* match search/tag filters
+
+`--only_timed`
+: Only show items with recorded time intervals
 
 `-t|--[no-]times`
 : Show time intervals on @done tasks
 
 `--totals`
 : Show time totals at the end of output
+
+`-x|--exact`
+: Force exact search string matching (case sensitive)
 
 ### open {#open}
 
@@ -1193,6 +1254,11 @@ Import plugins are available using `doing import --type PLUGIN`.
 : Section
 : *Default Value:* `All`
 
+`--tag_order DIRECTION`
+: Tag sort direction (asc\|desc)
+: *Default Value:* `asc`
+: *Must Match:* `(?i-mx:^(?:a(?:sc)?|d(?:esc)?)$)`
+
 `--tag_sort KEY`
 : Sort tags by (name\|time)
 : *Default Value:* `name`
@@ -1208,11 +1274,14 @@ Import plugins are available using `doing import --type PLUGIN`.
 `-i|--interactive`
 : Select from a menu of matching entries to perform additional operations
 
+`--only_timed`
+: Only show items with recorded time intervals
+
 `-t|--[no-]times`
 : Show time intervals on @done tasks
 
 `--totals`
-: Show intervals with totals at the end of output
+: Show time totals at the end of output
 
 ### redo  COUNT {#redo}
 
@@ -1349,12 +1418,33 @@ file. You'll still have access to all historical data, but it won't be slowing d
 
 ### sections {#sections}
 
+**List, add, or remove sections in the Doing file**{:.description}
+
+### Commands
+
+#### add  SECTION_NAME
+
+**Add a section**{:.description}
+
+#### list
+
 **List sections**{:.description}
 
-##### Options
+###### Options
 
 `-c|--column`
 : List in single column
+
+#### remove  SECTION_NAME
+
+**Remove a section**{:.description}
+
+###### Options
+
+`-a|--[no-]archive`
+: Archive entries in section before deleting. --no-archive permanently deletes section contents
+
+> **Default Command:** [`list`](#list)
 
 ### select {#select}
 
@@ -1599,7 +1689,7 @@ The argument can be a section name, @tag(s) or both. "pick" or "choose" as an ar
 : Show time intervals on @done tasks
 
 `--totals`
-: Show intervals with totals at the end of output
+: Show time totals at the end of output
 
 `-x|--exact`
 : Force exact search string matching (case sensitive)
@@ -1614,6 +1704,16 @@ and "2d" would be interpreted as "two days ago."
 
 ##### Options
 
+`--bool BOOLEAN`
+: Boolean used to combine multiple tags. Use PATTERN to parse + and - as booleans
+: *Default Value:* `pattern`
+: *Must Match:* `(?i-mx:^(?:and|all|any|or|not|none|p(?:at(?:tern)?)?)$)`
+
+`--case TYPE`
+: Case sensitivity for search string matching [(c)ase-sensitive, (i)gnore, (s)mart]
+: *Default Value:* `smart`
+: *Must Match:* `(?i-mx:^[cis].*?$)`
+
 `--config_template TEMPLATE_KEY`
 : Output using a template from configuration
 : *Default Value:* `default`
@@ -1626,6 +1726,21 @@ and "2d" would be interpreted as "two days ago."
 : Section
 : *Default Value:* `All`
 
+`--search QUERY`
+: Filter entries using a search query, surround with slashes for regex (e.g. "/query.*/"),
+            start with single quote for exact match ("'query")
+
+: *Default Value:* `None`
+
+`--tag TAG`
+: Filter entries by tag. Combine multiple tags with a comma. Wildcards allowed (*, ?)
+: *Default Value:* `None`
+
+`--tag_order DIRECTION`
+: Tag sort direction (asc\|desc)
+: *Default Value:* `asc`
+: *Must Match:* `(?i-mx:^(?:a(?:sc)?|d(?:esc)?)$)`
+
 `--tag_sort KEY`
 : Sort tags by (name\|time)
 : *Default Value:* `name`
@@ -1635,14 +1750,30 @@ and "2d" would be interpreted as "two days ago."
 : Override output format with a template string containing %placeholders
 : *Default Value:* `None`
 
+`--val QUERY`
+: Perform a tag value query ("@done > two hours ago" or "@progress < 50").
+            May be used multiple times, combined with --bool
+
+: *Default Value:* `None`
+: *Must Match:* `(?-mix:^(?:!)?@?(?:\S+) +(?:!?[<>=][=*]?|[$*^]=) +(?:.*?)$)`
+
 `--[no-]duration`
 : Show elapsed time on entries without @done tag
+
+`--not`
+: Since items that *don't* match search/tag filters
+
+`--only_timed`
+: Only show items with recorded time intervals
 
 `-t|--[no-]times`
 : Show time intervals on @done tasks
 
 `--totals`
 : Show time totals at the end of output
+
+`-x|--exact`
+: Force exact search string matching (case sensitive)
 
 ### tag  TAG... {#tag}
 
@@ -1870,6 +2001,7 @@ List entries from the current day. Use --before, --after, and
 `--from TIME_RANGE`
 : Time range to show `doing today --from "12pm to 4pm"`
 : *Default Value:* `None`
+: *Must Match:* `(?i-mx:^(?:\d{1,2}+(?::\d{1,2}+)?(?: *(?:am|pm))?|midnight|noon)(?: +(?:to|through|thru|(?:un)?til|-+) +(?:\d{1,2}+(?::\d{1,2}+)?(?: *(?:am|pm))?|midnight|noon))?$)`
 
 `-o|--output FORMAT`
 : Output to export format (csv\|dayone\|dayone-days\|dayone-entries\|doing\|html\|json\|markdown\|say\|taskpaper\|template\|timeline\|wiki)
@@ -1878,6 +2010,11 @@ List entries from the current day. Use --before, --after, and
 `-s|--section NAME`
 : Specify a section
 : *Default Value:* `All`
+
+`--tag_order DIRECTION`
+: Tag sort direction (asc\|desc)
+: *Default Value:* `asc`
+: *Must Match:* `(?i-mx:^(?:a(?:sc)?|d(?:esc)?)$)`
 
 `--tag_sort KEY`
 : Sort tags by (name\|time)
@@ -1890,6 +2027,9 @@ List entries from the current day. Use --before, --after, and
 
 `--[no-]duration`
 : Show elapsed time on entries without @done tag
+
+`--only_timed`
+: Only show items with recorded time intervals
 
 `-t|--[no-]times`
 : Show time intervals on @done tasks
@@ -2110,9 +2250,9 @@ time spans within the day.
 : *Default Value:* `today`
 
 `--from TIME_RANGE`
-: Time range to show, e.g. `doing yesterday --from "1am to 8am"`
+: Time range to show `doing yesterday --from "12pm to 4pm"`
 : *Default Value:* `None`
-: *Must Match:* `(?i-mx:^(?:\d{1,2}+(?::\d{1,2}+)?(?: *(?:am|pm))?|midnight|noon) +(?:to|through|thru|(?:un)?til|-+) +(?:\d{1,2}+(?::\d{1,2}+)?(?: *(?:am|pm))?|midnight|noon)$)`
+: *Must Match:* `(?i-mx:^(?:\d{1,2}+(?::\d{1,2}+)?(?: *(?:am|pm))?|midnight|noon)(?: +(?:to|through|thru|(?:un)?til|-+) +(?:\d{1,2}+(?::\d{1,2}+)?(?: *(?:am|pm))?|midnight|noon))?$)`
 
 `-o|--output FORMAT`
 : Output to export format (csv\|dayone\|dayone-days\|dayone-entries\|doing\|html\|json\|markdown\|say\|taskpaper\|template\|timeline\|wiki)
@@ -2138,6 +2278,9 @@ time spans within the day.
 
 `--[no-]duration`
 : Show elapsed time on entries without @done tag
+
+`--only_timed`
+: Only show items with recorded time intervals
 
 `-t|--[no-]times`
 : Show time intervals on @done tasks
