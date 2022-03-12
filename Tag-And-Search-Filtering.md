@@ -14,6 +14,8 @@ When working with the `doing show` command --- which allows you to specify tags 
 
 See the section about wildcards below for fuzzy matching options.
 
+Note that when searching for the @done tag, entries matching never_finish filters will be treated as if they have a @done tag.
+
 ### Filter by Tag Values
 
 Tags can have values in parenthesis after the tag. For example, the value of the @done tag is a date, i.e. `@done(2021-01-15 12:00)`.
@@ -23,6 +25,10 @@ You can use tag values when displaying entries by including the `--val QUERY` fl
 For numeric/date comparisons, you can use `<` (less than), `>` (greater than), `>=` (greater than or equal), `<=` (less than or equal), or `==` (equal). For date comparisons, natural language is processed, so you can use `done < fri at 5pm` and it will find all entries with a done date before Friday at 5pm. Numeric comparisons allow decimals, and percent symbols are ignored. `progress < 50%` would still match `@progress(45)`.
 
 For string comparisons, you can use `==` (full string match), `^=` (starts with), `$=` (ends with), and `*=` (partial match). All string comparisons are case insensitive, and you can use wildcards (? and *) in the value (e.g. `--val "project == proj*"`). You can also use basic regular expression syntax (but not ? or *, as those are reserved for wildcards), so if you wanted to match @atag(value1) and @atag(value3), you could use `atag == value[13]`.
+
+#### Filtering by Elapsed Time
+
+The `--val` filter can also query the duration of an entry, either it's interval (time between start and @done dates) or its duration (for unfinished entries). Use `--val 'interval > 2h'`, where `2h` is any increment of time specified in XdXhXm format, e.g. `2h30m`. Comparison can be any mathematical operator.
 
 ## Search Filtering
 
