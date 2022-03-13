@@ -24,11 +24,17 @@ You can use tag values when displaying entries by including the `--val QUERY` fl
 
 For numeric/date comparisons, you can use `<` (less than), `>` (greater than), `>=` (greater than or equal), `<=` (less than or equal), or `==` (equal). For date comparisons, natural language is processed, so you can use `done < fri at 5pm` and it will find all entries with a done date before Friday at 5pm. Numeric comparisons allow decimals, and percent symbols are ignored. `progress < 50%` would still match `@progress(45)`.
 
-For string comparisons, you can use `==` (full string match), `^=` (starts with), `$=` (ends with), and `*=` (partial match). All string comparisons are case insensitive, and you can use wildcards (? and *) in the value (e.g. `--val "project == proj*"`). You can also use basic regular expression syntax (but not ? or *, as those are reserved for wildcards), so if you wanted to match @atag(value1) and @atag(value3), you could use `atag == value[13]`.
+For string comparisons, you can use `==` (full string match), `^=` (starts with), `$=` (ends with), and `*=` (partial match). All string comparisons are case insensitive, and you can use wildcards (? and *) in the value (e.g. `--val "project == proj*"`). You can also use basic regular expression syntax (but not ? or *, as those are reserved for wildcards), so if you wanted to match @atag(value1) and @atag(value3), you could use `atag == value[13]`. Prefix with `!` to negate match.
 
-#### Filtering by Elapsed Time
+#### Filtering by Properties
 
-The `--val` filter can also query the duration of an entry, either it's interval (time between start and @done dates) or its duration (for unfinished entries). Use `--val 'interval > 2h'`, where `2h` is any increment of time specified in XdXhXm format, e.g. `2h30m`. Comparison can be any mathematical operator.
+The `--val` filter can also be used against properties of the entries, including:
+
+- date, time: Compare against the start date of the entry. If the comparison value is just a time, then the entries will be filtered by time ignoring date
+- elapsed, duration: either its interval (time between start and @done dates) or its duration (for unfinished entries). Use `--val 'interval > 2h'`, where `2h` is any increment of time specified in XdXhXm format, e.g. `2h30m`. Comparison can be any mathematical operator.
+- title, note, text: Use string comparisons against the title, the note, or text (combined title and note). Accepts `*=` (contains), `^=` (begins with), `$=` (ends with), or `==` (exact match). Comparisons are case insensitive. Wildcards allowed, prefix with `!` to negate match.
+
+Multiple property comparisons can be combined. To see all matching entries between 10am and 2pm across all dates, you would use `doing show --val 'time >= 10am' --val 'time <= 2pm'`.
 
 ## Search Filtering
 

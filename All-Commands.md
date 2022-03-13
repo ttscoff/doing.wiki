@@ -1185,6 +1185,8 @@ and "2d" would be interpreted as "two days ago."
 
 - `--[no-]duration` -- Show elapsed time on entries without @done tag
 
+- `-e|--editor` -- Edit matching entries with vim
+
 - `-h|--[no-]hilite` -- Highlight search matches in output. Only affects command line output
 
 - `-i|--interactive` -- Select from a menu of matching entries to perform additional operations
