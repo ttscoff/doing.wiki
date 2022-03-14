@@ -21,16 +21,22 @@ The register method takes an optional `priority:` argument containing an integer
 Doing::Hooks.register :post_read, priority: 20 do { |wwid| ... }
 ```
 
-The following runs a shell script called `after_doing.sh` whenever a change is made to the doing file (`post_write` event):
+The following runs a shell script called `after_doing.sh` whenever a change is made to the doing file (`:post_write` event):
 
 ```ruby
 # frozen_string_literal: true
 
 Doing::Hooks.register :post_write do |filename|
-  res = `/bin/bash ~/scripts/after_doing.sh`.strip
+  job1 = fork do
+    exec "/bin/bash /Users/ttscoff/scripts/after_doing.sh &> /dev/null"
+  end
+
+  Process.detach(job1)
   Doing.logger.debug('Hooks:', res)
 end
 ```
+
+> Note that when running external scripts from hooks, you should not do so using a method that will end the current process (such as `exec`). The preferred method of executign external scripts is to use `fork` and `Process.detach` as shown in the [`:post_write`](#post_write) hook. This will execute the script in the background and immediately return control back to Doing (and thus free up your command line even if the external script is long-running).
 
 Events that receive that same block arguments can be combined as array when registering. In a case like :post_entry_updated, which receives `wwid, entry, old_entry` and post_entry_added, which receives `wwid, entry`, you can include the extra block parameter and it will just be nil for the event that doesn't need it.
 
@@ -40,7 +46,7 @@ Doing::Hooks.register [:post_entry_updated, :post_entry_added] do |wwid, entry, 
 end
 ```
 
-That's all there is to it. As an example, I use the above shell script to update my iTerm status bar and my Touch Bar (BetterTouchTool widget) with my current task whenever the file changes. Any time I add or complete an entry, my status bars update.
+That's all there is to it. As an example, I use the `:post_write` hook to execute a shell script which updates my iTerm status bar and my Touch Bar (BetterTouchTool widget) with my current task whenever the file changes. Any time I add or complete an entry, my status bars update.
 
 ## :post_config
 
@@ -119,7 +125,7 @@ end
 Called after an existing entry is modified, receives the WWID object, the updated entry (which can be modified), and a clone of the entry prior to the update
 
 ```ruby
-Hooks.register :post_entry_updated do |wwid, entry, old_|
+Hooks.register :post_entry_updated do |wwid, entry, old_entry|
   # entry (Item) can be modified and changes will be saved
 end
 ```
@@ -129,13 +135,23 @@ end
 
 Called after removing an entry, receives the WWID object and a copy of the removed entry
 
+```ruby
+Doing::Hooks.register :post_entry_removed { |wwid, removed| ... }
+```
+
 ## :pre_export
 
 Called before any output operation, receives the WWID object, the output format, and the array of entries (which can be modified, but modifications will only affect the output, not the doing file content)
 
+```ruby
+Doing::Hooks.register :pre_export { |wwid, output_format, items| ... }
+```
+
 ## :pre_write
 
 The pre_write hook receives the WWID object and the filename that is going to be written. Modifications made to the WWID.content object at this point will be written out to `filename` (and thus permanently saved).
+
+To see a diff of items being added and removed, use `wwid.changes`, which outputs a hash containing `{ added: [Items], removed: [Items] }`.
 
 ```ruby
 Doing::Hooks.register :pre_write do |wwid, filename|
@@ -157,11 +173,15 @@ end
 
 The post_write hook receives the filename that was saved to. 
 
-If you want to see what changed, you can use `WWID.new.get_diff(filename)`. Note that this does a line-by-line diff between the current Doing file and the most recent backup, so it can be slow and will introduce a couple of seconds wait after any command that updates the doing file. `:get_diff` returns an Items object (which is an array of Items, each with date, title, note, and section, plus its own ).
+If you want to see what changed, you can use `WWID.new.get_diff(filename)`. Note that this does a line-by-line diff between the current Doing file and the most recent backup, so it can be slow and will introduce a couple of seconds wait after any command that updates the doing file. `:get_diff` returns an Items object (which is an array of Items, each with date, title, note, and section, plus its own ). The more efficient way to get a list of changes is to use `wwid.changes` in the `:pre_write` hook.
 
 ```ruby
 Doing::Hooks.register :post_write do |filename|
-  `~/scripts/btt_stats.rb refresh doing`
+  job1 = fork do
+    exec "/bin/bash /Users/ttscoff/scripts/after_doing.sh &> /dev/null"
+  end
+
+  Process.detach(job1)
   # This is what I use to update things like my
   # BetterTouchTool widgets and my iTerm status bar.
 end
