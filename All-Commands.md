@@ -380,20 +380,26 @@ way to add entries in post and maintain accurate (albeit manual) time tracking.
 
 **Options:**
 
-- `--at|--finished DATE_STRING` -- Set finish date to specific date/time (natural langauge parsed, e.g. --at=1:30pm). Used with --took, backdates start date (default: `None`)
+- `--at|--finished DATE_STRING` -- Set finish date to specific date/time (natural langauge parsed, e.g. --at=1:30pm).
+
+    Used with --took, backdates start date
+ (default: `None`)
 
 - `-b|--back|--started DATE_STRING` -- Backdate start date for new entry to date string [4pm\|20m\|2h\|yesterday noon] (default: `None`)
 
-- `--from TIME_RANGE` -- Start and end times as a date/time range `doing done --from "1am to 8am"`.
-
-        Overrides other date flags.
+- `--from TIME_RANGE` -- Start and end times as a date/time range `doing done --from "1am to 8am"`. Overrides other date flags.
  (default: `None`)
 
 - `-n|--note TEXT` -- Include a note (default: `None`)
 
 - `-s|--section NAME` -- Section (default: `None`)
 
-- `-t|--took|--for INTERVAL` -- Set completion date to start date plus interval (XX[mhd] or HH:MM). If used without the --back option, the start date will be moved back to allow the completion date to be the current time. (default: `None`)
+- `-t|--took|--for INTERVAL` -- Set completion date to start date plus interval (XX[mhd] or HH:MM).
+
+    If used without the --back option, the start date will be moved back to allow
+
+    the completion date to be the current time.
+ (default: `None`)
 
 - `-X|--noauto` -- Exclude auto tags and default tags
 
@@ -420,7 +426,10 @@ Marks the last X entries with a @done tag and current date. Does not alter alrea
 
 **Options:**
 
-- `--at|--finished DATE_STRING` -- Set finish date to specific date/time (natural langauge parsed, e.g. --at=1:30pm). If used, ignores --back. (default: `None`)
+- `--at|--finished DATE_STRING` -- Set finish date to specific date/time (natural langauge parsed, e.g. --at=1:30pm).
+
+    Used with --took, backdates start date
+ (default: `None`)
 
 - `-b|--back|--started DATE_STRING` -- Backdate completed date to date string [4pm\|20m\|2h\|yesterday noon] (default: `None`)
 
@@ -428,12 +437,20 @@ Marks the last X entries with a @done tag and current date. Does not alter alrea
 
 - `--case TYPE` -- Case sensitivity for search string matching [(c)ase-sensitive, (i)gnore, (s)mart] (default: `smart`)
 
+- `--from TIME_RANGE` -- Start and end times as a date/time range `doing done --from "1am to 8am"`. Overrides other date flags.
+ (default: `None`)
+
 - `-s|--section NAME` -- Section (default: `None`)
 
 - `--search QUERY` -- Filter entries using a search query, surround with slashes for regex (e.g. "/query.*/"),   start with single quote for exact match ("'query")
  (default: `None`)
 
-- `-t|--took|--for INTERVAL` -- Set the completed date to the start date plus XX[hmd] (default: `None`)
+- `-t|--took|--for INTERVAL` -- Set completion date to start date plus interval (XX[mhd] or HH:MM).
+
+    If used without the --back option, the start date will be moved back to allow
+
+    the completion date to be the current time.
+ (default: `None`)
 
 - `--tag TAG` -- Filter entries by tag. Combine multiple tags with a comma. Wildcards allowed (*, ?) (default: `None`)
 
@@ -609,6 +626,8 @@ allowing `doing last` to target historical entries.
 - `--case TYPE` -- Case sensitivity for search string matching [(c)ase-sensitive, (i)gnore, (s)mart] (default: `smart`)
 
 - `--config_template TEMPLATE_KEY` -- Output using a template from configuration (default: `last`)
+
+- `-o|--output FORMAT` -- Output to export format (csv\|dayone\|dayone-days\|dayone-entries\|doing\|html\|json\|markdown\|say\|taskpaper\|template\|timeline\|wiki) (default: `None`)
 
 - `-s|--section NAME` -- Specify a section (default: `All`)
 
@@ -888,6 +907,8 @@ _List recent entries_
 
 - `--config_template TEMPLATE_KEY` -- Output using a template from configuration (default: `recent`)
 
+- `-o|--output FORMAT` -- Output to export format (csv\|dayone\|dayone-days\|dayone-entries\|doing\|html\|json\|markdown\|say\|taskpaper\|template\|timeline\|wiki) (default: `None`)
+
 - `-s|--section NAME` -- Section (default: `All`)
 
 - `--tag_order DIRECTION` -- Tag sort direction (asc\|desc) (default: `asc`)
@@ -942,10 +963,17 @@ If a date string is provided as an argument, the start time will be set to the p
 
 - `--case TYPE` -- Case sensitivity for search string matching [(c)ase-sensitive, (i)gnore, (s)mart] (default: `smart`)
 
+- `--from TIME_RANGE` -- Start and end times as a date/time range `doing done --from "1am to 8am"`.
+
+        Overrides any date argument and disables --resume.
+ (default: `None`)
+
 - `-s|--section NAME` -- Limit search to section (default: `All`)
 
 - `--search QUERY` -- Filter entries using a search query, surround with slashes for regex (e.g. "/query.*/"),   start with single quote for exact match ("'query")
  (default: `None`)
+
+- `-t|--took|--for INTERVAL` -- Set completion date to start date plus interval (XX[mhd] or HH:MM). Disables --resume (default: `None`)
 
 - `--tag TAG` -- Filter entries by tag. Combine multiple tags with a comma. Wildcards allowed (*, ?) (default: `None`)
 

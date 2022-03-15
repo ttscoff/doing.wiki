@@ -21,7 +21,7 @@ command line tool allows you to add entries, annotate with tags and notes, and
 
 view your entries with myriad options, with a focus on a "natural" language syntax.
 
-v2.1.39
+v2.1.40
 
 ## Global Options
 
@@ -515,7 +515,9 @@ way to add entries in post and maintain accurate (albeit manual) time tracking.
 ##### Options
 
 `--at|--finished DATE_STRING`
-: Set finish date to specific date/time (natural langauge parsed, e.g. --at=1:30pm). Used with --took, backdates start date
+: Set finish date to specific date/time (natural langauge parsed, e.g. --at=1:30pm).
+    Used with --took, backdates start date
+
 : *Default Value:* `None`
 
 `-b|--back|--started DATE_STRING`
@@ -524,7 +526,7 @@ way to add entries in post and maintain accurate (albeit manual) time tracking.
 
 `--from TIME_RANGE`
 : Start and end times as a date/time range `doing done --from "1am to 8am"`.
-        Overrides other date flags.
+          Overrides other date flags.
 
 : *Default Value:* `None`
 : *Must Match:* `(?i-mx:^\S+.*? +(?:to|through|thru|(?:un)?til|-+) +\S+.*?$)`
@@ -538,7 +540,11 @@ way to add entries in post and maintain accurate (albeit manual) time tracking.
 : *Default Value:* `None`
 
 `-t|--took|--for INTERVAL`
-: Set completion date to start date plus interval (XX[mhd] or HH:MM). If used without the --back option, the start date will be moved back to allow the completion date to be the current time.
+: Set completion date to start date plus interval (XX[mhd] or HH:MM).
+    If used without the --back option, the start date will be moved back to allow
+
+    the completion date to be the current time.
+
 : *Default Value:* `None`
 
 `-X|--noauto`
@@ -571,7 +577,9 @@ Marks the last X entries with a @done tag and current date. Does not alter alrea
 ##### Options
 
 `--at|--finished DATE_STRING`
-: Set finish date to specific date/time (natural langauge parsed, e.g. --at=1:30pm). If used, ignores --back.
+: Set finish date to specific date/time (natural langauge parsed, e.g. --at=1:30pm).
+    Used with --took, backdates start date
+
 : *Default Value:* `None`
 
 `-b|--back|--started DATE_STRING`
@@ -588,6 +596,13 @@ Marks the last X entries with a @done tag and current date. Does not alter alrea
 : *Default Value:* `smart`
 : *Must Match:* `(?i-mx:^[cis].*?$)`
 
+`--from TIME_RANGE`
+: Start and end times as a date/time range `doing done --from "1am to 8am"`.
+          Overrides other date flags.
+
+: *Default Value:* `None`
+: *Must Match:* `(?i-mx:^\S+.*? +(?:to|through|thru|(?:un)?til|-+) +\S+.*?$)`
+
 `-s|--section NAME`
 : Section
 : *Default Value:* `None`
@@ -599,7 +614,11 @@ Marks the last X entries with a @done tag and current date. Does not alter alrea
 : *Default Value:* `None`
 
 `-t|--took|--for INTERVAL`
-: Set the completed date to the start date plus XX[hmd]
+: Set completion date to start date plus interval (XX[mhd] or HH:MM).
+    If used without the --back option, the start date will be moved back to allow
+
+    the completion date to be the current time.
+
 : *Default Value:* `None`
 
 `--tag TAG`
@@ -855,6 +874,10 @@ allowing `doing last` to target historical entries.
 `--config_template TEMPLATE_KEY`
 : Output using a template from configuration
 : *Default Value:* `last`
+
+`-o|--output FORMAT`
+: Output to export format (csv\|dayone\|dayone-days\|dayone-entries\|doing\|html\|json\|markdown\|say\|taskpaper\|template\|timeline\|wiki)
+: *Default Value:* `None`
 
 `-s|--section NAME`
 : Specify a section
@@ -1250,6 +1273,10 @@ Import plugins are available using `doing import --type PLUGIN`.
 : Output using a template from configuration
 : *Default Value:* `recent`
 
+`-o|--output FORMAT`
+: Output to export format (csv\|dayone\|dayone-days\|dayone-entries\|doing\|html\|json\|markdown\|say\|taskpaper\|template\|timeline\|wiki)
+: *Default Value:* `None`
+
 `-s|--section NAME`
 : Section
 : *Default Value:* `All`
@@ -1320,6 +1347,13 @@ If a date string is provided as an argument, the start time will be set to the p
 : *Default Value:* `smart`
 : *Must Match:* `(?i-mx:^[cis].*?$)`
 
+`--from TIME_RANGE`
+: Start and end times as a date/time range `doing done --from "1am to 8am"`.
+        Overrides any date argument and disables --resume.
+
+: *Default Value:* `None`
+: *Must Match:* `(?i-mx:^\S+.*? +(?:to|through|thru|(?:un)?til|-+) +\S+.*?$)`
+
 `-s|--section NAME`
 : Limit search to section
 : *Default Value:* `All`
@@ -1328,6 +1362,10 @@ If a date string is provided as an argument, the start time will be set to the p
 : Filter entries using a search query, surround with slashes for regex (e.g. "/query.*/"),
             start with single quote for exact match ("'query")
 
+: *Default Value:* `None`
+
+`-t|--took|--for INTERVAL`
+: Set completion date to start date plus interval (XX[mhd] or HH:MM). Disables --resume
 : *Default Value:* `None`
 
 `--tag TAG`

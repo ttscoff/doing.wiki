@@ -4,7 +4,7 @@ Doing entries always have a start date, and --- unless you specify otherwise ---
 
 All of the display commands (show, view, etc.) have a template option to show `%interval` in the output. When this is present, any entry listed that has a non-zero interval will display its elapsed time.
 
-You can also use the `--totals` option with various commands to total up times based on @tags. The output will show the total time recorded for all items containing each tag. Times are listed in DD:HH:MM.
+You can also use the `--totals` option with various commands (grep, on, recent, show, since, today, view, yesterday) to total up times based on @tags. The output will show the total time recorded for all items containing each tag. Times are listed in DD:HH:MM.
 
 For example, if you'd been adding entries as you worked last week and wanted to see where you spent your time during the work week, you could run `doing show --from "mon to fri" --times --totals`. The output would include a block at the end like this:
 
@@ -27,11 +27,17 @@ I use [local config files](Configuration#per-folder-configuration) to automatica
 
 Start dates are set when creating an entry, based on the current time and any flags that modify it (`--back`, `--took`, `--at`, etc.). If you want to update a start date, there are a couple of commands that make it easy.
 
-`doing reset` will reset the start date of the last entry to the current time. You can choose a different time by providing a date string, e.g. `doing reset yesterday 5pm`. The reset command accepts search and tag filters to allow it to act on an entry further back in the history.
+### doing reset
+
+`doing reset` will reset the start date of the last entry to the current time. You can choose a different time by providing a date string, e.g. `doing reset yesterday 5pm`. The reset command accepts search and tag filters to allow it to act on an entry further back in the history, or you can use `--interactive` to select an entry to reset from a menu.
 
 ```
 doing reset --tag working,project1 --bool AND 12:30pm
 ```
+
+`doing reset` also accepts a `--from` flag, allowing you to specify both a start and end time in one string, specified as a range. For example, to reset the start date to 12:30pm and add or update a @done tag at 1pm for the last entry, you would use `doing reset --from "12:30pm to 1pm"`.
+
+### Editing Manually
 
 You can also manually edit the start times of entries. Any command that opens an editor will include the start time in the editable text. You can modify this, and when you save, the start time will be parsed and updated. You don't have to use Doing formatting for the date, any natural language date/time string that Doing can parse will work.
 
@@ -45,9 +51,16 @@ Note: when modifying dates in an editor, you can also use natural language in @d
 
 ## End Dates
 
-When you finish an entry with `doing done` or `doing finish`, the current time is applied to the @done tag. This can be adjusted using flags like `--took` (specify a duration from start date) and `--at` (specify a day/time). After the fact you can open an entry in your editor (e.g. `doing last -e`) and update the @done tag value manually. Remember that you can use natural language (e.g. `@done(mon 3pm)`) and it will be converted to a timestamp when you save.
+When you finish an entry with `doing done` or `doing finish`, the current time is applied to the @done tag. This can be adjusted using flags like `--took` (specify a duration from start date) and `--at` (specify a day/time). You can open an entry in your editor after the fact (e.g. `doing last -e`) and update the @done tag value manually. Remember that you can use natural language (e.g. `@done(mon 3pm)`) and it will be converted to a timestamp when you save.
 
-When using `doing finish` or `doing done`, if the total elapsed time that would be recorded is greater than 5 hours, you will be presented with a confirmation request (unless you're not running in a TTY). If you answer No to the confirmation, you can enter a duration manually (natural language) to override the @done value that will be added. You can adjust the maximum time that triggers the dialog in your config under `interaction.confirm_longer_than`.
+If you want to adjust an end date, you can use `doing finish --update`, which will overwrite any existing @done tag. This will update it to the current time, or use `--at 1pm` or `--took 30m` to manually adjust the end date.
+
+When using `doing finish` or `doing done`, if the total elapsed time that would be recorded is greater than 5 hours (configured with `interaction.confirm_longer_than`), you will be presented with a confirmation request (assuming Doing is running in an interactive session). If you answer No to the confirmation, you can enter a duration manually (natural language) to override the @done value that will be added. You can adjust the maximum time that triggers the dialog in your config under `interaction.confirm_longer_than`.
+
+```yaml
+interaction:
+	confirm_longer_than: 2h
+```
 
 ## Skipping time tracking for an entry
 

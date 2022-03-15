@@ -172,7 +172,18 @@ search:
 
 The key `timer_format` affects how tag totals are displayed when view commands are given the `--totals` option. The default is "text", which will display the tag name followed by DD:HH:MM formatted time. If you set it to "human", a nicer ascii display will be output with totals listed in "XXh XXm" format. Other formats include "markdown", "html", and "json", but these are primarily for use in other output formats.
 
-The key `interval_format` is the same as `timer_format`, but applies to time intervals (`%interval`) and durations (`%duration`). It can be "human" or "text."
+The key `interval_format` is the same as `timer_format`, but applies to time intervals (`%interval`) and durations (`%duration`). It can be `human`, `text`, or any of the recognized formatters:
+
+|   key   |            example            |
+|---------|-------------------------------|
+| clock   | 01:01:20                      |
+| hmclock | 25:20                         |
+| dhm     | 1d 1h 20m                     |
+| hm      | 25h 20m                       |
+| m       | 80m                           |
+| tight   | 1d1h20m                       |
+| natural | 1 day, 1 hour, 20 minutes     |
+| speech  | 1 day, 1 hour, and 20 minutes |
 
 The key `duration` can be applied to the root or to any template. If set to true, entries that don't have a @done tag can display an elapsed time since they were created (or reset). Requires that you include `%duration` in your templates.
 
