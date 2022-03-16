@@ -1338,7 +1338,11 @@ manually editing the .doingrc file.
 
 **Options:**
 
-- `-r|--remove` -- Remove all default_tags from the local .doingrc
+- `--clear` -- Remove all default_tags from the local .doingrc
+
+- `-e|--editor` -- Use default editor to edit tag list
+
+- `-r|--remove` -- Delete tag(s) from the current list
 
 ## tags
 
