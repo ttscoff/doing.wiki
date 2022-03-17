@@ -31,6 +31,8 @@ YAML note: When defining `synonym` keys, be sure to indent but _not_ hyphenate t
 
 Note that you can include a tag with synonyms in the whitelist as well to tag it directly when used.
 
+> Auto tagging (adding tags listed in .doingrc under `autotag` and `default_tags`) can be skipped for an entry with the `-x` global option, e.g. `doing -x done skipping some automatic tagging`, or by using `-X` at the end of the command (for when you realize you want to skip it after typing the whole thing out :)).
+
 ### Tag transformation
 
 You can include a `transform` section in the autotag config which contains pairs of regular expressions which match a tag and replacement patterns separated by a colon. These will be used to look at existing tags in the text and generate additional tags from them. For example:

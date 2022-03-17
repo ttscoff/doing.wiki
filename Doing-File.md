@@ -8,8 +8,6 @@ When using the `now` and `later` commands on the command line, you can start the
 
 Notes can be prevented from ever appearing in output with the global option `--no-notes`: `doing --no-notes show all`.
 
-Auto tagging (adding tags listed in .doingrc under `autotag` and `default_tags`) can be skipped for an entry with the `-x` global option: `doing -x done skipping some automatic tagging`.
-
 ## Opening the Doing File
 
 You can open the Doing file in an editor by running `doing open`. The editor used will be determined by the configuration setting `editors.doing_file`. This is empty by default and falls back to your `$EDITOR` variable. 
