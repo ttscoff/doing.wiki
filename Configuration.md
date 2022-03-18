@@ -91,17 +91,17 @@ To generate a local `.doingrc` file for the current directory, you can use `doin
 
 You can use `doing config get` to quickly see the value of a setting. Run without arguments, it will output the entire configuration (merged with any local `.doingrc` files found). To get the value for a specific key, provide a dot-separated key path. E.g. to get the wrap_width setting of your default template, run `doing config get templates.default.wrap_width`. Keys are fuzzy matched, so that can be shortened to `doing config get templ.def.wrap` or similar. You can change the output format using `--output TYPE`, where TYPE is yaml, json, or raw.
 
-You can also use `doing config set` to set a value. This will only work for existing keys in the configuration. If local configurations are detected, a menu will be presented asking which file to apply the setting to. This allows you to update config settings in just the current directory tree if desired. Provide a key path and a value. Use `--remove` to remove a key from the config file entirely. Any parent keys left empty by the removal will also be removed.
+You can also use `doing config set` to set a value. Provide a key path and a value, e.g. `doing config set templates.default.wrap_width 60`. If the key already exists, you can use fuzzy matching (`tmpl.def.wrap`), but if the key is new in the config file, you need to spell out any missing keys precisely. If local configurations are detected, a menu will be presented asking which file to apply the setting to. This allows you to update config settings in just the current directory tree if desired. Use `--remove` to remove a key from the config file entirely. Any parent keys left empty by the removal will also be removed.
 
 ## Common settings
 
 ### Doing file location
 
-The one thing you'll probably want to adjust is the file that the notes are stored in. That's the `doing_file` key:
+One thing you might want to adjust is the location of the [[Doing File]], possibly to a synced location. That's done using the `doing_file` key:
 
     doing_file: /Users/username/Dropbox/?? What was I doing.md
 
-I keep mine in my nvUltra folder for quick access and syncing between machines. If desired, you can give it a `.taskpaper` extension to make it more recognizable to other applications.
+I keep mine in my [nvUltra](https://nvultra.com) folder for quick access and syncing between machines. If desired, you can give it a `.taskpaper` extension to make it more recognizable to other applications. Any extension will work.
 
 By default the entries in the Doing file are sorted descending by date, with the newest entries in each section at the top. If you'd prefer to have each section sorted oldest to newest, change `doing_file_sort` to "asc".
 
@@ -120,6 +120,7 @@ editors:
   default: vim
   doing_file: TaskPaper
   config: Sublime Text
+  pager: less -Xr
 ```
 
 `default` is the fallback for all editor commands. If this isn't defined, whatever is set in `$GIT_EDITOR` or `$EDITOR` will be used (in that order).

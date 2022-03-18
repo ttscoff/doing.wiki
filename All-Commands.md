@@ -193,12 +193,12 @@ Display a formatted list of changes in recent versions.   Without flags, display
 
 **Options:**
 
-- `-l|--lookup VERSION` -- Look up a specific version. Specify versions as "MAJ.MIN.PATCH", MIN  and PATCH are optional. Use _List available color variables for configuration templates and views_
+- `-l|--lookup VERSION` -- Look up a specific version. Specify versions as "MAJ.MIN.PATCH", MIN      and PATCH are optional. Use _List available color variables for configuration templates and views_
 
-> or < to see all changes since or prior  to a version. Wildcards (*?) accepted unless using < or >.
+> or < to see all changes since or prior      to a version. Wildcards (*?) accepted unless using < or >.
  (default: `None`)
 
-- `-s|--search arg` -- Show changelogs matching search terms (uses pattern-based searching).  Add slashes to search with regular expressions, e.g. `--search "/output.*flag/"`
+- `-s|--search arg` -- Show changelogs matching search terms (uses pattern-based searching).      Add slashes to search with regular expressions, e.g. `--search "/output.*flag/"`
  (default: `None`)
 
 - `--sort ORDER` -- Sort order (asc/desc) (default: `desc`)
@@ -465,7 +465,11 @@ To search with regular expressions, single quote the string and surround with sl
 
 - `-a|--archive` -- Archive entries
 
-- `--auto` -- Auto-generate finish dates from next entry's start time. Automatically generate completion dates 1 minute before next item (in any section) began. --auto overrides the --date and --back parameters.
+- `--auto` -- Auto-generate finish dates from next entry's start time.
+
+      Automatically generate completion dates 1 minute before next item (in any section) began.
+
+      --auto overrides the --date and --back parameters.
 
 - `--[no-]date` -- Include date
 
@@ -785,9 +789,7 @@ Run with --editor to create a new entry using vim.
 
 - `-b|--back|--started DATE_STRING` -- Backdate start date for new entry to date string [4pm\|20m\|2h\|yesterday noon] (default: `None`)
 
-- `--from TIME_RANGE` -- Set a start and optionally end time as a date range ("from 1pm to 2:30pm").
-
-        If an end time is provided, a dated @done tag will be added
+- `--from TIME_RANGE` -- Set a start and optionally end time as a date range ("from 1pm to 2:30pm").   If an end time is provided, a dated @done tag will be added
  (default: `None`)
 
 - `-n|--note TEXT` -- Include a note (default: `None`)
