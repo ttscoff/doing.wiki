@@ -66,3 +66,19 @@ Experimental (and underdeveloped) feature: specify a relative date range to show
     views:
       workweek:
         from: monday to friday
+
+## Inheritance
+
+All views inherit the base configuration of `templates.default`. Any keys not defined in the view will be filled in with default values.
+
+You can specify a `parent` key in a view with the name of another view to inherit any missing keys from that view. The keys defined in the child view will always override existing keys in the parent view.
+
+## Saving Display Options
+
+All display commands have a `--save=NAME` flag which will generate a view config when run. All options specified on that command line are converted into view config keys and added to your main config file as a view titled with the value of `NAME`.
+
+## Views as Commands
+
+If you run doing with an unrecognized command and no additional arguments, it will search your views for a matching title. This allows views to function as custom commands. If you save a view called "custom," you can then just run `doing custom` to execute the view (as if you'd run `doing view custom`). You can include additional options and flags with the command to override the view settings.
+
+If there are more than one arguments and the command isn't recognized as a view (or a built-in command), the arguments will be passed to `doing now` and added as a new entry.

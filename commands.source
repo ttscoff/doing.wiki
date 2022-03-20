@@ -21,7 +21,7 @@ command line tool allows you to add entries, annotate with tags and notes, and
 
 view your entries with myriad options, with a focus on a "natural" language syntax.
 
-v2.1.42
+v2.1.43
 
 ## Global Options
 
@@ -325,6 +325,10 @@ Display a formatted list of changes in recent versions.
 : *Default Value:* `None`
 : *Must Match:* `(?-mix:^(?:(?:(?:[<>=]+|p(?:rior)|b(?:efore)|o(?:lder)|s(?:ince)|a(?:fter)|n(?:ewer))? *[0-9.*?]{1,10} *)+|(?:[\d.]+ *(?:-|to)+ *[0-9.]{1,10}))$)`
 
+`--only TYPES`
+: Only show changes of type(s), comma-separated
+: *Default Value:* `changed,new,improved,fixed`
+
 `-s|--search arg`
 : Show changelogs matching search terms (uses pattern-based searching).
                Add slashes to search with regular expressions, e.g. `--search "/output.*flag/"`
@@ -347,6 +351,9 @@ Display a formatted list of changes in recent versions.
 
 `-m|--md|--markdown`
 : Output raw Markdown
+
+`-p|--[no-]prefix`
+: Include (CHANGE\|NEW\|IMPROVED\|FIXED) prefix on each line
 
 `--render`
 : Force rendered output
@@ -716,6 +723,10 @@ To search with regular expressions, single quote the string and surround with sl
 : Section
 : *Default Value:* `All`
 
+`--save VIEW_NAME`
+: Save all current command line options as a new view
+: *Default Value:* `None`
+
 `--tag TAG`
 : Filter entries by tag. Combine multiple tags with a comma. Wildcards allowed (*, ?)
 : *Default Value:* `None`
@@ -885,6 +896,10 @@ allowing `doing last` to target historical entries.
 `-s|--section NAME`
 : Specify a section
 : *Default Value:* `All`
+
+`--save VIEW_NAME`
+: Save all current command line options as a new view
+: *Default Value:* `None`
 
 `--search QUERY`
 : Filter entries using a search query, surround with slashes for regex (e.g. "/query.*/"),
@@ -1176,6 +1191,10 @@ it will create a range.
 : Section
 : *Default Value:* `All`
 
+`--save VIEW_NAME`
+: Save all current command line options as a new view
+: *Default Value:* `None`
+
 `--search QUERY`
 : Filter entries using a search query, surround with slashes for regex (e.g. "/query.*/"),
             start with single quote for exact match ("'query")
@@ -1283,6 +1302,10 @@ Import plugins are available using `doing import --type PLUGIN`.
 `-s|--section NAME`
 : Section
 : *Default Value:* `All`
+
+`--save VIEW_NAME`
+: Save all current command line options as a new view
+: *Default Value:* `None`
 
 `--tag_order DIRECTION`
 : Tag sort direction (asc\|desc)
@@ -1677,6 +1700,10 @@ The argument can be a section name, @tag(s) or both. "pick" or "choose" as an ar
 : *Default Value:* `asc`
 : *Must Match:* `(?i-mx:^(?:a(?:sc)?|d(?:esc)?)$)`
 
+`--save VIEW_NAME`
+: Save all current command line options as a new view
+: *Default Value:* `None`
+
 `--search QUERY`
 : Filter entries using a search query, surround with slashes for regex (e.g. "/query.*/"),
             start with single quote for exact match ("'query")
@@ -1769,6 +1796,10 @@ and "2d" would be interpreted as "two days ago."
 `-s|--section NAME`
 : Section
 : *Default Value:* `All`
+
+`--save VIEW_NAME`
+: Save all current command line options as a new view
+: *Default Value:* `None`
 
 `--search QUERY`
 : Filter entries using a search query, surround with slashes for regex (e.g. "/query.*/"),
@@ -2061,6 +2092,10 @@ List entries from the current day. Use --before, --after, and
 : Specify a section
 : *Default Value:* `All`
 
+`--save VIEW_NAME`
+: Save all current command line options as a new view
+: *Default Value:* `None`
+
 `--tag_order DIRECTION`
 : Tag sort direction (asc\|desc)
 : *Default Value:* `asc`
@@ -2131,7 +2166,7 @@ Command line options override view configuration.
 
 `--age AGE`
 : Age (oldest\|newest)
-: *Default Value:* `newest`
+: *Default Value:* `None`
 
 `--before DATE_STRING`
 : Show entries older than date (natural language). If this is only a time (8am, 1:30pm, 15:00), all
@@ -2141,7 +2176,7 @@ Command line options override view configuration.
 
 `--bool BOOLEAN`
 : Boolean used to combine multiple tags. Use PATTERN to parse + and - as booleans
-: *Default Value:* `pattern`
+: *Default Value:* `None`
 : *Must Match:* `(?i-mx:^(?:and|all|any|or|not|none|p(?:at(?:tern)?)?)$)`
 
 `-c|--count COUNT`
@@ -2153,6 +2188,10 @@ Command line options override view configuration.
 : Case sensitivity for search string matching [(c)ase-sensitive, (i)gnore, (s)mart]
 : *Default Value:* `smart`
 : *Must Match:* `(?i-mx:^[cis].*?$)`
+
+`--config_template TEMPLATE_KEY`
+: Output using a template from configuration
+: *Default Value:* `None`
 
 `--from DATE_OR_RANGE`
 : Date range (natural language) to show, or a single day to filter on.
@@ -2192,6 +2231,10 @@ Command line options override view configuration.
 : *Default Value:* `None`
 : *Must Match:* `(?i-mx:^(?:n(?:ame)?|t(?:ime)?)$)`
 
+`--template TEMPLATE_STRING`
+: Override output format with a template string containing %placeholders
+: *Default Value:* `None`
+
 `--val QUERY`
 : Perform a tag value query ("@done > two hours ago" or "@progress < 50").
             May be used multiple times, combined with --bool
@@ -2202,7 +2245,7 @@ Command line options override view configuration.
 `--[no-]color`
 : Include colors in output
 
-`--[no-]duration`
+`--duration`
 : Show elapsed time on entries without @done tag
 
 `-h|--[no-]hilite`
@@ -2226,14 +2269,22 @@ Command line options override view configuration.
 `-x|--exact`
 : Force exact search string matching (case sensitive)
 
-### views {#views}
+### views  [NAME(S)] {#views}
 
-**List available custom views**{:.description}
+**List available custom views. Specify view names to see YAML configurations.**{:.description}
 
 ##### Options
 
+`-o|--output FORMAT`
+: Output/edit view in alternative format (json, yaml)
+: *Default Value:* `yaml`
+: *Must Match:* `(?i-mx:^[jy])`
+
 `-c|--[no-]column`
 : List in single column
+
+`-e|--[no-]editor`
+: Open YAML for view in editor (requires argument)
 
 ### wiki {#wiki}
 
@@ -2311,6 +2362,10 @@ time spans within the day.
 `-s|--section NAME`
 : Specify a section
 : *Default Value:* `All`
+
+`--save VIEW_NAME`
+: Save all current command line options as a new view
+: *Default Value:* `None`
 
 `--tag_order DIRECTION`
 : Tag sort direction (asc\|desc)

@@ -198,6 +198,8 @@ Display a formatted list of changes in recent versions.   Without flags, display
 > or < to see all changes since or prior      to a version. Wildcards (*?) accepted unless using < or >.
  (default: `None`)
 
+- `--only TYPES` -- Only show changes of type(s), comma-separated (default: `changed,new,improved,fixed`)
+
 - `-s|--search arg` -- Show changelogs matching search terms (uses pattern-based searching).      Add slashes to search with regular expressions, e.g. `--search "/output.*flag/"`
  (default: `None`)
 
@@ -210,6 +212,8 @@ Display a formatted list of changes in recent versions.   Without flags, display
 - `-i|--interactive` -- Open changelog in interactive viewer
 
 - `-m|--md|--markdown` -- Output raw Markdown
+
+- `-p|--[no-]prefix` -- Include (CHANGE\|NEW\|IMPROVED\|FIXED) prefix on each line
 
 - `--render` -- Force rendered output
 
@@ -519,6 +523,8 @@ To search with regular expressions, single quote the string and surround with sl
 
 - `-s|--section NAME` -- Section (default: `All`)
 
+- `--save VIEW_NAME` -- Save all current command line options as a new view (default: `None`)
+
 - `--tag TAG` -- Filter entries by tag. Combine multiple tags with a comma. Wildcards allowed (*, ?) (default: `None`)
 
 - `--tag_order DIRECTION` -- Tag sort direction (asc\|desc) (default: `asc`)
@@ -634,6 +640,8 @@ allowing `doing last` to target historical entries.
 - `-o|--output FORMAT` -- Output to export format (csv\|dayone\|dayone-days\|dayone-entries\|doing\|html\|json\|markdown\|say\|taskpaper\|template\|timeline\|wiki) (default: `None`)
 
 - `-s|--section NAME` -- Specify a section (default: `All`)
+
+- `--save VIEW_NAME` -- Save all current command line options as a new view (default: `None`)
 
 - `--search QUERY` -- Filter entries using a search query, surround with slashes for regex (e.g. "/query.*/"),   start with single quote for exact match ("'query")
  (default: `None`)
@@ -835,6 +843,8 @@ it will create a range.
 
 - `-s|--section NAME` -- Section (default: `All`)
 
+- `--save VIEW_NAME` -- Save all current command line options as a new view (default: `None`)
+
 - `--search QUERY` -- Filter entries using a search query, surround with slashes for regex (e.g. "/query.*/"),   start with single quote for exact match ("'query")
  (default: `None`)
 
@@ -912,6 +922,8 @@ _List recent entries_
 - `-o|--output FORMAT` -- Output to export format (csv\|dayone\|dayone-days\|dayone-entries\|doing\|html\|json\|markdown\|say\|taskpaper\|template\|timeline\|wiki) (default: `None`)
 
 - `-s|--section NAME` -- Section (default: `All`)
+
+- `--save VIEW_NAME` -- Save all current command line options as a new view (default: `None`)
 
 - `--tag_order DIRECTION` -- Tag sort direction (asc\|desc) (default: `asc`)
 
@@ -1193,6 +1205,8 @@ The argument can be a section name, @tag(s) or both. "pick" or "choose" as an ar
 
 - `-s|--sort ORDER` -- Sort order (asc/desc) (default: `asc`)
 
+- `--save VIEW_NAME` -- Save all current command line options as a new view (default: `None`)
+
 - `--search QUERY` -- Filter entries using a search query, surround with slashes for regex (e.g. "/query.*/"),   start with single quote for exact match ("'query")
  (default: `None`)
 
@@ -1249,6 +1263,8 @@ and "2d" would be interpreted as "two days ago."
 - `-o|--output FORMAT` -- Output to export format (csv\|dayone\|dayone-days\|dayone-entries\|doing\|html\|json\|markdown\|say\|taskpaper\|template\|timeline\|wiki) (default: `None`)
 
 - `-s|--section NAME` -- Section (default: `All`)
+
+- `--save VIEW_NAME` -- Save all current command line options as a new view (default: `None`)
 
 - `--search QUERY` -- Filter entries using a search query, surround with slashes for regex (e.g. "/query.*/"),   start with single quote for exact match ("'query")
  (default: `None`)
@@ -1436,6 +1452,8 @@ List entries from the current day. Use --before, --after, and
 
 - `-s|--section NAME` -- Specify a section (default: `All`)
 
+- `--save VIEW_NAME` -- Save all current command line options as a new view (default: `None`)
+
 - `--tag_order DIRECTION` -- Tag sort direction (asc\|desc) (default: `asc`)
 
 - `--tag_sort KEY` -- Sort tags by (name\|time) (default: `name`)
@@ -1489,16 +1507,18 @@ Command line options override view configuration.
 - `--after DATE_STRING` -- Show entries newer than date (natural language). If this is only a time (8am, 1:30pm, 15:00), all     dates will be included, but entries will be filtered by time of day
  (default: `None`)
 
-- `--age AGE` -- Age (oldest\|newest) (default: `newest`)
+- `--age AGE` -- Age (oldest\|newest) (default: `None`)
 
 - `--before DATE_STRING` -- Show entries older than date (natural language). If this is only a time (8am, 1:30pm, 15:00), all     dates will be included, but entries will be filtered by time of day
  (default: `None`)
 
-- `--bool BOOLEAN` -- Boolean used to combine multiple tags. Use PATTERN to parse + and - as booleans (default: `pattern`)
+- `--bool BOOLEAN` -- Boolean used to combine multiple tags. Use PATTERN to parse + and - as booleans (default: `None`)
 
 - `-c|--count COUNT` -- Count to display (default: `None`)
 
 - `--case TYPE` -- Case sensitivity for search string matching [(c)ase-sensitive, (i)gnore, (s)mart] (default: `smart`)
+
+- `--config_template TEMPLATE_KEY` -- Output using a template from configuration (default: `None`)
 
 - `--from DATE_OR_RANGE` -- Date range (natural language) to show, or a single day to filter on.
 
@@ -1522,14 +1542,16 @@ Command line options override view configuration.
 
 - `--tag_sort KEY` -- Sort tags by (name\|time) (default: `None`)
 
-- `--val QUERY` -- Perform a tag value query ("@done _List available custom views_
+- `--template TEMPLATE_STRING` -- Override output format with a template string containing %placeholders (default: `None`)
+
+- `--val QUERY` -- Perform a tag value query ("@done _List available custom views. Specify view names to see YAML configurations._
 
 > two hours ago" or "@progress < 50").   May be used multiple times, combined with --bool
  (default: `None`)
 
 - `--[no-]color` -- Include colors in output
 
-- `--[no-]duration` -- Show elapsed time on entries without @done tag
+- `--duration` -- Show elapsed time on entries without @done tag
 
 - `-h|--[no-]hilite` -- Highlight search matches in output. Only affects command line output
 
@@ -1547,12 +1569,16 @@ Command line options override view configuration.
 
 ## views
 
-> doing views 
+> doing views [NAME(S)] 
 
 
 **Options:**
 
+- `-o|--output FORMAT` -- Output/edit view in alternative format (json, yaml) (default: `yaml`)
+
 - `-c|--[no-]column` -- List in single column
+
+- `-e|--[no-]editor` -- Open YAML for view in editor (requires argument)
 
 ## wiki
 
@@ -1608,6 +1634,8 @@ time spans within the day.
 - `-o|--output FORMAT` -- Output to export format (csv\|dayone\|dayone-days\|dayone-entries\|doing\|html\|json\|markdown\|say\|taskpaper\|template\|timeline\|wiki) (default: `None`)
 
 - `-s|--section NAME` -- Specify a section (default: `All`)
+
+- `--save VIEW_NAME` -- Save all current command line options as a new view (default: `None`)
 
 - `--tag_order DIRECTION` -- Tag sort direction (asc\|desc) (default: `asc`)
 

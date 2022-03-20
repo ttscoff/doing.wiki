@@ -16,6 +16,10 @@ Most of the display commands accept various filters for sifting through entries.
 - `--before` and `--after` take natural language date or time strings. If a day is specified, the filter will be a date filter. If only a time is specified, dates won't be filtered but times will.
 - `--from` accepts a date or range. Without a range it's the same as `--after`. With a range, e.g. "mon 8am to fri 5pm", it serves as both `--before` and `--after`. If only times are given, it becomes a time filter for all specified dates. The before, after, and from filters can be combined to filter on both dates and times.
 
+## Saving Filters and Custom Commandsk
+
+You can automatically save filter options specified on the command line as a new view using the `--save NAME` flag. See the "Saving Display Options" and "Views as Comands" sections of [[custom views]] for more info.
+
 ## Time tracking
 
 - `--totals`: Display total times for all tags displayed at the bottom of the output (change timer format using `timer_format` config key)
@@ -56,3 +60,4 @@ By default searches are across all sections, but you can limit it to one with th
     views    - List available custom views
 
 Display any of the [[custom views]] you make in `~/.doingrc` with the `view` command. Use `doing views` to get a list of available views. Any time a section or view is specified on the command line, fuzzy matching will be used to find the closest match. Thus, `lat` will match `Later`, etc..
+
