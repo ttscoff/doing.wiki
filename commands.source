@@ -21,7 +21,7 @@ command line tool allows you to add entries, annotate with tags and notes, and
 
 view your entries with myriad options, with a focus on a "natural" language syntax.
 
-v2.1.43
+v2.1.44
 
 ## Global Options
 
@@ -745,6 +745,10 @@ To search with regular expressions, single quote the string and surround with sl
 : Override output format with a template string containing %placeholders
 : *Default Value:* `None`
 
+`--title TITLE`
+: Title string to be used for output formats that require it
+: *Default Value:* `None`
+
 `--val QUERY`
 : Perform a tag value query ("@done > two hours ago" or "@progress < 50").
             May be used multiple times, combined with --bool
@@ -913,6 +917,10 @@ allowing `doing last` to target historical entries.
 
 `--template TEMPLATE_STRING`
 : Override output format with a template string containing %placeholders
+: *Default Value:* `None`
+
+`--title TITLE`
+: Title string to be used for output formats that require it
 : *Default Value:* `None`
 
 `--val QUERY`
@@ -1219,6 +1227,10 @@ it will create a range.
 : Override output format with a template string containing %placeholders
 : *Default Value:* `None`
 
+`--title TITLE`
+: Title string to be used for output formats that require it
+: *Default Value:* `None`
+
 `--val QUERY`
 : Perform a tag value query ("@done > two hours ago" or "@progress < 50").
             May be used multiple times, combined with --bool
@@ -1319,6 +1331,10 @@ Import plugins are available using `doing import --type PLUGIN`.
 
 `--template TEMPLATE_STRING`
 : Override output format with a template string containing %placeholders
+: *Default Value:* `None`
+
+`--title TITLE`
+: Title string to be used for output formats that require it
 : *Default Value:* `None`
 
 `--[no-]duration`
@@ -1728,6 +1744,10 @@ The argument can be a section name, @tag(s) or both. "pick" or "choose" as an ar
 : Override output format with a template string containing %placeholders
 : *Default Value:* `None`
 
+`--title TITLE`
+: Title string to be used for output formats that require it
+: *Default Value:* `None`
+
 `--val QUERY`
 : Perform a tag value query ("@done > two hours ago" or "@progress < 50").
             May be used multiple times, combined with --bool
@@ -1823,6 +1843,10 @@ and "2d" would be interpreted as "two days ago."
 
 `--template TEMPLATE_STRING`
 : Override output format with a template string containing %placeholders
+: *Default Value:* `None`
+
+`--title TITLE`
+: Title string to be used for output formats that require it
 : *Default Value:* `None`
 
 `--val QUERY`
@@ -2110,6 +2134,10 @@ List entries from the current day. Use --before, --after, and
 : Override output format with a template string containing %placeholders
 : *Default Value:* `None`
 
+`--title TITLE`
+: Title string to be used for output formats that require it
+: *Default Value:* `None`
+
 `--[no-]duration`
 : Show elapsed time on entries without @done tag
 
@@ -2280,11 +2308,14 @@ Command line options override view configuration.
 : *Default Value:* `yaml`
 : *Must Match:* `(?i-mx:^[jy])`
 
-`-c|--[no-]column`
+`-c|--column`
 : List in single column
 
-`-e|--[no-]editor`
+`-e|--editor`
 : Open YAML for view in editor (requires argument)
+
+`-r|--remove`
+: Delete view config
 
 ### wiki {#wiki}
 
@@ -2379,6 +2410,10 @@ time spans within the day.
 
 `--template TEMPLATE_STRING`
 : Override output format with a template string containing %placeholders
+: *Default Value:* `None`
+
+`--title TITLE`
+: Title string to be used for output formats that require it
 : *Default Value:* `None`
 
 `--[no-]duration`

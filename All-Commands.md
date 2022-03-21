@@ -533,6 +533,8 @@ To search with regular expressions, single quote the string and surround with sl
 
 - `--template TEMPLATE_STRING` -- Override output format with a template string containing %placeholders (default: `None`)
 
+- `--title TITLE` -- Title string to be used for output formats that require it (default: `None`)
+
 - `--val QUERY` -- Perform a tag value query ("@done _Shows a list of commands or help for one command_
 
 Gets help for the application or its commands. Can also list the commands in a way helpful to creating a bash-style completion function
@@ -649,6 +651,8 @@ allowing `doing last` to target historical entries.
 - `--tag TAG` -- Filter entries by tag. Combine multiple tags with a comma. Wildcards allowed (*, ?) (default: `None`)
 
 - `--template TEMPLATE_STRING` -- Override output format with a template string containing %placeholders (default: `None`)
+
+- `--title TITLE` -- Title string to be used for output formats that require it (default: `None`)
 
 - `--val QUERY` -- Perform a tag value query ("@done _Mark last entry as flagged_
 
@@ -856,6 +860,8 @@ it will create a range.
 
 - `--template TEMPLATE_STRING` -- Override output format with a template string containing %placeholders (default: `None`)
 
+- `--title TITLE` -- Title string to be used for output formats that require it (default: `None`)
+
 - `--val QUERY` -- Perform a tag value query ("@done _Open the "doing" file in an editor_
 
 `doing open` defaults to using the editors.doing_file setting
@@ -930,6 +936,8 @@ _List recent entries_
 - `--tag_sort KEY` -- Sort tags by (name\|time) (default: `name`)
 
 - `--template TEMPLATE_STRING` -- Override output format with a template string containing %placeholders (default: `None`)
+
+- `--title TITLE` -- Title string to be used for output formats that require it (default: `None`)
 
 - `--[no-]duration` -- Show elapsed time on entries without @done tag
 
@@ -1218,6 +1226,8 @@ The argument can be a section name, @tag(s) or both. "pick" or "choose" as an ar
 
 - `--template TEMPLATE_STRING` -- Override output format with a template string containing %placeholders (default: `None`)
 
+- `--title TITLE` -- Title string to be used for output formats that require it (default: `None`)
+
 - `--val QUERY` -- Perform a tag value query ("@done _List entries since a date_
 
 Date argument can be natural language and are always interpreted as being in the past. "thursday" would be interpreted as "last thursday,"
@@ -1276,6 +1286,8 @@ and "2d" would be interpreted as "two days ago."
 - `--tag_sort KEY` -- Sort tags by (name\|time) (default: `name`)
 
 - `--template TEMPLATE_STRING` -- Override output format with a template string containing %placeholders (default: `None`)
+
+- `--title TITLE` -- Title string to be used for output formats that require it (default: `None`)
 
 - `--val QUERY` -- Perform a tag value query ("@done _Add tag(s) to last entry_
 
@@ -1460,6 +1472,8 @@ List entries from the current day. Use --before, --after, and
 
 - `--template TEMPLATE_STRING` -- Override output format with a template string containing %placeholders (default: `None`)
 
+- `--title TITLE` -- Title string to be used for output formats that require it (default: `None`)
+
 - `--[no-]duration` -- Show elapsed time on entries without @done tag
 
 - `--only_timed` -- Only show items with recorded time intervals
@@ -1576,9 +1590,11 @@ Command line options override view configuration.
 
 - `-o|--output FORMAT` -- Output/edit view in alternative format (json, yaml) (default: `yaml`)
 
-- `-c|--[no-]column` -- List in single column
+- `-c|--column` -- List in single column
 
-- `-e|--[no-]editor` -- Open YAML for view in editor (requires argument)
+- `-e|--editor` -- Open YAML for view in editor (requires argument)
+
+- `-r|--remove` -- Delete view config
 
 ## wiki
 
@@ -1642,6 +1658,8 @@ time spans within the day.
 - `--tag_sort KEY` -- Sort tags by (name\|time) (default: `name`)
 
 - `--template TEMPLATE_STRING` -- Override output format with a template string containing %placeholders (default: `None`)
+
+- `--title TITLE` -- Title string to be used for output formats that require it (default: `None`)
 
 - `--[no-]duration` -- Show elapsed time on entries without @done tag
 
