@@ -13,3 +13,21 @@ Notes can be prevented from ever appearing in output with the global option `--n
 You can open the Doing file in an editor by running `doing open`. The editor used will be determined by the configuration setting `editors.doing_file`. This is empty by default and falls back to your `$EDITOR` variable. 
 
 To assign an editor for the Doing file, use `doing config set editors.doing_file TaskPaper`, substituting TaskPaper with whatever editor you want to use. It can be a command line tool like `vim` or any app that can take a file path using your system's version of the `open` command (`open` on Mac, `xdg-open` on some other systems). This editor setting does not affect the command line editor called with `--editor` when inputting entries on the command line. (The default editor needs to be able to wait for the file to close, but the doing_file editor can be any app.)
+
+## Doing File Format
+
+The Doing file stores entries in TaskPaper format, but with some specific syntax. Each entry must start with a date in the format `YYYY-MM-DD HH:MM` (no seconds on the time, e.g. `2021-12-21 12:05`), followed by a pipe surrounded by spaces, followed by the entry title (including @tags). If an ID exists for the entry, it will be included in angle brackets at the very end of the line.
+
+Each section title is outdented to the very left of the document and ends in a colon. All entries are indented one tab within their parent section.
+
+Notes immediately follow their entry, and are indented two tabs.
+
+Example:
+
+```
+Currently:
+	- 2022-03-25 07:23 | Testing @doing on MBP @coding @dread @gloom @done(2022-03-25 07:27) <f1112f65f329c10b5d530469547f8506>
+	- 2022-03-24 15:00 | Tech content standup @oracle @done(2022-03-24 15:25) <1aee12ae8875c949ee2cc845e020702a>
+		Some notes about the meeting
+		Multiple lines are ok
+```
