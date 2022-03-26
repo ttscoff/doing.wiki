@@ -45,7 +45,7 @@ This command is designed to allow multiple time intervals to be created  for an 
 
 - `-b|--back|--started DATE_STRING` -- Backdate start date for new entry to date string [4pm\|20m\|2h\|yesterday noon] (default: `None`)
 
-- `--bool BOOLEAN` -- Boolean used to combine multiple tags. Use PATTERN to parse + and - as booleans (default: `pattern`)
+- `--bool BOOLEAN` -- Boolean used to combine multiple tags (AND\|OR\|NOT). Use PATTERN to parse + and - as booleans (default: `pattern`)
 
 - `--case TYPE` -- Case sensitivity for search string matching [(c)ase-sensitive, (i)gnore, (s)mart] (default: `smart`)
 
@@ -96,7 +96,7 @@ Default with no argument moves items from the "Currently" section to Archive.
 
 - `--before DATE_STRING` -- Archive entries older than date (natural language). (default: `None`)
 
-- `--bool BOOLEAN` -- Boolean used to combine multiple tags. Use PATTERN to parse + and - as booleans (default: `pattern`)
+- `--bool BOOLEAN` -- Boolean used to combine multiple tags (AND\|OR\|NOT). Use PATTERN to parse + and - as booleans (default: `pattern`)
 
 - `--case TYPE` -- Case sensitivity for search string matching [(c)ase-sensitive, (i)gnore, (s)mart] (default: `smart`)
 
@@ -156,7 +156,7 @@ Adds @done tag without datestamp so no elapsed time is recorded.  Alias for `doi
 
 **Options:**
 
-- `--bool BOOLEAN` -- Boolean used to combine multiple tags. Use PATTERN to parse + and - as booleans (default: `pattern`)
+- `--bool BOOLEAN` -- Boolean used to combine multiple tags (AND\|OR\|NOT). Use PATTERN to parse + and - as booleans (default: `pattern`)
 
 - `--case TYPE` -- Case sensitivity for search string matching [(c)ase-sensitive, (i)gnore, (s)mart] (default: `smart`)
 
@@ -320,7 +320,7 @@ _Open config file in editor_
 
 > doing Commands 
 
-#### edit
+#### edit/open
 
 
 #**Options:**
@@ -437,7 +437,7 @@ Marks the last X entries with a @done tag and current date. Does not alter alrea
 
 - `-b|--back|--started DATE_STRING` -- Backdate completed date to date string [4pm\|20m\|2h\|yesterday noon] (default: `None`)
 
-- `--bool BOOLEAN` -- Boolean used to combine multiple tags. Use PATTERN to parse + and - as booleans (default: `pattern`)
+- `--bool BOOLEAN` -- Boolean used to combine multiple tags (AND\|OR\|NOT). Use PATTERN to parse + and - as booleans (default: `pattern`)
 
 - `--case TYPE` -- Case sensitivity for search string matching [(c)ase-sensitive, (i)gnore, (s)mart] (default: `smart`)
 
@@ -504,7 +504,7 @@ To search with regular expressions, single quote the string and surround with sl
 - `--before DATE_STRING` -- Search entries older than date (natural language). If this is only a time (8am, 1:30pm, 15:00), all     dates will be included, but entries will be filtered by time of day
  (default: `None`)
 
-- `--bool BOOLEAN` -- Boolean used to combine multiple tags. Use PATTERN to parse + and - as booleans (default: `pattern`)
+- `--bool BOOLEAN` -- Boolean used to combine multiple tags (AND\|OR\|NOT). Use PATTERN to parse + and - as booleans (default: `pattern`)
 
 - `--case TYPE` -- Case sensitivity for search string matching [(c)ase-sensitive, (i)gnore, (s)mart] (default: `smart`)
 
@@ -633,7 +633,7 @@ allowing `doing last` to target historical entries.
 
 **Options:**
 
-- `--bool BOOLEAN` -- Boolean used to combine multiple tags. Use PATTERN to parse + and - as booleans (default: `pattern`)
+- `--bool BOOLEAN` -- Boolean used to combine multiple tags (AND\|OR\|NOT). Use PATTERN to parse + and - as booleans (default: `pattern`)
 
 - `--case TYPE` -- Case sensitivity for search string matching [(c)ase-sensitive, (i)gnore, (s)mart] (default: `smart`)
 
@@ -680,7 +680,7 @@ allowing `doing last` to target historical entries.
 
 **Options:**
 
-- `--bool BOOLEAN` -- Boolean used to combine multiple tags. Use PATTERN to parse + and - as booleans (default: `pattern`)
+- `--bool BOOLEAN` -- Boolean used to combine multiple tags (AND\|OR\|NOT). Use PATTERN to parse + and - as booleans (default: `pattern`)
 
 - `-c|--count COUNT` -- How many recent entries to tag (0 for all) (default: `1`)
 
@@ -754,7 +754,7 @@ If -r is provided with no other arguments, the last note is removed. If new cont
 
 **Options:**
 
-- `--bool BOOLEAN` -- Boolean used to combine multiple tags. Use PATTERN to parse + and - as booleans (default: `pattern`)
+- `--bool BOOLEAN` -- Boolean used to combine multiple tags (AND\|OR\|NOT). Use PATTERN to parse + and - as booleans (default: `pattern`)
 
 - `--case TYPE` -- Case sensitivity for search string matching [(c)ase-sensitive, (i)gnore, (s)mart] (default: `smart`)
 
@@ -835,7 +835,7 @@ it will create a range.
 
 - `--before TIME_STRING` -- View entries before specified time (e.g. 8am, 12:30pm, 15:00) (default: `None`)
 
-- `--bool BOOLEAN` -- Boolean used to combine multiple tags. Use PATTERN to parse + and - as booleans (default: `pattern`)
+- `--bool BOOLEAN` -- Boolean used to combine multiple tags (AND\|OR\|NOT). Use PATTERN to parse + and - as booleans (default: `pattern`)
 
 - `--case TYPE` -- Case sensitivity for search string matching [(c)ase-sensitive, (i)gnore, (s)mart] (default: `smart`)
 
@@ -981,7 +981,7 @@ If a date string is provided as an argument, the start time will be set to the p
 
 **Options:**
 
-- `--bool BOOLEAN` -- Boolean used to combine multiple tags. Use PATTERN to parse + and - as booleans (default: `pattern`)
+- `--bool BOOLEAN` -- Boolean used to combine multiple tags (AND\|OR\|NOT). Use PATTERN to parse + and - as booleans (default: `pattern`)
 
 - `--case TYPE` -- Case sensitivity for search string matching [(c)ase-sensitive, (i)gnore, (s)mart] (default: `smart`)
 
@@ -1032,7 +1032,7 @@ file. You'll still have access to all historical data, but it won't be slowing d
     (Flexible date format, e.g. 1/27/2021, 2020-07-19, or Monday 3pm)
  (default: `None`)
 
-- `--bool BOOLEAN` -- Boolean used to combine multiple tags. Use PATTERN to parse + and - as booleans (default: `pattern`)
+- `--bool BOOLEAN` -- Boolean used to combine multiple tags (AND\|OR\|NOT). Use PATTERN to parse + and - as booleans (default: `pattern`)
 
 - `--case TYPE` -- Case sensitivity for search string matching [(c)ase-sensitive, (i)gnore, (s)mart] (default: `smart`)
 
@@ -1192,7 +1192,7 @@ The argument can be a section name, @tag(s) or both. "pick" or "choose" as an ar
 - `--before DATE_STRING` -- Show entries older than date (natural language). If this is only a time (8am, 1:30pm, 15:00), all     dates will be included, but entries will be filtered by time of day
  (default: `None`)
 
-- `--bool BOOLEAN` -- Boolean used to combine multiple tags. Use PATTERN to parse + and - as booleans (default: `pattern`)
+- `--bool BOOLEAN` -- Boolean used to combine multiple tags (AND\|OR\|NOT). Use PATTERN to parse + and - as booleans (default: `pattern`)
 
 - `-c|--count MAX` -- Max count to show (default: `0`)
 
@@ -1264,7 +1264,7 @@ and "2d" would be interpreted as "two days ago."
 
 **Options:**
 
-- `--bool BOOLEAN` -- Boolean used to combine multiple tags. Use PATTERN to parse + and - as booleans (default: `pattern`)
+- `--bool BOOLEAN` -- Boolean used to combine multiple tags (AND\|OR\|NOT). Use PATTERN to parse + and - as booleans (default: `pattern`)
 
 - `--case TYPE` -- Case sensitivity for search string matching [(c)ase-sensitive, (i)gnore, (s)mart] (default: `smart`)
 
@@ -1315,7 +1315,7 @@ Add (or remove) tags from the last entry, or from multiple entries (with `--coun
 
 **Options:**
 
-- `--bool BOOLEAN` -- Boolean used to combine multiple tags. Use PATTERN to parse + and - as booleans (default: `pattern`)
+- `--bool BOOLEAN` -- Boolean used to combine multiple tags (AND\|OR\|NOT). Use PATTERN to parse + and - as booleans (default: `pattern`)
 
 - `-c|--count COUNT` -- How many recent entries to tag (0 for all) (default: `1`)
 
@@ -1383,7 +1383,7 @@ _List all tags in the current Doing file_
 
 **Options:**
 
-- `--bool BOOLEAN` -- Boolean used to combine multiple tags. Use PATTERN to parse + and - as booleans (default: `pattern`)
+- `--bool BOOLEAN` -- Boolean used to combine multiple tags (AND\|OR\|NOT). Use PATTERN to parse + and - as booleans (default: `pattern`)
 
 - `--case TYPE` -- Case sensitivity for search string matching [(c)ase-sensitive, (i)gnore, (s)mart] (default: `smart`)
 

@@ -21,7 +21,7 @@ command line tool allows you to add entries, annotate with tags and notes, and
 
 view your entries with myriad options, with a focus on a "natural" language syntax.
 
-v2.1.46
+v2.1.47
 
 ## Global Options
 
@@ -86,7 +86,7 @@ This command is designed to allow multiple time intervals to be created
 : *Default Value:* `None`
 
 `--bool BOOLEAN`
-: Boolean used to combine multiple tags. Use PATTERN to parse + and - as booleans
+: Boolean used to combine multiple tags (AND\|OR\|NOT). Use PATTERN to parse + and - as booleans
 : *Default Value:* `pattern`
 : *Must Match:* `(?i-mx:^(?:and|all|any|or|not|none|p(?:at(?:tern)?)?)$)`
 
@@ -163,7 +163,7 @@ Default with no argument moves items from the "Currently" section to Archive.
 : *Default Value:* `None`
 
 `--bool BOOLEAN`
-: Boolean used to combine multiple tags. Use PATTERN to parse + and - as booleans
+: Boolean used to combine multiple tags (AND\|OR\|NOT). Use PATTERN to parse + and - as booleans
 : *Default Value:* `pattern`
 : *Must Match:* `(?i-mx:^(?:and|all|any|or|not|none|p(?:at(?:tern)?)?)$)`
 
@@ -259,7 +259,7 @@ Adds @done tag without datestamp so no elapsed time is recorded.
 ##### Options
 
 `--bool BOOLEAN`
-: Boolean used to combine multiple tags. Use PATTERN to parse + and - as booleans
+: Boolean used to combine multiple tags (AND\|OR\|NOT). Use PATTERN to parse + and - as booleans
 : *Default Value:* `pattern`
 : *Must Match:* `(?i-mx:^(?:and|all|any|or|not|none|p(?:at(?:tern)?)?)$)`
 
@@ -449,7 +449,7 @@ including keys/overrides set by local configs.
 
 ### Commands
 
-#### edit
+#### edit (*or* open)
 
 **Open config file in editor**{:.description}
 
@@ -594,7 +594,7 @@ Marks the last X entries with a @done tag and current date. Does not alter alrea
 : *Default Value:* `None`
 
 `--bool BOOLEAN`
-: Boolean used to combine multiple tags. Use PATTERN to parse + and - as booleans
+: Boolean used to combine multiple tags (AND\|OR\|NOT). Use PATTERN to parse + and - as booleans
 : *Default Value:* `pattern`
 : *Must Match:* `(?i-mx:^(?:and|all|any|or|not|none|p(?:at(?:tern)?)?)$)`
 
@@ -692,7 +692,7 @@ To search with regular expressions, single quote the string and surround with sl
 : *Default Value:* `None`
 
 `--bool BOOLEAN`
-: Boolean used to combine multiple tags. Use PATTERN to parse + and - as booleans
+: Boolean used to combine multiple tags (AND\|OR\|NOT). Use PATTERN to parse + and - as booleans
 : *Default Value:* `pattern`
 : *Must Match:* `(?i-mx:^(?:and|all|any|or|not|none|p(?:at(?:tern)?)?)$)`
 
@@ -880,7 +880,7 @@ allowing `doing last` to target historical entries.
 ##### Options
 
 `--bool BOOLEAN`
-: Boolean used to combine multiple tags. Use PATTERN to parse + and - as booleans
+: Boolean used to combine multiple tags (AND\|OR\|NOT). Use PATTERN to parse + and - as booleans
 : *Default Value:* `pattern`
 : *Must Match:* `(?i-mx:^(?:and|all|any|or|not|none|p(?:at(?:tern)?)?)$)`
 
@@ -955,7 +955,7 @@ allowing `doing last` to target historical entries.
 ##### Options
 
 `--bool BOOLEAN`
-: Boolean used to combine multiple tags. Use PATTERN to parse + and - as booleans
+: Boolean used to combine multiple tags (AND\|OR\|NOT). Use PATTERN to parse + and - as booleans
 : *Default Value:* `pattern`
 : *Must Match:* `(?i-mx:^(?:and|all|any|or|not|none|p(?:at(?:tern)?)?)$)`
 
@@ -1060,7 +1060,7 @@ If -r is provided with no other arguments, the last note is removed. If new cont
 ##### Options
 
 `--bool BOOLEAN`
-: Boolean used to combine multiple tags. Use PATTERN to parse + and - as booleans
+: Boolean used to combine multiple tags (AND\|OR\|NOT). Use PATTERN to parse + and - as booleans
 : *Default Value:* `pattern`
 : *Must Match:* `(?i-mx:^(?:and|all|any|or|not|none|p(?:at(?:tern)?)?)$)`
 
@@ -1173,7 +1173,7 @@ it will create a range.
 : *Default Value:* `None`
 
 `--bool BOOLEAN`
-: Boolean used to combine multiple tags. Use PATTERN to parse + and - as booleans
+: Boolean used to combine multiple tags (AND\|OR\|NOT). Use PATTERN to parse + and - as booleans
 : *Default Value:* `pattern`
 : *Must Match:* `(?i-mx:^(?:and|all|any|or|not|none|p(?:at(?:tern)?)?)$)`
 
@@ -1380,7 +1380,7 @@ If a date string is provided as an argument, the start time will be set to the p
 ##### Options
 
 `--bool BOOLEAN`
-: Boolean used to combine multiple tags. Use PATTERN to parse + and - as booleans
+: Boolean used to combine multiple tags (AND\|OR\|NOT). Use PATTERN to parse + and - as booleans
 : *Default Value:* `pattern`
 : *Must Match:* `(?i-mx:^(?:and|all|any|or|not|none|p(?:at(?:tern)?)?)$)`
 
@@ -1455,7 +1455,7 @@ file. You'll still have access to all historical data, but it won't be slowing d
 : *Default Value:* `None`
 
 `--bool BOOLEAN`
-: Boolean used to combine multiple tags. Use PATTERN to parse + and - as booleans
+: Boolean used to combine multiple tags (AND\|OR\|NOT). Use PATTERN to parse + and - as booleans
 : *Default Value:* `pattern`
 : *Must Match:* `(?i-mx:^(?:and|all|any|or|not|none|p(?:at(?:tern)?)?)$)`
 
@@ -1679,7 +1679,7 @@ The argument can be a section name, @tag(s) or both. "pick" or "choose" as an ar
 : *Default Value:* `None`
 
 `--bool BOOLEAN`
-: Boolean used to combine multiple tags. Use PATTERN to parse + and - as booleans
+: Boolean used to combine multiple tags (AND\|OR\|NOT). Use PATTERN to parse + and - as booleans
 : *Default Value:* `pattern`
 : *Must Match:* `(?i-mx:^(?:and|all|any|or|not|none|p(?:at(?:tern)?)?)$)`
 
@@ -1796,7 +1796,7 @@ and "2d" would be interpreted as "two days ago."
 ##### Options
 
 `--bool BOOLEAN`
-: Boolean used to combine multiple tags. Use PATTERN to parse + and - as booleans
+: Boolean used to combine multiple tags (AND\|OR\|NOT). Use PATTERN to parse + and - as booleans
 : *Default Value:* `pattern`
 : *Must Match:* `(?i-mx:^(?:and|all|any|or|not|none|p(?:at(?:tern)?)?)$)`
 
@@ -1901,7 +1901,7 @@ Add (or remove) tags from the last entry, or from multiple entries
 ##### Options
 
 `--bool BOOLEAN`
-: Boolean used to combine multiple tags. Use PATTERN to parse + and - as booleans
+: Boolean used to combine multiple tags (AND\|OR\|NOT). Use PATTERN to parse + and - as booleans
 : *Default Value:* `pattern`
 : *Must Match:* `(?i-mx:^(?:and|all|any|or|not|none|p(?:at(?:tern)?)?)$)`
 
@@ -1999,7 +1999,7 @@ manually editing the .doingrc file.
 ##### Options
 
 `--bool BOOLEAN`
-: Boolean used to combine multiple tags. Use PATTERN to parse + and - as booleans
+: Boolean used to combine multiple tags (AND\|OR\|NOT). Use PATTERN to parse + and - as booleans
 : *Default Value:* `pattern`
 : *Must Match:* `(?i-mx:^(?:and|all|any|or|not|none|p(?:at(?:tern)?)?)$)`
 
