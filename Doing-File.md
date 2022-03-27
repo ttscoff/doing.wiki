@@ -16,15 +16,17 @@ To assign an editor for the Doing file, use `doing config set editors.doing_file
 
 ## Doing File Format
 
-The Doing file stores entries in TaskPaper format, but with some specific syntax. Each entry must start with a date in the format `YYYY-MM-DD HH:MM` (no seconds on the time, e.g. `2021-12-21 12:05`), followed by a pipe surrounded by spaces, followed by the entry title (including @tags). If an ID exists for the entry, it will be included in angle brackets at the very end of the line.
+The Doing file stores entries in TaskPaper format, but with some specific syntax. Each entry must start with a date in the format `YYYY-MM-DD HH:MM` (24-hour format, no seconds on the time, e.g. `2021-12-21 13:05`), followed by a pipe (`|`) surrounded by at least one space on either side, followed by the entry title, which can include @tags and values. If an ID exists for the entry, it will be included in angle brackets at the very end of the title.
 
-Each section title is outdented to the very left of the document and ends in a colon. All entries are indented one tab within their parent section.
+The end time of an entry is specified in a @done tag with a value in the same format as the start date, e.g. `@done(2022-03-25 07:27)`.
 
-Notes immediately follow their entry, and are indented two tabs.
+Each section title is outdented to the first column and ends in a colon. All entries are indented one tab within their parent section. Notes immediately follow their entry and are indented two tabs.
+
+When generating the Doing format externally, notes are optional and will be left empty if there are no indented lines after an entry. An ID, if included, must be exactly 32 alphanumeric characters, lowercase. It's best to leave the ID off and let Doing generate its own when reading the entries in.
 
 Example:
 
-```
+```taskpaper
 Currently:
 	- 2022-03-25 07:23 | Testing @doing on MBP @coding @dread @gloom @done(2022-03-25 07:27) <f1112f65f329c10b5d530469547f8506>
 	- 2022-03-24 15:00 | Tech content standup @oracle @done(2022-03-24 15:25) <1aee12ae8875c949ee2cc845e020702a>

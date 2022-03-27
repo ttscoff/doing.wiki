@@ -23,6 +23,7 @@ Documentation:
 	- [[Time Tracking]]
 	- [[Undo History]]
 - [Extras (Launchbar, Alfred)](Extras)
+- [[Scripting Doing]]
 - [[Troubleshooting]]
 - [[Creating Plugins]]
 	- [[Hooks]]
