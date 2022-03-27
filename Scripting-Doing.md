@@ -1,6 +1,6 @@
 ## Working with export formats
 
-Doing can output to Doing format (TaskPaper) or to JSON, both of which can be read back in using the import command. As long as the IDs attached to each entry are preserved, any changes made to the content between export and import will affect the existing entries.
+Doing can output to Doing format (TaskPaper) or to JSON, both of which can be read back in using the import command. All display commands accept `--output`, and using `--output doing` or `--output json` will export data in a structured format. As long as the IDs attached to each entry are preserved, any changes made to the content between export and import will affect the existing entries.
 
 ## Using Doing as a library
 
