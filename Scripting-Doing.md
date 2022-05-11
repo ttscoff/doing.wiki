@@ -5,3 +5,4 @@ Doing can output to Doing format (TaskPaper) or to JSON, both of which can be re
 ## Using Doing as a library
 
 You can require the `doing` gem and have access to all of Doing's public methods. This can be used to add entries, modify contents, and output data. See the [API documentation](https://ttscoff.github.io/doing/doc/) to explore the possibilities.
+
