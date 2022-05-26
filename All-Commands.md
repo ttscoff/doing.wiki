@@ -265,7 +265,7 @@ so typing 'doing' and hitting tab will offer completions of subcommands and thei
 
 _Generate completion scripts, including custom plugins and command options_
 
-Argument specifies which shell to install for: zsh, bash, fish, all
+Argument specifies which shell to generate for: zsh, bash, fish, all
 
 > doing Commands 
 
@@ -275,7 +275,7 @@ Argument specifies which shell to install for: zsh, bash, fish, all
 #**Options:**
 
 - `-f|--file PATH` -- Alternative file to write output to (default: `None`)
-Argument specifies which shell to install for: zsh, bash, fish, all
+Argument specifies which shell to generate for: zsh, bash, fish, all
 
 - `--stdout` -- Output result to STDOUT only
 
