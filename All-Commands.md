@@ -1211,12 +1211,14 @@ The argument can be a section name, @tag(s) or both. "pick" or "choose" as an ar
 
 - `-o|--output FORMAT` -- Output to export format (csv\|dayone\|dayone-days\|dayone-entries\|doing\|html\|json\|markdown\|say\|taskpaper\|template\|timeline\|wiki) (default: `None`)
 
-- `-s|--sort ORDER` -- Sort order (asc/desc) (default: `asc`)
+- `-s|--section NAME` -- Only show entries within section (default: `None`)
 
 - `--save VIEW_NAME` -- Save all current command line options as a new view (default: `None`)
 
 - `--search QUERY` -- Filter entries using a search query, surround with slashes for regex (e.g. "/query.*/"),   start with single quote for exact match ("'query")
  (default: `None`)
+
+- `--sort ORDER` -- Sort order (asc/desc) (default: `asc`)
 
 - `--tag TAG` -- Filter entries by tag. Combine multiple tags with a comma. Wildcards allowed (*, ?) (default: `None`)
 

@@ -21,7 +21,7 @@ command line tool allows you to add entries, annotate with tags and notes, and
 
 view your entries with myriad options, with a focus on a "natural" language syntax.
 
-v2.1.57
+v2.1.58
 
 ## Global Options
 
@@ -1711,10 +1711,9 @@ The argument can be a section name, @tag(s) or both. "pick" or "choose" as an ar
 : Output to export format (csv\|dayone\|dayone-days\|dayone-entries\|doing\|html\|json\|markdown\|say\|taskpaper\|template\|timeline\|wiki)
 : *Default Value:* `None`
 
-`-s|--sort ORDER`
-: Sort order (asc/desc)
-: *Default Value:* `asc`
-: *Must Match:* `(?i-mx:^(?:a(?:sc)?|d(?:esc)?)$)`
+`-s|--section NAME`
+: Only show entries within section
+: *Default Value:* `None`
 
 `--save VIEW_NAME`
 : Save all current command line options as a new view
@@ -1725,6 +1724,11 @@ The argument can be a section name, @tag(s) or both. "pick" or "choose" as an ar
             start with single quote for exact match ("'query")
 
 : *Default Value:* `None`
+
+`--sort ORDER`
+: Sort order (asc/desc)
+: *Default Value:* `asc`
+: *Must Match:* `(?i-mx:^(?:a(?:sc)?|d(?:esc)?)$)`
 
 `--tag TAG`
 : Filter entries by tag. Combine multiple tags with a comma. Wildcards allowed (*, ?)
