@@ -1507,6 +1507,19 @@ Specify a number to jump back multiple revisions, or use --select for an interac
 
 - `-r|--[no-]redo` -- Redo last undo. Note: you cannot undo a redo
 
+## update
+
+_Update doing to the latest version_
+
+Checks for the latest available version of doing and updates your local install if needed.
+
+> doing update 
+
+
+**Options:**
+
+- `-p|--pre|--beta` -- Check for pre-release version
+
 ## view
 
 _Display a user-created view_

@@ -21,7 +21,7 @@ command line tool allows you to add entries, annotate with tags and notes, and
 
 view your entries with myriad options, with a focus on a "natural" language syntax.
 
-v2.1.58
+v2.1.59
 
 ## Global Options
 
@@ -2179,6 +2179,17 @@ Specify a number to jump back multiple revisions, or use --select for an interac
 
 `-r|--[no-]redo`
 : Redo last undo. Note: you cannot undo a redo
+
+### update {#update}
+
+**Update doing to the latest version**{:.description}
+
+Checks for the latest available version of doing and updates your local install if needed.
+
+##### Options
+
+`-p|--pre|--beta`
+: Check for pre-release version
 
 ### view  VIEW_NAME {#view}
 
