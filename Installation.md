@@ -15,6 +15,8 @@ Run `doing config` to open your `~/.doingrc` file in the editor defined in the `
 >       export EDITOR="vim"
 
 
+You can update doing to the latest version at any time by running `doing update` (which is a shortcut for `gem install doing` that will run with sudo only if absolutely necessary in your environment)
+
 See the [[Troubleshooting]] section below for troubleshooting details.
 
 
