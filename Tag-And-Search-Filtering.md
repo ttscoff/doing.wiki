@@ -31,7 +31,7 @@ For string comparisons, you can use `==` (full string match), `^=` (starts with)
 The `--val` filter can also be used against properties of the entries, including:
 
 - date, time: Compare against the start date of the entry. If the comparison value is just a time, then the entries will be filtered by time ignoring date
-- elapsed, duration: either its interval (time between start and @done dates) or its duration (for unfinished entries). Use `--val 'interval > 2h'`, where `2h` is any increment of time specified in XdXhXm format, e.g. `2h30m`. Comparison can be any mathematical operator.
+- elapsed, duration: either its interval (the time between start and @done dates) or its duration (for unfinished entries). Use `--val 'interval > 2h'`, where `2h` is any increment of time specified in XdXhXm format, e.g. `2h30m`. Comparison can be any mathematical operator.
 - title, note, text: Use string comparisons against the title, the note, or text (combined title and note). Accepts `*=` (contains), `^=` (begins with), `$=` (ends with), or `==` (exact match). Comparisons are case insensitive. Wildcards allowed, prefix with `!` to negate match.
 
 Multiple property comparisons can be combined. To see all matching entries between 10am and 2pm across all dates, you would use `doing show --val 'time >= 10am' --val 'time <= 2pm'`.
@@ -55,11 +55,22 @@ When using the `doing search` command with PATTERN matching, you may want to use
 
 Alternatively, you can force exact string matching by starting your search with a single quote, e.g. `--search "'exact string to match"`. Case sensitivity is "smart" by default, meaning if your search string is all lowercase, then the matching will be case insensitive. If your search contains any uppercase letters, search will become case sensitive. With most commands you can force case sensitivity with `--case c` for case sensitive, or `--case i` for case insensitive.
 
-You can also search with regular expressions by surrounding your search with slashes, e.g. `--search "/regul[ ra]+exp(?=ression)/"`. No flags allowed outside of the slashes; you can control case sensitivity with the `--case` flag.
+You can also search with regular expressions by surrounding your search with slashes, e.g. `--search "/regul[ ra]+exp(?=ression)/"`. No flags (e.g. `/s$/is` ) are allowed; you can control case sensitivity with the `--case` flag.
 
 
 ## Wildcard Matching
 
 Both tag and search filtering allow the use of wildcards. An asterisk (`*`) matches zero or more non-space characters (allows empty match), and a question mark (`?`) matches any single non-space character. So if I wanted to match tags @doing-dev-1, @doing-dev-2 and all of @work, @works, and @working, I could use `--tag '+doing-dev-? +work*'`.
 
-When using wildcards in search strings, note that they do not match spaces. When using the tokenized search, each word is matched individually, and wildcards don't combine words. If you're searching for "wicked game", `wick*ame` won't work, but `wick* *ame` will (as would `gam? *cked` because order doesn't matter as of recent versions). You can always use regular expressions, though, and represent the search as `/wick.*?ame/`, which would definitely match it.
+When using wildcards in search strings, note that they do not match spaces. When using the tokenized (pattern) search, each word is matched individually, and wildcards don't combine words. If you're searching for "wicked game", `wick*ame` won't work, but `wick* *ame` will (as would `gam? *cked` because order doesn't matter). You can always use regular expressions, though, and represent the search as `/wick.*?ame/`, which would definitely match it.
+
+## Highlighting Search Results
+
+You can enable highlighting of search results in the console output by adding a key to your config's search section:
+
+```yaml
+search:
+  highlight: true
+```
+
+Commands that implement searching also accept a `--[no-]hilite` flag which can be used to negate the default setting.
