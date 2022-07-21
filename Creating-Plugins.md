@@ -355,3 +355,34 @@ Place the plugin in the plugins directory (defined in ~/.doingrc under 'plugin_p
 To see all registered plugins, run `doing plugins`.
 
 If properly registered, you should see your plugin listed in the output of `doing help show` under the `--output` flag description or, if it's an import plugin, with `doing help import` under the `--type` flag description.
+
+### Distributing
+
+You can package a plugin as a gem and make it available to users to install with `gem install xxx`. Just name the gem with the prefix `doing-plugin-`, e.g. `doing-plugin-twitter-import`. Be sure that the Gemspec and `lib/*.rb` are all named the same.
+
+Only two files are required:
+
+```
+doing-plugin-myplugin.gemspec
+lib/
+  doing-plugin-myplugin.rb
+```
+
+The Gemspec file should contain the basic metadata, as well as any gem dependencies your plugin has:
+
+```ruby
+Gem::Specification.new do |s|
+  s.name        = "doing-plugin-twitter-import"
+  s.version     = "0.0.3"
+  s.summary     = "Twitter timeline import for Doing"
+  s.description = "Imports entries from the Twitter timeline to Doing"
+  s.authors     = ["Brett Terpstra"]
+  s.email       = "me@brettterpstra.com"
+  s.files       = ["lib/doing-plugin-twitter-import.rb"]
+  s.homepage    = "https://brettterpstra.com"
+  s.license     = "MIT"
+  s.add_runtime_dependency('twitter', '~> 7.0')
+end
+```
+
+Run `gem build doing-plugin-myplugin.gemspec` to build the gem, then use `gem push doing-plugin-myplugin-x.x.x.gem` to publish it. Once published, anyone can install it with `[sudo] gem install` and Doing will automatically pick it up next time it runs.
