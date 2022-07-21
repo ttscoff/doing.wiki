@@ -575,7 +575,7 @@ Gets help for the application or its commands. Can also list the commands in a w
 
 _Import entries from an external source_
 
-Imports entries from other sources. Available plugins: calendar, capturething, doing, json, timing
+Imports entries from other sources. Available plugins: calendar, doing, json, timing
 
 > doing import PATH 
 
@@ -608,7 +608,7 @@ Imports entries from other sources. Available plugins: calendar, capturething, d
 
 - `-t|--tag TAGS` -- Tag all imported entries (default: `None`)
 
-- `--type TYPE` -- Import type (calendar\|capturething\|doing\|json\|timing) (default: `doing`)
+- `--type TYPE` -- Import type (calendar\|doing\|json\|timing) (default: `doing`)
 
 - `--[no-]autotag` -- Autotag entries
 
