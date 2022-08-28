@@ -43,7 +43,7 @@ This command is designed to allow multiple time intervals to be created  for an 
 
 **Options:**
 
-- `-b|--back|--started DATE_STRING` -- Backdate start date for new entry to date string [4pm\|20m\|2h\|yesterday noon] (default: `None`)
+- `-b|--back|--started|--since DATE_STRING` -- Backdate start date for new entry to date string [4pm\|20m\|2h\|yesterday noon] (default: `None`)
 
 - `--bool BOOLEAN` -- Boolean used to combine multiple tags (AND\|OR\|NOT). Use PATTERN to parse + and - as booleans (default: `pattern`)
 
@@ -389,7 +389,7 @@ way to add entries in post and maintain accurate (albeit manual) time tracking.
     Used with --took, backdates start date
  (default: `None`)
 
-- `-b|--back|--started DATE_STRING` -- Backdate start date for new entry to date string [4pm\|20m\|2h\|yesterday noon] (default: `None`)
+- `-b|--back|--started|--since DATE_STRING` -- Backdate start date for new entry to date string [4pm\|20m\|2h\|yesterday noon] (default: `None`)
 
 - `--from TIME_RANGE` -- Start and end times as a date/time range `doing done --from "1am to 8am"`. Overrides other date flags.
  (default: `None`)
@@ -727,7 +727,7 @@ itself to mark the entry as @done.
 
 **Options:**
 
-- `-b|--back|--started DATE_STRING` -- Backdate start date for new entry to date string [4pm\|20m\|2h\|yesterday noon] (default: `None`)
+- `-b|--back|--started|--since DATE_STRING` -- Backdate start date for new entry to date string [4pm\|20m\|2h\|yesterday noon] (default: `None`)
 
 - `-n|--note TEXT` -- Include a note (default: `None`)
 
@@ -799,7 +799,7 @@ Run with --editor to create a new entry using vim.
 
 **Options:**
 
-- `-b|--back|--started DATE_STRING` -- Backdate start date for new entry to date string [4pm\|20m\|2h\|yesterday noon] (default: `None`)
+- `-b|--back|--started|--since DATE_STRING` -- Backdate start date for new entry to date string [4pm\|20m\|2h\|yesterday noon] (default: `None`)
 
 - `--from TIME_RANGE` -- Set a start and optionally end time as a date range ("from 1pm to 2:30pm").   If an end time is provided, a dated @done tag will be added
  (default: `None`)

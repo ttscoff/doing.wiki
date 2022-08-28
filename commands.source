@@ -21,7 +21,7 @@ command line tool allows you to add entries, annotate with tags and notes, and
 
 view your entries with myriad options, with a focus on a "natural" language syntax.
 
-v2.1.68
+v2.1.69
 
 ## Global Options
 
@@ -81,7 +81,7 @@ This command is designed to allow multiple time intervals to be created
 
 ##### Options
 
-`-b|--back|--started DATE_STRING`
+`-b|--back|--started|--since DATE_STRING`
 : Backdate start date for new entry to date string [4pm\|20m\|2h\|yesterday noon]
 : *Default Value:* `None`
 
@@ -527,7 +527,7 @@ way to add entries in post and maintain accurate (albeit manual) time tracking.
 
 : *Default Value:* `None`
 
-`-b|--back|--started DATE_STRING`
+`-b|--back|--started|--since DATE_STRING`
 : Backdate start date for new entry to date string [4pm\|20m\|2h\|yesterday noon]
 : *Default Value:* `None`
 
@@ -1025,7 +1025,7 @@ itself to mark the entry as @done.
 
 ##### Options
 
-`-b|--back|--started DATE_STRING`
+`-b|--back|--started|--since DATE_STRING`
 : Backdate start date for new entry to date string [4pm\|20m\|2h\|yesterday noon]
 : *Default Value:* `None`
 
@@ -1122,7 +1122,7 @@ Run with --editor to create a new entry using vim.
 
 ##### Options
 
-`-b|--back|--started DATE_STRING`
+`-b|--back|--started|--since DATE_STRING`
 : Backdate start date for new entry to date string [4pm\|20m\|2h\|yesterday noon]
 : *Default Value:* `None`
 
