@@ -2,7 +2,10 @@ The current version of `doing` is <!--VER-->1.0.93<!--END VER-->.
 
     $ [sudo] gem install doing
 
-Only use `sudo` if your environment requires it. If you're using the system Ruby on a Mac, for example, it will likely be necessary. If `gem install doing` fails, then run `sudo gem install doing` and provide your administrator password.
+If you run into permission errors using the above command, you'll need to either use `sudo` (`sudo gem install doing`) or if you're using Homebrew, you have the option to install via [brew-gem](https://github.com/sportngin/brew-gem):
+
+    brew install brew-gem
+    brew gem install doing
 
 Run `doing config` to open your `~/.doingrc` file in the editor defined in the `$EDITOR` environment variable. Set up your `doing_file` right away (where you want entries to be stored), and cover the rest after you've read the docs.
 
