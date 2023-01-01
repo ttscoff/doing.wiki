@@ -21,7 +21,7 @@ command line tool allows you to add entries, annotate with tags and notes, and
 
 view your entries with myriad options, with a focus on a "natural" language syntax.
 
-v2.1.69
+v2.1.72
 
 ## Global Options
 
@@ -368,13 +368,27 @@ Display a formatted list of changes in recent versions.
 
 ### Commands
 
-#### add (*or* enable)  COMMAND [COMMAND...]
+#### add (*or* enable)  [COMMAND [COMMAND...]]
 
 **Enable Doing commands**{:.description}
 
 Run without arguments to select commands from a list.
 
-#### remove (*or* disable)
+#### ls (*or* list)  [QUERY]...
+
+**List enabled commands**{:.description}
+
+###### Options
+
+`-s|--style QUERY`
+: List style (column, tab, comma, *space)
+: *Default Value:* `None`
+: *Must Match:* `(?-mix:^[cts].*)`
+
+`-d|--[no-]disabled`
+: List disabled commands
+
+#### remove (*or* disable)  [COMMAND [COMMAND...]]
 
 **Disable Doing commands**{:.description}
 
@@ -947,6 +961,26 @@ allowing `doing last` to target historical entries.
 
 `-x|--exact`
 : Force exact search string matching (case sensitive)
+
+### later  ENTRY {#later}
+
+**Add an item to the Later section**{:.description}
+
+##### Options
+
+`-b|--back|--started DATE_STRING`
+: Backdate start time to date string [4pm\|20m\|2h\|yesterday noon]
+: *Default Value:* `None`
+
+`-n|--note TEXT`
+: Note
+: *Default Value:* `None`
+
+`--ask`
+: Prompt for note via multi-line input
+
+`-e|--editor`
+: Edit entry with vim
 
 ### mark (*or* flag) {#mark}
 

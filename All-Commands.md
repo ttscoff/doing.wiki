@@ -237,10 +237,20 @@ Run without arguments to select commands from a list.
 
 > doing Commands 
 
-#### add/enable  COMMAND [COMMAND...]
+#### add/enable  [COMMAND [COMMAND...]]
 
 
-#### remove/disable
+#### ls/list  [QUERY]...
+
+_List enabled commands_
+
+#**Options:**
+
+- `-s|--style QUERY` -- List style (column, tab, comma, *space) (default: `None`)
+
+- `-d|--[no-]disabled` -- List disabled commands
+
+#### remove/disable  [COMMAND [COMMAND...]]
 
 _Disable Doing commands_
 
@@ -654,7 +664,7 @@ allowing `doing last` to target historical entries.
 
 - `--title TITLE` -- Title string to be used for output formats that require it (default: `None`)
 
-- `--val QUERY` -- Perform a tag value query ("@done _Mark last entry as flagged_
+- `--val QUERY` -- Perform a tag value query ("@done _Add an item to the Later section_
 
 > two hours ago" or "@progress < 50").   May be used multiple times, combined with --bool
  (default: `None`)
@@ -671,7 +681,24 @@ allowing `doing last` to target historical entries.
 
 - `-x|--exact` -- Force exact search string matching (case sensitive)
 
+## later
+
+> doing later ENTRY 
+
+
+**Options:**
+
+- `-b|--back|--started DATE_STRING` -- Backdate start time to date string [4pm\|20m\|2h\|yesterday noon] (default: `None`)
+
+- `-n|--note TEXT` -- Note (default: `None`)
+
+- `--ask` -- Prompt for note via multi-line input
+
+- `-e|--editor` -- Edit entry with vim
+
 ## mark/flag
+
+_Mark last entry as flagged_
 
 > doing mark 
 >
