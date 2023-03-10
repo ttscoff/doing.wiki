@@ -529,7 +529,7 @@ To search with regular expressions, single quote the string and surround with sl
         by time of day.
  (default: `None`)
 
-- `-o|--output FORMAT` -- Output to export format (csv\|dayone\|dayone-days\|dayone-entries\|doing\|html\|json\|markdown\|say\|taskpaper\|template\|timeline\|wiki) (default: `None`)
+- `-o|--output FORMAT` -- Output to export format (byday\|csv\|dayone\|dayone-days\|dayone-entries\|doing\|html\|json\|markdown\|say\|taskpaper\|template\|timeline\|wiki) (default: `None`)
 
 - `-s|--section NAME` -- Section (default: `All`)
 
@@ -649,7 +649,7 @@ allowing `doing last` to target historical entries.
 
 - `--config_template TEMPLATE_KEY` -- Output using a template from configuration (default: `last`)
 
-- `-o|--output FORMAT` -- Output to export format (csv\|dayone\|dayone-days\|dayone-entries\|doing\|html\|json\|markdown\|say\|taskpaper\|template\|timeline\|wiki) (default: `None`)
+- `-o|--output FORMAT` -- Output to export format (byday\|csv\|dayone\|dayone-days\|dayone-entries\|doing\|html\|json\|markdown\|say\|taskpaper\|template\|timeline\|wiki) (default: `None`)
 
 - `-s|--section NAME` -- Specify a section (default: `All`)
 
@@ -870,7 +870,7 @@ it will create a range.
 
 - `--from TIME_RANGE` -- Time range to show `doing on --from "12pm to 4pm"` (default: `None`)
 
-- `-o|--output FORMAT` -- Output to export format (csv\|dayone\|dayone-days\|dayone-entries\|doing\|html\|json\|markdown\|say\|taskpaper\|template\|timeline\|wiki) (default: `None`)
+- `-o|--output FORMAT` -- Output to export format (byday\|csv\|dayone\|dayone-days\|dayone-entries\|doing\|html\|json\|markdown\|say\|taskpaper\|template\|timeline\|wiki) (default: `None`)
 
 - `-s|--section NAME` -- Section (default: `All`)
 
@@ -952,7 +952,7 @@ _List recent entries_
 
 - `--config_template TEMPLATE_KEY` -- Output using a template from configuration (default: `recent`)
 
-- `-o|--output FORMAT` -- Output to export format (csv\|dayone\|dayone-days\|dayone-entries\|doing\|html\|json\|markdown\|say\|taskpaper\|template\|timeline\|wiki) (default: `None`)
+- `-o|--output FORMAT` -- Output to export format (byday\|csv\|dayone\|dayone-days\|dayone-entries\|doing\|html\|json\|markdown\|say\|taskpaper\|template\|timeline\|wiki) (default: `None`)
 
 - `-s|--section NAME` -- Section (default: `All`)
 
@@ -1157,7 +1157,7 @@ sbtrkt  fuzzy-match   Items that match s*b*t*r*k*t
 
 - `-m|--move SECTION` -- Move selected items to section (default: `None`)
 
-- `-o|--output FORMAT` -- Output entries to format (csv\|dayone\|dayone-days\|dayone-entries\|doing\|html\|json\|markdown\|say\|taskpaper\|template\|timeline\|wiki) (default: `None`)
+- `-o|--output FORMAT` -- Output entries to format (byday\|csv\|dayone\|dayone-days\|dayone-entries\|doing\|html\|json\|markdown\|say\|taskpaper\|template\|timeline\|wiki) (default: `None`)
 
 - `-q|--query QUERY` -- Initial search query for filtering. Matching is fuzzy. For exact matching, start query with a single quote, e.g. `--query "'search"
  (default: `None`)
@@ -1236,7 +1236,7 @@ The argument can be a section name, @tag(s) or both. "pick" or "choose" as an ar
         by time of day.
  (default: `None`)
 
-- `-o|--output FORMAT` -- Output to export format (csv\|dayone\|dayone-days\|dayone-entries\|doing\|html\|json\|markdown\|say\|taskpaper\|template\|timeline\|wiki) (default: `None`)
+- `-o|--output FORMAT` -- Output to export format (byday\|csv\|dayone\|dayone-days\|dayone-entries\|doing\|html\|json\|markdown\|say\|taskpaper\|template\|timeline\|wiki) (default: `None`)
 
 - `-s|--section NAME` -- Only show entries within section (default: `None`)
 
@@ -1299,7 +1299,7 @@ and "2d" would be interpreted as "two days ago."
 
 - `--config_template TEMPLATE_KEY` -- Output using a template from configuration (default: `default`)
 
-- `-o|--output FORMAT` -- Output to export format (csv\|dayone\|dayone-days\|dayone-entries\|doing\|html\|json\|markdown\|say\|taskpaper\|template\|timeline\|wiki) (default: `None`)
+- `-o|--output FORMAT` -- Output to export format (byday\|csv\|dayone\|dayone-days\|dayone-entries\|doing\|html\|json\|markdown\|say\|taskpaper\|template\|timeline\|wiki) (default: `None`)
 
 - `-s|--section NAME` -- Section (default: `All`)
 
@@ -1489,7 +1489,7 @@ List entries from the current day. Use --before, --after, and
 
 - `--from TIME_RANGE` -- Time range to show `doing today --from "12pm to 4pm"` (default: `None`)
 
-- `-o|--output FORMAT` -- Output to export format (csv\|dayone\|dayone-days\|dayone-entries\|doing\|html\|json\|markdown\|say\|taskpaper\|template\|timeline\|wiki) (default: `None`)
+- `-o|--output FORMAT` -- Output to export format (byday\|csv\|dayone\|dayone-days\|dayone-entries\|doing\|html\|json\|markdown\|say\|taskpaper\|template\|timeline\|wiki) (default: `None`)
 
 - `-s|--section NAME` -- Specify a section (default: `All`)
 
@@ -1585,7 +1585,7 @@ Command line options override view configuration.
         by time of day.
  (default: `None`)
 
-- `-o|--output FORMAT` -- Output to export format (csv\|dayone\|dayone-days\|dayone-entries\|doing\|html\|json\|markdown\|say\|taskpaper\|template\|timeline\|wiki) (default: `None`)
+- `-o|--output FORMAT` -- Output to export format (byday\|csv\|dayone\|dayone-days\|dayone-entries\|doing\|html\|json\|markdown\|say\|taskpaper\|template\|timeline\|wiki) (default: `None`)
 
 - `-s|--section NAME` -- Section (default: `None`)
 
@@ -1689,7 +1689,7 @@ time spans within the day.
 
 - `--from TIME_RANGE` -- Time range to show `doing yesterday --from "12pm to 4pm"` (default: `None`)
 
-- `-o|--output FORMAT` -- Output to export format (csv\|dayone\|dayone-days\|dayone-entries\|doing\|html\|json\|markdown\|say\|taskpaper\|template\|timeline\|wiki) (default: `None`)
+- `-o|--output FORMAT` -- Output to export format (byday\|csv\|dayone\|dayone-days\|dayone-entries\|doing\|html\|json\|markdown\|say\|taskpaper\|template\|timeline\|wiki) (default: `None`)
 
 - `-s|--section NAME` -- Specify a section (default: `All`)
 

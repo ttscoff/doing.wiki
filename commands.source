@@ -21,7 +21,7 @@ command line tool allows you to add entries, annotate with tags and notes, and
 
 view your entries with myriad options, with a focus on a "natural" language syntax.
 
-v2.1.75
+v2.1.76
 
 ## Global Options
 
@@ -730,7 +730,7 @@ To search with regular expressions, single quote the string and surround with sl
 : *Default Value:* `None`
 
 `-o|--output FORMAT`
-: Output to export format (csv\|dayone\|dayone-days\|dayone-entries\|doing\|html\|json\|markdown\|say\|taskpaper\|template\|timeline\|wiki)
+: Output to export format (byday\|csv\|dayone\|dayone-days\|dayone-entries\|doing\|html\|json\|markdown\|say\|taskpaper\|template\|timeline\|wiki)
 : *Default Value:* `None`
 
 `-s|--section NAME`
@@ -908,7 +908,7 @@ allowing `doing last` to target historical entries.
 : *Default Value:* `last`
 
 `-o|--output FORMAT`
-: Output to export format (csv\|dayone\|dayone-days\|dayone-entries\|doing\|html\|json\|markdown\|say\|taskpaper\|template\|timeline\|wiki)
+: Output to export format (byday\|csv\|dayone\|dayone-days\|dayone-entries\|doing\|html\|json\|markdown\|say\|taskpaper\|template\|timeline\|wiki)
 : *Default Value:* `None`
 
 `-s|--section NAME`
@@ -1226,7 +1226,7 @@ it will create a range.
 : *Must Match:* `(?i-mx:^(?:\d{1,2}+(?::\d{1,2}+)?(?: *(?:am|pm))?|midnight|noon)(?: +(?:to|through|thru|(?:un)?til|-+) +(?:\d{1,2}+(?::\d{1,2}+)?(?: *(?:am|pm))?|midnight|noon))?$)`
 
 `-o|--output FORMAT`
-: Output to export format (csv\|dayone\|dayone-days\|dayone-entries\|doing\|html\|json\|markdown\|say\|taskpaper\|template\|timeline\|wiki)
+: Output to export format (byday\|csv\|dayone\|dayone-days\|dayone-entries\|doing\|html\|json\|markdown\|say\|taskpaper\|template\|timeline\|wiki)
 : *Default Value:* `None`
 
 `-s|--section NAME`
@@ -1342,7 +1342,7 @@ Import plugins are available using `doing import --type PLUGIN`.
 : *Default Value:* `recent`
 
 `-o|--output FORMAT`
-: Output to export format (csv\|dayone\|dayone-days\|dayone-entries\|doing\|html\|json\|markdown\|say\|taskpaper\|template\|timeline\|wiki)
+: Output to export format (byday\|csv\|dayone\|dayone-days\|dayone-entries\|doing\|html\|json\|markdown\|say\|taskpaper\|template\|timeline\|wiki)
 : *Default Value:* `None`
 
 `-s|--section NAME`
@@ -1614,7 +1614,7 @@ sbtrkt  fuzzy-match   Items that match s*b*t*r*k*t
 : *Default Value:* `None`
 
 `-o|--output FORMAT`
-: Output entries to format (csv\|dayone\|dayone-days\|dayone-entries\|doing\|html\|json\|markdown\|say\|taskpaper\|template\|timeline\|wiki)
+: Output entries to format (byday\|csv\|dayone\|dayone-days\|dayone-entries\|doing\|html\|json\|markdown\|say\|taskpaper\|template\|timeline\|wiki)
 : *Default Value:* `None`
 
 `-q|--query QUERY`
@@ -1742,7 +1742,7 @@ The argument can be a section name, @tag(s) or both. "pick" or "choose" as an ar
 : *Default Value:* `None`
 
 `-o|--output FORMAT`
-: Output to export format (csv\|dayone\|dayone-days\|dayone-entries\|doing\|html\|json\|markdown\|say\|taskpaper\|template\|timeline\|wiki)
+: Output to export format (byday\|csv\|dayone\|dayone-days\|dayone-entries\|doing\|html\|json\|markdown\|say\|taskpaper\|template\|timeline\|wiki)
 : *Default Value:* `None`
 
 `-s|--section NAME`
@@ -1848,7 +1848,7 @@ and "2d" would be interpreted as "two days ago."
 : *Default Value:* `default`
 
 `-o|--output FORMAT`
-: Output to export format (csv\|dayone\|dayone-days\|dayone-entries\|doing\|html\|json\|markdown\|say\|taskpaper\|template\|timeline\|wiki)
+: Output to export format (byday\|csv\|dayone\|dayone-days\|dayone-entries\|doing\|html\|json\|markdown\|say\|taskpaper\|template\|timeline\|wiki)
 : *Default Value:* `None`
 
 `-s|--section NAME`
@@ -2147,7 +2147,7 @@ List entries from the current day. Use --before, --after, and
 : *Must Match:* `(?i-mx:^(?:\d{1,2}+(?::\d{1,2}+)?(?: *(?:am|pm))?|midnight|noon)(?: +(?:to|through|thru|(?:un)?til|-+) +(?:\d{1,2}+(?::\d{1,2}+)?(?: *(?:am|pm))?|midnight|noon))?$)`
 
 `-o|--output FORMAT`
-: Output to export format (csv\|dayone\|dayone-days\|dayone-entries\|doing\|html\|json\|markdown\|say\|taskpaper\|template\|timeline\|wiki)
+: Output to export format (byday\|csv\|dayone\|dayone-days\|dayone-entries\|doing\|html\|json\|markdown\|say\|taskpaper\|template\|timeline\|wiki)
 : *Default Value:* `None`
 
 `-s|--section NAME`
@@ -2281,7 +2281,7 @@ Command line options override view configuration.
 : *Default Value:* `None`
 
 `-o|--output FORMAT`
-: Output to export format (csv\|dayone\|dayone-days\|dayone-entries\|doing\|html\|json\|markdown\|say\|taskpaper\|template\|timeline\|wiki)
+: Output to export format (byday\|csv\|dayone\|dayone-days\|dayone-entries\|doing\|html\|json\|markdown\|say\|taskpaper\|template\|timeline\|wiki)
 : *Default Value:* `None`
 
 `-s|--section NAME`
@@ -2436,7 +2436,7 @@ time spans within the day.
 : *Must Match:* `(?i-mx:^(?:\d{1,2}+(?::\d{1,2}+)?(?: *(?:am|pm))?|midnight|noon)(?: +(?:to|through|thru|(?:un)?til|-+) +(?:\d{1,2}+(?::\d{1,2}+)?(?: *(?:am|pm))?|midnight|noon))?$)`
 
 `-o|--output FORMAT`
-: Output to export format (csv\|dayone\|dayone-days\|dayone-entries\|doing\|html\|json\|markdown\|say\|taskpaper\|template\|timeline\|wiki)
+: Output to export format (byday\|csv\|dayone\|dayone-days\|dayone-entries\|doing\|html\|json\|markdown\|say\|taskpaper\|template\|timeline\|wiki)
 : *Default Value:* `None`
 
 `-s|--section NAME`
