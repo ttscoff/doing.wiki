@@ -470,7 +470,7 @@ Marks the last X entries with a @done tag and current date. Does not alter alrea
 
 - `--val QUERY` -- Perform a tag value query ("@done _Search for entries_
 
-Search all sections (or limit to a single section) for entries matching text or regular expression. Normal strings are fuzzy matched.
+Search all sections (or limit to a specific sections) for entries matching text or regular expression. Normal strings are fuzzy matched.
 
 To search with regular expressions, single quote the string and surround with slashes: `doing search '/m.*?x/'`
 
