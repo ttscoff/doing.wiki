@@ -21,7 +21,7 @@ command line tool allows you to add entries, annotate with tags and notes, and
 
 view your entries with myriad options, with a focus on a "natural" language syntax.
 
-v2.1.84
+v2.1.86
 
 ## Global Options
 
@@ -2187,6 +2187,24 @@ List entries from the current day. Use --before, --after, and
 
 `--totals`
 : Show time totals at the end of output
+
+### todo  ENTRY {#todo}
+
+**Add an item as a Todo**{:.description}
+
+Adds an item to a Todo section, and tags it with @todo
+
+##### Options
+
+`-n|--note TEXT`
+: Note
+: *Default Value:* `None`
+
+`--ask`
+: Prompt for note via multi-line input
+
+`-e|--editor`
+: Edit entry with vim
 
 ### undo  COUNT {#undo}
 

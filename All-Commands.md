@@ -1511,6 +1511,23 @@ List entries from the current day. Use --before, --after, and
 
 - `--totals` -- Show time totals at the end of output
 
+## todo
+
+_Add an item as a Todo_
+
+Adds an item to a Todo section, and tags it with @todo
+
+> doing todo ENTRY 
+
+
+**Options:**
+
+- `-n|--note TEXT` -- Note (default: `None`)
+
+- `--ask` -- Prompt for note via multi-line input
+
+- `-e|--editor` -- Edit entry with vim
+
 ## undo
 
 _Undo the last X changes to the Doing file_
