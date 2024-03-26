@@ -1,10 +1,13 @@
 Several command can be used to add new entries.
 
     now, next     - Add an entry
-    later         - Add an item to the Later section
     done, did     - Add a completed item with @done(date). No argument finishes last entry.
     meanwhile     - Finish any @meanwhile tasks and optionally create a new one
     again, resume - Duplicate the last entry as new entry (without @done tag)
+
+
+> **NOTE:** `later` was removed as a default command. It's the same as running `doing now --section Later ...` and in its present state was a bit redundant as anything but a shortcut. 
+> However, you can easily add it back in as a plugin. The source for the plugin is [here](https://github.com/ttscoff/doing/blob/master/lib/examples/commands/later.rb), and you can find instructions [here](https://github.com/ttscoff/doing/wiki/Adding-Commands). It takes just a minute to create the plugins directory and drop the file in there, and you'll have a `later` command.
 
 ## now
 
