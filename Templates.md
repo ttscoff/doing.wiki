@@ -145,6 +145,13 @@ You can apply some additional formatting using modifiers. If you use one of thes
 
 Any time you use one of the foreground colors it will reset the bold and background settings to their default automatically. You can force a reset to default terminal colors using `%default`.
 
+### RGB Values
+
+You can also hardcode RGB values for any color by using `%#XXX[XXX]`. RGB values can be 3 or 6 characters. 3-character strings will be interpreted as `XYZ` -> `XXYYZZ`. Any 256 color value can be entered, e.g.:
+
+    %#10edc4
+
+
 ## Examples
 
 My normal template for the `recent` command looks like this:
