@@ -145,6 +145,34 @@ Default with no argument moves items from the "Currently" section to Archive.
 
 - `-u|--unfinished` -- Autotag last entry (or entries) not marked @done
 
+## budget
+
+_Set, list, and remove tag time budgets_
+
+Manage simple time budgets for tags. When budgets are set, the `--totals` output and byday format will show remaining budget for each tag (e.g. "budget left 95h") and total remaining across all budgets.
+
+Run without arguments to list configured budgets.
+
+> doing budget 
+>
+> doing budget TAG AMOUNT 
+>
+> doing budget TAG --remove 
+
+
+**Options:**
+
+- `-r|--remove` -- Delete specified tag budget
+
+**Examples:**
+
+```console
+doing budget                    # List all configured budgets
+doing budget dev 100h           # Set budget for @dev to 100 hours
+doing budget development 40h    # Set budget for @development to 40 hours
+doing budget dev --remove       # Remove budget for @dev
+```
+
 ## cancel
 
 _End last X entries with no time tracked_

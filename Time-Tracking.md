@@ -23,6 +23,32 @@ writing:         00:01:13
 
 I use [local config files](Configuration#per-folder-configuration) to automatically tag projects and activities based on what directory I'm running Doing from, so this gives me a pretty good idea where I've been. You can easily create a local config with a `default_tags` key by running `doing tag_dir TAG`, which will create/update a `.doingrc` in the current directory with your TAG arguments as an array. You can easily generate a local configuration file with a `default_tags` key using `doing tag_dir [tag...]`.
 
+## Time Budgets
+
+You can set time budgets for tags to track how much of an allocated amount you've used. This is useful for project time allocation, client billing caps, or personal limits (e.g. "I want to spend at most 10 hours per week on email").
+
+Use `doing budget` to manage budgets:
+
+```console
+doing budget dev 100h           # Allocate 100 hours for @dev work
+doing budget meetings 10h       # Cap meeting time at 10 hours
+doing budget                    # List all configured budgets
+doing budget dev --remove       # Remove a budget when the project ends
+```
+
+Amounts use natural language: `100h`, `40h`, `2h30m`, `90m` all work.
+
+Once budgets are set, any output that shows tag totals (using `--totals`) or the byday format will include remaining budget. For example, with a 100h budget for @development and 25h already tracked:
+
+```console
+--- Tag Totals ---
+development:    25:00:00 (budget left 75h)
+
+Total tracked: 25:00:00 (total budgets left 75h)
+```
+
+This lets you see at a glance whether you're on track, over budget, or have capacity to take on more work in a given area.
+
 ## Modifying the Start Date of an Entry
 
 Start dates are set when creating an entry, based on the current time and any flags that modify it (`--back`, `--took`, `--at`, etc.). If you want to update a start date, there are a couple of commands that make it easy.
