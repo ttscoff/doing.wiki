@@ -149,29 +149,20 @@ Default with no argument moves items from the "Currently" section to Archive.
 
 _Set, list, and remove tag time budgets_
 
-Manage simple time budgets for tags. When budgets are set, the `--totals` output and byday format will show remaining budget for each tag (e.g. "budget left 95h") and total remaining across all budgets.
+Manage simple time budgets for tags.
 
 Run without arguments to list configured budgets.
 
-> doing budget 
->
-> doing budget TAG AMOUNT 
->
-> doing budget TAG --remove 
+Use `doing budget TAG AMOUNT` to set a budget (e.g. `doing budget dev 100h`).
+
+Use `doing budget TAG --remove` to delete a budget.
+
+> doing budget [TAG [AMOUNT]] 
 
 
 **Options:**
 
 - `-r|--remove` -- Delete specified tag budget
-
-**Examples:**
-
-```console
-doing budget                    # List all configured budgets
-doing budget dev 100h           # Set budget for @dev to 100 hours
-doing budget development 40h    # Set budget for @development to 40 hours
-doing budget dev --remove       # Remove budget for @dev
-```
 
 ## cancel
 

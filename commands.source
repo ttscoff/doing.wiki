@@ -21,7 +21,7 @@ command line tool allows you to add entries, annotate with tags and notes, and
 
 view your entries with myriad options, with a focus on a "natural" language syntax.
 
-v2.1.93
+v2.1.94
 
 ## Global Options
 
@@ -247,6 +247,23 @@ Default with no argument moves items from the "Currently" section to Archive.
 
 `-u|--unfinished`
 : Autotag last entry (or entries) not marked @done
+
+### budget  [TAG [AMOUNT]] {#budget}
+
+**Set, list, and remove tag time budgets**{:.description}
+
+Manage simple time budgets for tags.
+
+Run without arguments to list configured budgets.
+
+Use `doing budget TAG AMOUNT` to set a budget (e.g. `doing budget dev 100h`).
+
+Use `doing budget TAG --remove` to delete a budget.
+
+##### Options
+
+`-r|--remove`
+: Delete specified tag budget
 
 ### cancel  COUNT {#cancel}
 
