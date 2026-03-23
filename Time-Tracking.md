@@ -6,6 +6,21 @@ All of the display commands (show, view, etc.) have a template option to show `%
 
 You can also use the `--totals` option with various commands (grep, on, recent, show, since, today, view, yesterday) to total up times. By default, totals are grouped by @tags, and you can control grouping with repeatable `--by` flags such as `--by tags` and `--by section`.
 
+Totals output format can be changed with `--totals_format` (or `--totals-format`), and defaults to `clock` unless overridden by the `totals_format` config key. For example:
+
+```console
+doing show --totals --totals_format hmclock
+doing show --totals --totals_format averages
+```
+
+The `averages` format displays the totals in `hmclock` form and appends a summary to the footer:
+
+```console
+Total tracked: 26:03 (26h 3 min, 8.12h/day)
+```
+
+The `h/day` value is calculated over the inclusive calendar span of the filtered results (first entry date through last entry date).
+
 For example, if you'd been adding entries as you worked last week and wanted to see where you spent your time during the work week, you could run `doing show --from "mon to fri" --times --totals --by tags`. The output would include a block at the end like this:
 
 ```console

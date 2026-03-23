@@ -566,6 +566,8 @@ To search with regular expressions, single quote the string and surround with sl
 
 - `--title TITLE` -- Title string to be used for output formats that require it (default: `None`)
 
+- `--totals_format FORMAT` -- Time format for totals output (clock\|hmclock\|hm\|dhm\|ydhm\|tight\|natural\|speech\|m\|averages) (default: `None`)
+
 - `--val QUERY` -- Perform a tag value query ("@done _Shows a list of commands or help for one command_
 
 Gets help for the application or its commands. Can also list the commands in a way helpful to creating a bash-style completion function
@@ -895,6 +897,8 @@ it will create a range.
 
 - `--title TITLE` -- Title string to be used for output formats that require it (default: `None`)
 
+- `--totals_format FORMAT` -- Time format for totals output (clock\|hmclock\|hm\|dhm\|ydhm\|tight\|natural\|speech\|m\|averages) (default: `None`)
+
 - `--val QUERY` -- Perform a tag value query ("@done _Open the "doing" file in an editor_
 
 `doing open` defaults to using the editors.doing_file setting
@@ -973,6 +977,8 @@ _List recent entries_
 - `--template TEMPLATE_STRING` -- Override output format with a template string containing %placeholders (default: `None`)
 
 - `--title TITLE` -- Title string to be used for output formats that require it (default: `None`)
+
+- `--totals_format FORMAT` -- Time format for totals output (clock\|hmclock\|hm\|dhm\|ydhm\|tight\|natural\|speech\|m\|averages) (default: `None`)
 
 - `--[no-]duration` -- Show elapsed time on entries without @done tag
 
@@ -1267,6 +1273,8 @@ The argument can be a section name, @tag(s) or both. "pick" or "choose" as an ar
 
 - `--title TITLE` -- Title string to be used for output formats that require it (default: `None`)
 
+- `--totals_format FORMAT` -- Time format for totals output (clock\|hmclock\|hm\|dhm\|ydhm\|tight\|natural\|speech\|m\|averages) (default: `None`)
+
 - `--val QUERY` -- Perform a tag value query ("@done _List entries since a date_
 
 Date argument can be natural language and are always interpreted as being in the past. "thursday" would be interpreted as "last thursday,"
@@ -1329,6 +1337,8 @@ and "2d" would be interpreted as "two days ago."
 - `--template TEMPLATE_STRING` -- Override output format with a template string containing %placeholders (default: `None`)
 
 - `--title TITLE` -- Title string to be used for output formats that require it (default: `None`)
+
+- `--totals_format FORMAT` -- Time format for totals output (clock\|hmclock\|hm\|dhm\|ydhm\|tight\|natural\|speech\|m\|averages) (default: `None`)
 
 - `--val QUERY` -- Perform a tag value query ("@done _Add tag(s) to last entry_
 
@@ -1517,6 +1527,8 @@ List entries from the current day. Use --before, --after, and
 
 - `--title TITLE` -- Title string to be used for output formats that require it (default: `None`)
 
+- `--totals_format FORMAT` -- Time format for totals output (clock\|hmclock\|hm\|dhm\|ydhm\|tight\|natural\|speech\|m\|averages) (default: `None`)
+
 - `--[no-]duration` -- Show elapsed time on entries without @done tag
 
 - `--only_timed` -- Only show items with recorded time intervals
@@ -1633,6 +1645,8 @@ Command line options override view configuration.
 
 - `--template TEMPLATE_STRING` -- Override output format with a template string containing %placeholders (default: `None`)
 
+- `--totals_format FORMAT` -- Time format for totals output (clock\|hmclock\|hm\|dhm\|ydhm\|tight\|natural\|speech\|m\|averages) (default: `None`)
+
 - `--val QUERY` -- Perform a tag value query ("@done _List available custom views. Specify view names to see YAML configurations._
 
 > two hours ago" or "@progress < 50").   May be used multiple times, combined with --bool
@@ -1737,6 +1751,8 @@ time spans within the day.
 - `--template TEMPLATE_STRING` -- Override output format with a template string containing %placeholders (default: `None`)
 
 - `--title TITLE` -- Title string to be used for output formats that require it (default: `None`)
+
+- `--totals_format FORMAT` -- Time format for totals output (clock\|hmclock\|hm\|dhm\|ydhm\|tight\|natural\|speech\|m\|averages) (default: `None`)
 
 - `--[no-]duration` -- Show elapsed time on entries without @done tag
 

@@ -171,7 +171,11 @@ search:
 
 ### Output Formatting
 
-The key `timer_format` affects how tag totals are displayed when view commands are given the `--totals` option. The default is "text", which will display the tag name followed by DD:HH:MM formatted time. If you set it to "human", a nicer ascii display will be output with totals listed in "XXh XXm" format. Other formats include "markdown", "html", and "json", but these are primarily for use in other output formats.
+The key `timer_format` affects how tag totals are rendered as a block format when view commands are given the `--totals` option. The default is "text". Other formats include "human", "markdown", "html", and "json".
+
+The key `totals_format` affects the time format used in totals rows and the `Total tracked` line. The default is `clock` (DD:HH:MM). You can override it per command with `--totals_format FORMAT`.
+
+If `totals_format` is set to `averages`, Doing uses `hmclock` for totals time display and appends `(<hours>h <minutes> min, <avg>h/day)` to `Total tracked`.
 
 The key `interval_format` is the same as `timer_format`, but applies to time intervals (`%interval`) and durations (`%duration`). It can be `human`, `text`, or any of the recognized formatters:
 

@@ -22,7 +22,8 @@ You can automatically save filter options specified on the command line as a new
 
 ## Time tracking
 
-- `--totals`: Display total times for all tags displayed at the bottom of the output (change timer format using `timer_format` config key)
+- `--totals`: Display total times for all tags displayed at the bottom of the output
+- `--totals_format`: Change totals time format (`clock`, `hmclock`, `hm`, `natural`, `averages`, etc.); defaults to `clock` unless `totals_format` is set in config
 - `--times`: On entries with a @done tag with date value, show the time interval between creation and @done value (requires `%interval` in template)
 - `--duration`: show current elapsed time on entries that don't have a @done tag (requires `%duration` in template) (available in 2.1.1)
 
