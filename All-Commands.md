@@ -535,6 +535,8 @@ To search with regular expressions, single quote the string and surround with sl
 
 - `--bool BOOLEAN` -- Boolean used to combine multiple tags (AND\|OR\|NOT). Use PATTERN to parse + and - as booleans (default: `pattern`)
 
+- `--by GROUP` -- Totals grouping (tags\|section). Can be repeated, e.g. --by tags --by section (default: `None`)
+
 - `--case TYPE` -- Case sensitivity for search string matching [(c)ase-sensitive, (i)gnore, (s)mart] (default: `smart`)
 
 - `--config_template TEMPLATE_KEY` -- Output using a template from configuration (default: `default`)
@@ -866,6 +868,8 @@ it will create a range.
 
 - `--bool BOOLEAN` -- Boolean used to combine multiple tags (AND\|OR\|NOT). Use PATTERN to parse + and - as booleans (default: `pattern`)
 
+- `--by GROUP` -- Totals grouping (tags\|section). Can be repeated, e.g. --by tags --by section (default: `None`)
+
 - `--case TYPE` -- Case sensitivity for search string matching [(c)ase-sensitive, (i)gnore, (s)mart] (default: `smart`)
 
 - `--config_template TEMPLATE_KEY` -- Output using a template from configuration (default: `default`)
@@ -951,6 +955,8 @@ _List recent entries_
 
 
 **Options:**
+
+- `--by GROUP` -- Totals grouping (tags\|section). Can be repeated, e.g. --by tags --by section (default: `None`)
 
 - `--config_template TEMPLATE_KEY` -- Output using a template from configuration (default: `recent`)
 
@@ -1223,6 +1229,8 @@ The argument can be a section name, @tag(s) or both. "pick" or "choose" as an ar
 
 - `--bool BOOLEAN` -- Boolean used to combine multiple tags (AND\|OR\|NOT). Use PATTERN to parse + and - as booleans (default: `pattern`)
 
+- `--by GROUP` -- Totals grouping (tags\|section). Can be repeated, e.g. --by tags --by section (default: `None`)
+
 - `-c|--count MAX` -- Max count to show (default: `0`)
 
 - `--case TYPE` -- Case sensitivity for search string matching [(c)ase-sensitive, (i)gnore, (s)mart] (default: `smart`)
@@ -1296,6 +1304,8 @@ and "2d" would be interpreted as "two days ago."
 **Options:**
 
 - `--bool BOOLEAN` -- Boolean used to combine multiple tags (AND\|OR\|NOT). Use PATTERN to parse + and - as booleans (default: `pattern`)
+
+- `--by GROUP` -- Totals grouping (tags\|section). Can be repeated, e.g. --by tags --by section (default: `None`)
 
 - `--case TYPE` -- Case sensitivity for search string matching [(c)ase-sensitive, (i)gnore, (s)mart] (default: `smart`)
 
@@ -1396,8 +1406,6 @@ manually editing the .doingrc file.
 
 > doing tag_dir TAG [TAG..] 
 
-Alias: `doing tag-dir TAG [TAG..]`
-
 
 **Options:**
 
@@ -1489,6 +1497,8 @@ List entries from the current day. Use --before, --after, and
 
 - `--before TIME_STRING` -- View entries before specified time (e.g. 8am, 12:30pm, 15:00) (default: `None`)
 
+- `--by GROUP` -- Totals grouping (tags\|section). Can be repeated, e.g. --by tags --by section (default: `None`)
+
 - `--config_template TEMPLATE_KEY` -- Output using a template from configuration (default: `today`)
 
 - `--from TIME_RANGE` -- Time range to show `doing today --from "12pm to 4pm"` (default: `None`)
@@ -1510,8 +1520,6 @@ List entries from the current day. Use --before, --after, and
 - `--[no-]duration` -- Show elapsed time on entries without @done tag
 
 - `--only_timed` -- Only show items with recorded time intervals
-
-- `--by GROUP` -- Totals grouping (tags\|section). Can be repeated, e.g. `--by section --by tags`
 
 - `-t|--[no-]times` -- Show time intervals on @done tasks
 
@@ -1593,6 +1601,8 @@ Command line options override view configuration.
 
 - `--bool BOOLEAN` -- Boolean used to combine multiple tags. Use PATTERN to parse + and - as booleans (default: `None`)
 
+- `--by GROUP` -- Totals grouping (tags\|section). Can be repeated, e.g. --by tags --by section (default: `None`)
+
 - `-c|--count COUNT` -- Count to display (default: `None`)
 
 - `--case TYPE` -- Case sensitivity for search string matching [(c)ase-sensitive, (i)gnore, (s)mart] (default: `smart`)
@@ -1639,8 +1649,6 @@ Command line options override view configuration.
 - `--not` -- Show items that *don't* match search/tag filters
 
 - `--only_timed` -- Only show items with recorded time intervals (override view settings)
-
-- `--by GROUP` -- Totals grouping (tags\|section). Can be repeated, e.g. `--by section --by tags`
 
 - `-t|--[no-]times` -- Show time intervals on @done tasks
 
@@ -1709,6 +1717,8 @@ time spans within the day.
 - `--after TIME_STRING` -- View entries after specified time (e.g. 8am, 12:30pm, 15:00) (default: `None`)
 
 - `--before TIME_STRING` -- View entries before specified time (e.g. 8am, 12:30pm, 15:00) (default: `None`)
+
+- `--by GROUP` -- Totals grouping (tags\|section). Can be repeated, e.g. --by tags --by section (default: `None`)
 
 - `--config_template TEMPLATE_KEY` -- Output using a template from configuration (default: `today`)
 
