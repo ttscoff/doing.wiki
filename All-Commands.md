@@ -1396,6 +1396,8 @@ manually editing the .doingrc file.
 
 > doing tag_dir TAG [TAG..] 
 
+Alias: `doing tag-dir TAG [TAG..]`
+
 
 **Options:**
 
@@ -1508,6 +1510,8 @@ List entries from the current day. Use --before, --after, and
 - `--[no-]duration` -- Show elapsed time on entries without @done tag
 
 - `--only_timed` -- Only show items with recorded time intervals
+
+- `--by GROUP` -- Totals grouping (tags\|section). Can be repeated, e.g. `--by section --by tags`
 
 - `-t|--[no-]times` -- Show time intervals on @done tasks
 
@@ -1635,6 +1639,8 @@ Command line options override view configuration.
 - `--not` -- Show items that *don't* match search/tag filters
 
 - `--only_timed` -- Only show items with recorded time intervals (override view settings)
+
+- `--by GROUP` -- Totals grouping (tags\|section). Can be repeated, e.g. `--by section --by tags`
 
 - `-t|--[no-]times` -- Show time intervals on @done tasks
 
