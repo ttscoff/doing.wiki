@@ -20,6 +20,8 @@ The templates section of the [[Configuration]] contains templates for various co
 - `%interval`: when used with the `-t` switch on the `show` command, it will display the time between a timestamp or _@start(date)_ tag and the _@done(date)_ tag, if it exists. Otherwise, it will remain empty. Format can be specified with the key `interval_format` (text or human).
 - `%duration`: when used with the `--duration` switch on display commands, entries not marked @done will display an elapsed time since start. Responds to `interval_format` template setting.
 
+Most element placeholders can include `%*` as an automatic width marker, e.g. `%date | %*title [%section]`. The element expands to fill the remaining terminal width after literal text and fixed-width placeholders are accounted for. If multiple `%*` elements appear on the same template line, the remaining width is split evenly from left to right. For note placeholders, `%*note` wraps/pads note lines to the available terminal width after note indent and prefix formatting.
+
 Date formats are based on Ruby [`strftime`](http://www.ruby-doc.org/stdlib-2.1.1/libdoc/date/rdoc/Date.html#method-i-strftime) formatting. You can try it out [here](http://strftime.net).
 
 ## Date Formatting
@@ -37,6 +39,8 @@ With an ISO date format, `%20date` produces `   2020-07-19  13:30`. `%-20date` p
 ## Title Formatting
 
 The `%title` placeholder accepts some formatting options. The first is a wrap width, specified as `%60title`, where `60` is the number of characters at which to wrap the title. This overrides the `wrap_width` setting if provided in the template. The title will be wrapped to new lines, but anything after the title in the template will stay on the first line. The wrap lines will automatically be indented to the character position of the `%` in `%title`.
+
+You can also use `%*title` to make title width stretch to the remaining space on that template line. The total available width is based on terminal columns (same as `%hr`). Placeholders without a width marker keep their natural rendered width and do not expand.
 
 If you specify a negative width, it becomes a minimum width. If the title is less than that width, it will be padded on the right. Titles longer than the minimum width will be left as is.
 
